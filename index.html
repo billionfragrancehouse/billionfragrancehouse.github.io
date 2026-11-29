@@ -79,6 +79,24 @@
       font-family: 'Roundhand Bd BT', 'Alex Brush', cursive;
       letter-spacing: 0.015em;
     }
+    .metallic-gold {
+      display: inline-block;
+      padding: 0.12em 0.18em;
+      margin: -0.12em -0.18em;
+      background: linear-gradient(
+        180deg,
+        #FFF7CC 0%,
+        #F7D368 25%,
+        #D4AF37 50%,
+        #FFF0A3 75%,
+        #A6751B 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #F5D061;
+      filter: drop-shadow(0 2px 8px rgba(245, 208, 97, 0.38));
+    }
     .gold-border {
       border: 1px solid rgba(212, 175, 55, 0.28);
     }
@@ -127,7 +145,7 @@
       <div class="col-span-2 md:col-span-1 order-3 md:order-2 text-center px-2">
         <a href="#" class="inline-block group">
           <h1 class="brand-script-title text-4xl sm:text-5xl md:text-6xl font-normal text-white leading-[1.35] sm:leading-[1.4] pb-1">
-            <span class="text-[#D4AF37]">Billion</span> Fragrance House
+            <span class="metallic-gold">Billion</span> Fragrance House
           </h1>
         </a>
         <p class="block text-[11px] sm:text-xs tracking-[0.22em] text-gold-champagne/85 uppercase mt-3 sm:mt-4" data-i18n="brandSub">
