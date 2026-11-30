@@ -1242,9 +1242,19 @@
     function updateModalOrderLink() {
       if (!currentModalItem || !currentSelectedOption) return;
       document.getElementById('modalSelectedPrice').textContent = currentSelectedOption.price;
+
+      let photoLink = '';
+      try {
+        const activeImgObj = (currentModalImages && currentModalImages[currentModalImageIndex]) || (currentModalImages && currentModalImages[0]);
+        const rawPath = activeImgObj && activeImgObj.rawUrl ? activeImgObj.rawUrl.trim() : '';
+        if (rawPath && !rawPath.startsWith('data:')) {
+          photoLink = new URL(rawPath, window.location.href).href;
+        }
+      } catch (e) {}
+
       const msg = currentLang === 'mm'
-        ? `ဟယ်လို ,\n• ရေမွှေး: ${currentModalItem.brand} - ${currentModalItem.name}\n• Size: ${currentSelectedOption.label} (${currentSelectedOption.price})\nမှာယူလိုပါတယ်။`
-        : `Hello,\n• Fragrance: ${currentModalItem.brand} - ${currentModalItem.name}\n• Option: ${currentSelectedOption.label} (${currentSelectedOption.price})\nI would like to place an order.`;
+        ? `ဟယ်လို ,\n• ရေမွှေး: ${currentModalItem.brand} - ${currentModalItem.name}\n• Size: ${currentSelectedOption.label} (${currentSelectedOption.price})\nမှာယူလိုပါတယ်။${photoLink ? `\n\n📸 ပုံ: ${photoLink}` : ''}`
+        : `Hello,\n• Fragrance: ${currentModalItem.brand} - ${currentModalItem.name}\n• Option: ${currentSelectedOption.label} (${currentSelectedOption.price})\nI would like to place an order.${photoLink ? `\n\n📸 Photo: ${photoLink}` : ''}`;
       document.getElementById('modalOrderBtn').href = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(msg)}`;
     }
 
