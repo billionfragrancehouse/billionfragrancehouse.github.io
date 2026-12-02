@@ -139,7 +139,7 @@
     <span data-i18n="topBanner">100% Authentic Niche & Designer Fragrances • In-Stock, Vials, Decants & Pre-Order</span>
   </div>
 
-  <!-- Non-Sticky Header (Scrolls away naturally so mobile screen stays clear) -->
+  <!-- Non-Sticky Header -->
   <header class="relative z-30 bg-obsidian/90 backdrop-blur-md border-b border-gold/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-5 grid grid-cols-2 md:grid-cols-[auto_1fr_auto] items-center gap-y-3 gap-x-4">
       <!-- Left: Brand Logo -->
@@ -192,7 +192,7 @@
         Discover Your Signature Scent
       </h2>
       <p class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed" data-i18n="heroSubtitle">
-        Explore ready-to-ship full bottles, official vials (1.5ml–2ml), hand-decanted samples (3ml, 5ml, 10ml, 30ml), and international pre-orders. Tap any fragrance to view notes and order directly via Telegram.
+        Explore ready-to-ship full bottles, official vials (1.5ml–2ml), hand-decanted samples (3ml, 5ml, 10ml, 30ml), and international pre-orders. Tap any fragrance to view details and order directly via Telegram.
       </p>
 
       <!-- VIP Telegram Channel Card -->
@@ -219,7 +219,7 @@
           </div>
         </div>
 
-        <!-- Channel QR Code Box (Full Poster View) -->
+        <!-- Channel QR Code Box -->
         <a href="https://t.me/debillionaires" target="_blank" rel="noopener" title="Scan or Tap to join @debillionaires"
            class="shrink-0 block overflow-hidden rounded-xl border-2 border-gold/80 shadow-2xl bg-black hover:scale-[1.03] transition">
           <img src="images/channel-qr.jpg"
@@ -233,7 +233,7 @@
     </div>
   </section>
 
-  <!-- Top Selling / Popular Products Section (Hidden until click counts qualify) -->
+  <!-- Top Selling / Popular Products Section -->
   <section id="popularSection" class="hidden max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-4 border-b border-gold/15 bg-obsidian-surface/40 rounded-2xl my-4">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
       <div>
@@ -287,7 +287,7 @@
 
       <!-- Search Input -->
       <div class="relative w-full md:w-80">
-        <input id="searchInput" type="text" placeholder="Search brand, perfume, notes..."
+        <input id="searchInput" type="text" placeholder="Search brand, perfume, category..."
                class="w-full bg-obsidian-surface/80 text-sm text-white placeholder-zinc-500 rounded-full pl-10 pr-4 py-2.5 border border-gold/25 focus:outline-none focus:border-gold transition" />
         <svg class="w-4 h-4 text-gold/70 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
@@ -389,7 +389,7 @@
   <!-- Showroom Detail Modal (With 2-Photo Gallery, Sticky Back/Close Header & Swipe Support) -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-2.5 sm:p-4">
     <div class="bg-obsidian-surface gold-border rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl relative max-h-[92vh] flex flex-col">
-      <!-- Sticky Top Navigation Bar (Always visible while scrolling) -->
+      <!-- Sticky Top Navigation Bar -->
       <div class="sticky top-0 z-20 flex items-center justify-between px-4 py-2.5 bg-obsidian/95 backdrop-blur-md border-b border-gold/25 shrink-0">
         <button onclick="closeModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-obsidian-elevated hover:bg-gold/20 text-gold-champagne text-xs sm:text-sm font-semibold border border-gold/40 transition active:scale-95">
           <span>←</span>
@@ -402,13 +402,13 @@
       </div>
 
       <div id="modalScrollBody" class="overflow-y-auto grid grid-cols-1 md:grid-cols-2 pb-6 sm:pb-4">
-        <!-- Full Uncropped Product Image Gallery (Supports image_url & image_url_2) -->
+        <!-- Full Uncropped Product Image Gallery -->
         <div class="bg-black flex flex-col items-center justify-center p-2.5">
           <div id="modalImageContainer" class="relative w-full flex items-center justify-center select-none">
             <img id="modalImage" src="" alt="" class="w-full h-auto max-h-[400px] object-contain rounded-lg transition-opacity duration-200" />
             <span id="modalStatusBadge" class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide uppercase"></span>
 
-            <!-- Prev / Next Gallery Buttons (Shown only when image_url_2 exists) -->
+            <!-- Prev / Next Gallery Buttons -->
             <button id="modalPrevBtn" type="button" onclick="setModalImage(currentModalImageIndex - 1)" aria-label="Previous photo"
                     class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-obsidian/85 hover:bg-gold hover:text-obsidian text-white border border-gold/50 items-center justify-center shadow-lg transition">
               ‹
@@ -418,13 +418,13 @@
               ›
             </button>
 
-            <!-- Photo Counter Pill (e.g., 1 / 2) -->
+            <!-- Photo Counter Pill -->
             <span id="modalImageCounter" class="hidden absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-obsidian/85 text-gold-champagne border border-gold/40">
               1 / 2
             </span>
           </div>
 
-          <!-- Thumbnail Switcher (Shown only when image_url_2 exists) -->
+          <!-- Thumbnail Switcher -->
           <div id="modalThumbnails" class="hidden items-center justify-center gap-2.5 mt-3 pt-1"></div>
         </div>
 
@@ -435,9 +435,9 @@
             <h3 id="modalName" class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1"></h3>
             <p id="modalFamily" class="text-xs text-zinc-400 mt-1"></p>
 
-            <!-- Scent Notes -->
-            <div class="mt-4 pt-4 border-t border-gold/15">
-              <p class="text-[11px] uppercase tracking-wider text-zinc-400 mb-2" data-i18n="notesLabel">Key Scent Notes</p>
+            <!-- Scent Notes / Category -->
+            <div id="modalNotesSection" class="mt-4 pt-4 border-t border-gold/15">
+              <p class="text-[11px] uppercase tracking-wider text-zinc-400 mb-2" data-i18n="notesLabel">Category &amp; Details</p>
               <div id="modalNotes" class="flex flex-wrap gap-1.5"></div>
             </div>
 
@@ -468,21 +468,23 @@
   </div>
 
   <script>
-    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQXlrNGDe7Sca5Mym0_gGKk78hagqNW9ynjPT_u9vHXvebOWbLZr7xyMY1uP3rLkgGctpwqg0Dvizon/pub?output=csv";
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyDgub1JN3qKMEwakffJD-WNZ8IdBCtTnCHLP-teBYz7b7rd4SBdULk_qkFUnR_gEe_Rg/exec";
+    // Supabase Database Configuration
+    const SUPABASE_URL = "https://nchtedmoioaxutbjppke.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_qerBEQp-xdfM7VUT6bHClQ_xiS8QqbE";
+    const SUPABASE_TABLE = "fragrances";
     const TELEGRAM_USERNAME = "burmesejuli";
 
-    // Auto-Popular thresholds (Shows only after reaching these click counts)
+    // Auto-Popular thresholds
     const TODAY_POPULAR_MIN = 5;
     const MONTHLY_POPULAR_MIN = 10;
 
-    // Non-price metadata & tracking columns in Google Sheet
+    // Non-price metadata & tracking columns in Supabase table
     const METADATA_COLS = new Set([
       'no', 'id', 'sr', 'sku', 'code', 'brand', 'name', 'status',
       'family', 'category', 'gender', 'concentration', 'notes',
       'image_url', 'image', 'image_url_2', 'image_2', 'image2',
       'popular', 'today_clicks', 'monthly_clicks',
-      'last_updated', 'description', 'desc', 'remark', 'remarks'
+      'last_updated', 'created_at', 'updated_at', 'description', 'desc', 'remark', 'remarks'
     ]);
 
     const FALLBACK_IMAGE = "data:image/svg+xml;utf8," + encodeURIComponent(`
@@ -502,7 +504,7 @@
         contactAdmin: "Telegram Admin",
         heroBadge: "Curated Scent Showroom",
         heroTitle: "Discover Your Signature Scent",
-        heroSubtitle: "Explore ready-to-ship full bottles, official vials (1.5ml–2ml), hand-decanted samples (3ml, 5ml, 10ml, 30ml), and international pre-orders. Tap any fragrance to view notes and order directly via Telegram.",
+        heroSubtitle: "Explore ready-to-ship full bottles, official vials (1.5ml–2ml), hand-decanted samples (3ml, 5ml, 10ml, 30ml), and international pre-orders. Tap any fragrance to view details and order directly via Telegram.",
         channelVipBadge: "Official Telegram Channel",
         channelCardDesc: "Join our Telegram Channel (@debillionaires) for exclusive pre-order prices, limited deals, and daily stock arrivals.",
         joinChannelBtn: "Join Channel (@debillionaires)",
@@ -520,12 +522,12 @@
         tabDecants: "Decants",
         tabVials: "Vials (1.5-2ml)",
         tabPreOrder: "Pre-Order",
-        searchPlaceholder: "Search brand, perfume, notes...",
+        searchPlaceholder: "Search brand, perfume, category...",
         noResultsTitle: "No fragrances found",
         noResultsSub: "Try clearing your search or switching category filters.",
         footerTagline: "Authentic Perfumes, Vials & Hand-Decanted Samples",
         modalBackBtn: "Back",
-        notesLabel: "Key Scent Notes",
+        notesLabel: "Category & Details",
         selectSizeLabel: "Select Size / Option",
         selectedPriceLabel: "Selected Price",
         orderTelegramBtn: "Order via Telegram (@burmesejuli)",
@@ -555,12 +557,12 @@
         tabDecants: "Decants (ခွဲရောင်း)",
         tabVials: "Vials (1.5-2ml)",
         tabPreOrder: "Pre-Order (မှာယူရန်)",
-        searchPlaceholder: "Brand၊ ရေမွှေးနာမည်၊ ရနံ့ ရှာရန်...",
+        searchPlaceholder: "Brand၊ ရေမွှေးနာမည် ရှာရန်...",
         noResultsTitle: "ရေမွှေး ရှာမတွေ့ပါ",
         noResultsSub: "ရှာဖွေမှု စာသားကို ပြန်ပြင်ကြည့်ပါ သို့မဟုတ် အမျိုးအစား ပြောင်းရွေးကြည့်ပါ။",
         footerTagline: "စစ်မှန်သော ရေမွှေး၊ Vial နှင့် Decant များ ရောင်းဝယ်ရေး",
         modalBackBtn: "နောက်သို့",
-        notesLabel: "ပါဝင်သော ရနံ့များ (Notes)",
+        notesLabel: "အမျိုးအစား နှင့် အချက်အလက်",
         selectSizeLabel: "Size ရွေးချယ်ပါ",
         selectedPriceLabel: "ကျသင့်ငွေ",
         orderTelegramBtn: "Telegram (@burmesejuli) မှ မှာယူမည်",
@@ -579,6 +581,25 @@
     let currentModalOptions = [];
     let currentSelectedOption = null;
     let savedScrollPosition = 0;
+
+    function getSupabaseHeaders() {
+      const headers = {
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json'
+      };
+      if (SUPABASE_KEY.startsWith('eyJ')) {
+        headers['Authorization'] = `Bearer ${SUPABASE_KEY}`;
+      }
+      return headers;
+    }
+
+    function cleanCell(val) {
+      if (val === null || val === undefined) return '';
+      const str = String(val).trim();
+      const lower = str.toLowerCase();
+      if (lower === 'empty' || lower === 'null' || str === '-') return '';
+      return str;
+    }
 
     function getYangonTodayStr() {
       const now = new Date();
@@ -600,7 +621,7 @@
         return `https://lh3.googleusercontent.com/d/${driveMatch[1]}=w800`;
       }
 
-      // Auto-compress & resize large GitHub images to fast WebP (~100KB)
+      // Auto-compress & resize large images to fast WebP (~100KB)
       try {
         if (window.location.protocol.startsWith('http') && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
           const fullUrl = new URL(url, window.location.href).href;
@@ -647,60 +668,15 @@
       renderPopular();
     }
 
-    function parseCSV(text) {
-      const rows = [];
-      let row = [];
-      let val = '';
-      let inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        const next = text[i + 1];
-        if (inQuotes) {
-          if (ch === '"' && next === '"') {
-            val += '"';
-            i++;
-          } else if (ch === '"') {
-            inQuotes = false;
-          } else {
-            val += ch;
-          }
-        } else {
-          if (ch === '"') {
-            inQuotes = true;
-          } else if (ch === ',') {
-            row.push(val.trim());
-            val = '';
-          } else if (ch === '\r' && next === '\n') {
-            row.push(val.trim());
-            rows.push(row);
-            row = [];
-            val = '';
-            i++;
-          } else if (ch === '\n' || ch === '\r') {
-            row.push(val.trim());
-            rows.push(row);
-            row = [];
-            val = '';
-          } else {
-            val += ch;
-          }
-        }
-      }
-      if (val.length > 0 || row.length > 0) {
-        row.push(val.trim());
-        rows.push(row);
-      }
-      return rows;
-    }
-
     function formatPrice(raw) {
-      if (!raw) return '';
-      const cleaned = String(raw).replace(/mmk|ks|kyats|,/gi, '').trim();
-      const num = Number(cleaned);
+      const cleanedVal = cleanCell(raw);
+      if (!cleanedVal) return '';
+      const numStr = cleanedVal.replace(/mmk|ks|kyats|,/gi, '').trim();
+      const num = Number(numStr);
       if (!isNaN(num) && num > 0) {
         return num.toLocaleString('en-US') + ' MMK';
       }
-      return String(raw).trim();
+      return cleanedVal;
     }
 
     function isVialColumn(normHeader) {
@@ -763,7 +739,9 @@
 
     function getStartingPrice(item) {
       if (!item.options || item.options.length === 0) return 'Inquire Price';
-      return (item.options.length > 1 ? 'From ' : '') + item.options[0].price;
+      const firstPrice = item.options[0].price;
+      const hasNumericPrice = /\d/.test(firstPrice);
+      return (item.options.length > 1 && hasNumericPrice ? 'From ' : '') + firstPrice;
     }
 
     function createProductCardHTML(item, badgeOverride = '', priority = false) {
@@ -801,8 +779,8 @@
               <p class="text-[11px] text-zinc-400 mt-1 line-clamp-1">${item.notes || item.family}</p>
             </div>
             <div class="mt-3 pt-2.5 border-t border-gold/15 flex items-center justify-between gap-2">
-              <span class="text-xs sm:text-sm font-bold text-gold-champagne">${getStartingPrice(item)}</span>
-              <span class="text-[11px] text-crimson-bright group-hover:translate-x-0.5 transition font-medium">
+              <span class="text-xs sm:text-sm font-bold text-gold-champagne truncate">${getStartingPrice(item)}</span>
+              <span class="text-[11px] text-crimson-bright group-hover:translate-x-0.5 transition font-medium shrink-0">
                 ${i18n[currentLang].viewDetails} →
               </span>
             </div>
@@ -857,7 +835,7 @@
     }
 
     function handleOrderClick() {
-      if (!currentModalItem || !APPS_SCRIPT_URL) return;
+      if (!currentModalItem || !SUPABASE_URL || !SUPABASE_KEY) return;
 
       const storageKey = `bfh_track_${currentModalItem.brand}_${currentModalItem.name}`.toLowerCase().replace(/\s+/g, '_');
       const now = Date.now();
@@ -871,57 +849,54 @@
       currentModalItem.monthly_clicks += 1;
       renderPopular();
 
-      const trackUrl = `${APPS_SCRIPT_URL}?brand=${encodeURIComponent(currentModalItem.brand)}&name=${encodeURIComponent(currentModalItem.name)}&t=${now}`;
-      fetch(trackUrl, { method: 'GET', mode: 'no-cors', keepalive: true }).catch(() => {});
+      if (typeof currentModalItem.dbId === 'number') {
+        fetch(`${SUPABASE_URL}/rest/v1/rpc/increment_fragrance_click`, {
+          method: 'POST',
+          headers: getSupabaseHeaders(),
+          body: JSON.stringify({
+            row_id: currentModalItem.dbId,
+            yangon_today: getYangonTodayStr()
+          }),
+          keepalive: true
+        }).catch(() => {});
+      }
     }
 
-    function processCsvData(csvText) {
-      const rows = parseCSV(csvText);
-      if (rows.length < 2) return false;
-
-      const rawHeaders = rows[0].map(h => h.trim());
-      const normHeaders = rawHeaders.map(h => h.toLowerCase().replace(/\s+/g, '_'));
-      const idx = (name) => normHeaders.indexOf(name);
-
-      const sizeColIndices = [];
-      normHeaders.forEach((h, i) => {
-        if (h && !METADATA_COLS.has(h)) {
-          sizeColIndices.push({ index: i, rawHeader: rawHeaders[i], normHeader: h });
-        }
-      });
+    function processSupabaseRows(rows) {
+      if (!Array.isArray(rows) || rows.length === 0) return false;
 
       const todayStr = getYangonTodayStr();
       const monthStr = todayStr.slice(0, 7);
 
-      const img1Idx = idx('image_url') !== -1 ? idx('image_url') : idx('image');
-      const img2Idx = idx('image_url_2') !== -1 ? idx('image_url_2') : (idx('image_2') !== -1 ? idx('image_2') : idx('image2'));
-
-      allFragrances = rows.slice(1)
-        .filter(r => r[idx('name')] || r[idx('brand')])
+      allFragrances = rows
+        .filter(r => cleanCell(r.name) || cleanCell(r.brand))
         .map((r, index) => {
-          const statusVal = r[idx('status')] || 'In-Stock';
+          const statusVal = cleanCell(r.status) || 'In-Stock';
           const options = [];
 
-          sizeColIndices.forEach(col => {
-            const rawVal = r[col.index];
-            if (rawVal && rawVal.trim() !== '' && rawVal.trim() !== '-') {
-              const formatted = formatPrice(rawVal);
-              if (formatted) {
-                const vialFlag = isVialColumn(col.normHeader) || statusVal.toLowerCase().includes('vial');
-                const decantFlag = !vialFlag && ((col.normHeader.includes('ml') && !col.normHeader.includes('full')) || col.normHeader.includes('decant'));
-                options.push({
-                  label: formatSizeLabel(col.rawHeader, statusVal),
-                  price: formatted,
-                  isVial: vialFlag,
-                  isDecant: decantFlag
-                });
+          Object.keys(r).forEach(colKey => {
+            const normKey = colKey.toLowerCase().trim();
+            if (!METADATA_COLS.has(normKey)) {
+              const rawVal = cleanCell(r[colKey]);
+              if (rawVal) {
+                const formatted = formatPrice(rawVal);
+                if (formatted) {
+                  const vialFlag = isVialColumn(normKey) || statusVal.toLowerCase().includes('vial');
+                  const decantFlag = !vialFlag && ((normKey.includes('ml') && !normKey.includes('full')) || normKey.includes('decant'));
+                  options.push({
+                    label: formatSizeLabel(colKey, statusVal),
+                    price: formatted,
+                    isVial: vialFlag,
+                    isDecant: decantFlag
+                  });
+                }
               }
             }
           });
 
-          const rawUpdated = (idx('last_updated') !== -1 ? r[idx('last_updated')] : '').trim();
-          let tClicks = idx('today_clicks') !== -1 ? (Number(r[idx('today_clicks')]) || 0) : 0;
-          let mClicks = idx('monthly_clicks') !== -1 ? (Number(r[idx('monthly_clicks')]) || 0) : 0;
+          const rawUpdated = cleanCell(r.last_updated);
+          let tClicks = Number(r.today_clicks) || 0;
+          let mClicks = Number(r.monthly_clicks) || 0;
 
           if (rawUpdated && rawUpdated !== todayStr) {
             tClicks = 0;
@@ -930,8 +905,8 @@
             }
           }
 
-          const rawImg1 = (img1Idx !== -1 ? r[img1Idx] : '' || '').trim();
-          const rawImg2 = (img2Idx !== -1 ? r[img2Idx] : '' || '').trim();
+          const rawImg1 = cleanCell(r.image_url || r.image);
+          const rawImg2 = cleanCell(r.image_url_2 || r.image_2 || r.image2);
 
           const images = [];
           if (rawImg1) {
@@ -943,14 +918,15 @@
 
           return {
             id: index,
-            brand: r[idx('brand')] || 'Luxury House',
-            name: r[idx('name')] || 'Untitled Scent',
+            dbId: typeof r.id === 'number' ? r.id : null,
+            brand: cleanCell(r.brand) || 'Luxury House',
+            name: cleanCell(r.name) || 'Untitled Scent',
             status: statusVal,
-            family: r[idx('family')] || (idx('category') !== -1 ? r[idx('category')] : '') || 'Niche',
-            notes: r[idx('notes')] || '',
+            family: cleanCell(r.family || r.category) || 'Niche',
+            notes: cleanCell(r.notes),
             options: options,
             images: images,
-            popular: (idx('popular') !== -1 ? r[idx('popular')] : '') || '',
+            popular: cleanCell(r.popular),
             today_clicks: tClicks,
             monthly_clicks: mClicks
           };
@@ -959,7 +935,7 @@
       // Automatically sort fragrances A to Z by name
       allFragrances.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
 
-      document.getElementById('sheetBadge').textContent = '● Live Catalog Synced';
+      document.getElementById('sheetBadge').textContent = '● Live Database Synced';
       buildFamilyFilters();
       renderPopular();
       renderCatalog();
@@ -967,30 +943,33 @@
     }
 
     async function loadCatalog() {
-      const CACHE_KEY = 'bfh_catalog_csv_v5';
+      const CACHE_KEY = 'bfh_catalog_supabase_v1';
       let renderedFromCache = false;
 
       try {
-        const cachedCsv = localStorage.getItem(CACHE_KEY);
-        if (cachedCsv) {
-          renderedFromCache = processCsvData(cachedCsv);
+        const cachedJson = localStorage.getItem(CACHE_KEY);
+        if (cachedJson) {
+          renderedFromCache = processSupabaseRows(JSON.parse(cachedJson));
         }
       } catch (e) {}
 
       try {
-        const response = await fetch(GOOGLE_SHEET_CSV_URL + '&t=' + Date.now());
-        if (!response.ok) throw new Error('Network error');
-        const csvText = await response.text();
-        const ok = processCsvData(csvText);
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*&order=name.asc`, {
+          method: 'GET',
+          headers: getSupabaseHeaders()
+        });
+        if (!response.ok) throw new Error('Supabase API error: ' + response.status);
+        const rows = await response.json();
+        const ok = processSupabaseRows(rows);
         if (ok) {
-          try { localStorage.setItem(CACHE_KEY, csvText); } catch (e) {}
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify(rows)); } catch (e) {}
         } else if (!renderedFromCache) {
-          throw new Error('No data rows');
+          throw new Error('No fragrance rows found');
         }
       } catch (err) {
         console.error(err);
         if (!renderedFromCache) {
-          document.getElementById('resultCount').textContent = 'Unable to load sheet data. Please check sheet rows.';
+          document.getElementById('resultCount').textContent = 'Unable to load database. Please check Supabase table.';
         }
       }
     }
@@ -1161,7 +1140,6 @@
         thumbsContainer.classList.remove('hidden');
         thumbsContainer.classList.add('flex');
 
-        // Preload 2nd photo in background for instant switching
         const preload2 = new Image();
         preload2.src = currentModalImages[1].url;
       } else {
@@ -1185,7 +1163,9 @@
       document.getElementById('modalName').textContent = item.name;
       document.getElementById('modalFamily').textContent = `Category / Family: ${item.family}`;
 
-      const notesList = item.notes ? item.notes.split(',').map(n => n.trim()).filter(Boolean) : [item.family];
+      const notesList = item.notes
+        ? item.notes.split(',').map(n => n.trim()).filter(Boolean)
+        : [item.family, item.status];
       document.getElementById('modalNotes').innerHTML = notesList.map(note => `
         <span class="px-2.5 py-1 rounded-md text-xs bg-obsidian-elevated/80 text-zinc-200 border border-gold/20">${note}</span>
       `).join('');
@@ -1206,7 +1186,6 @@
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
 
-      // Push state so iOS Back Swipe & Android Back Key return right back here instead of closing the website
       try {
         if (!window.history.state || !window.history.state.modalOpen) {
           window.history.pushState({ modalOpen: true, itemId: id }, '', '#scent-' + id);
@@ -1276,7 +1255,7 @@
       } catch (e) {}
     }
 
-    // Touch swipe left/right on modal image to switch between photo 1 and photo 2
+    // Touch swipe left/right on modal image
     let modalTouchStartX = 0;
     const modalImageContainer = document.getElementById('modalImageContainer');
     modalImageContainer.addEventListener('touchstart', (e) => {
