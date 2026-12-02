@@ -1347,5 +1347,205 @@
 
     loadCatalog();
   </script>
+  <!-- Floating Live Chat Widget (Direct to Admin Telegram) -->
+  <div id="bfhLiveChat" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+    <!-- Chat Window -->
+    <div id="bfhChatBox" class="hidden mb-3 w-[330px] sm:w-[370px] rounded-2xl bg-obsidian-surface/95 backdrop-blur-md border border-gold/60 shadow-2xl overflow-hidden flex-col">
+      <!-- Header -->
+      <div class="px-4 py-3 bg-gradient-to-r from-crimson-deep via-obsidian to-obsidian border-b border-gold/35 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <div>
+            <h4 class="font-serif text-base font-bold text-gold-champagne leading-tight">Billion Live Concierge</h4>
+            <p class="text-[10px] text-zinc-300">Direct Chat with Admin (No VPN needed)</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleBfhChat()" aria-label="Close chat"
+                class="w-7 h-7 rounded-full bg-obsidian-elevated hover:bg-crimson text-zinc-200 hover:text-white border border-gold/30 flex items-center justify-center text-xs transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Optional Guest Name Bar -->
+      <div class="px-3.5 py-2 bg-obsidian/80 border-b border-gold/15 flex items-center gap-2">
+        <span class="text-[11px] text-zinc-400 shrink-0">Name:</span>
+        <input id="bfhChatName" type="text" placeholder="Your name (Optional)"
+               onchange="localStorage.setItem('bfh_chat_name', this.value)"
+               class="w-full bg-transparent text-xs text-gold-champagne placeholder-zinc-500 focus:outline-none" />
+        <span id="bfhChatSessionBadge" class="text-[10px] text-zinc-500 font-mono shrink-0"></span>
+      </div>
+
+      <!-- Messages List -->
+      <div id="bfhChatMessages" class="p-3.5 h-72 overflow-y-auto space-y-2.5 text-xs bg-black/40">
+        <div class="bg-obsidian-elevated border border-gold/25 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-zinc-200 max-w-[85%] leading-relaxed">
+          မင်္ဂလာပါခင်ဗျာ ✨ <span class="text-gold-champagne font-semibold">Billion Fragrance House</span> မှ ကြိုဆိုပါတယ်။ ရေမွှေးဈေးနှုန်း၊ In-Stock နှင့် Pre-Order များကို ဒီနေရာမှ တိုက်ရိုက်မေးမြန်းနိုင်ပါတယ်။
+        </div>
+      </div>
+
+      <!-- Quick Question Pills -->
+      <div class="px-3 py-1.5 bg-obsidian/90 border-t border-gold/15 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" onclick="sendQuickChat('In-Stock ရှိတဲ့ ရေမွှေးလေးတွေ မေးချင်လို့ပါ။')"
+                class="px-2.5 py-1 rounded-full text-[10px] bg-obsidian-elevated hover:border-gold text-gold-champagne border border-gold/30 whitespace-nowrap transition">
+          In-Stock မေးရန်
+        </button>
+        <button type="button" onclick="sendQuickChat('Pre-Order မှာယူပုံလေး သိချင်ပါတယ်။')"
+                class="px-2.5 py-1 rounded-full text-[10px] bg-obsidian-elevated hover:border-gold text-gold-champagne border border-gold/30 whitespace-nowrap transition">
+          Pre-Order မေးရန်
+        </button>
+        <button type="button" onclick="sendQuickChat('Decant ဈေးနှုန်းလေးတွေ သိချင်ပါတယ်။')"
+                class="px-2.5 py-1 rounded-full text-[10px] bg-obsidian-elevated hover:border-gold text-gold-champagne border border-gold/30 whitespace-nowrap transition">
+          Decant မေးရန်
+        </button>
+      </div>
+
+      <!-- Input Form -->
+      <form onsubmit="submitBfhChat(event)" class="p-2.5 bg-obsidian-surface border-t border-gold/30 flex items-center gap-2">
+        <input id="bfhChatInput" type="text" placeholder="စာရိုက်မေးမြန်းပါ..."
+               class="flex-1 bg-obsidian-elevated text-xs text-white placeholder-zinc-500 rounded-full px-3.5 py-2 border border-gold/25 focus:outline-none focus:border-gold" />
+        <button type="submit" id="bfhChatSendBtn"
+                class="px-3.5 py-2 rounded-full bg-gradient-to-r from-gold to-amber-500 hover:from-gold-champagne hover:to-gold text-obsidian font-bold text-xs shadow transition shrink-0">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Toggle Button -->
+    <button type="button" onclick="toggleBfhChat()"
+            class="ml-auto relative flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-crimson to-crimson-deep hover:from-crimson-bright hover:to-crimson text-white font-semibold text-xs sm:text-sm border border-gold/70 shadow-2xl transition active:scale-95">
+      <svg class="w-4 h-4 text-gold-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+      </svg>
+      <span>Live Chat</span>
+      <span id="bfhChatUnreadDot" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-gold text-obsidian text-[10px] font-bold flex items-center justify-center shadow">!</span>
+    </button>
+  </div>
+
+  <script>
+    (function() {
+      const CHAT_BASE = window.location.hostname.includes('billionfragrancehouse.com')
+        ? `${window.location.origin}/chat`
+        : 'https://www.billionfragrancehouse.com/chat';
+
+      let sessionId = localStorage.getItem('bfh_chat_session');
+      if (!sessionId) {
+        sessionId = 'BFH-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+        localStorage.setItem('bfh_chat_session', sessionId);
+      }
+
+      const nameInput = document.getElementById('bfhChatName');
+      const sessionBadge = document.getElementById('bfhChatSessionBadge');
+      if (nameInput) nameInput.value = localStorage.getItem('bfh_chat_name') || '';
+      if (sessionBadge) sessionBadge.textContent = '#' + sessionId;
+
+      let isChatOpen = false;
+      let lastRenderedCount = 0;
+      let pollTimer = null;
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function renderChatMessages(rows) {
+        if (!Array.isArray(rows) || rows.length === 0) return;
+        const box = document.getElementById('bfhChatMessages');
+        const welcomeBubble = `
+          <div class="bg-obsidian-elevated border border-gold/25 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-zinc-200 max-w-[85%] leading-relaxed">
+            မင်္ဂလာပါခင်ဗျာ ✨ <span class="text-gold-champagne font-semibold">Billion Fragrance House</span> မှ ကြိုဆိုပါတယ်။ ရေမွှေးဈေးနှုန်း၊ In-Stock နှင့် Pre-Order များကို ဒီနေရာမှ တိုက်ရိုက်မေးမြန်းနိုင်ပါတယ်။
+          </div>
+        `;
+        const bubbles = rows.map(m => {
+          if (m.sender === 'admin') {
+            return `
+              <div class="flex flex-col items-start">
+                <span class="text-[10px] text-gold mb-0.5 ml-1">Admin</span>
+                <div class="bg-obsidian-elevated border border-gold/45 rounded-2xl rounded-tl-sm px-3.5 py-2 text-white max-w-[85%] leading-relaxed whitespace-pre-wrap">${escapeHtml(m.text)}</div>
+              </div>
+            `;
+          }
+          return `
+            <div class="flex flex-col items-end">
+              <div class="bg-crimson/85 border border-gold/30 rounded-2xl rounded-tr-sm px-3.5 py-2 text-white max-w-[85%] leading-relaxed whitespace-pre-wrap">${escapeHtml(m.text)}</div>
+            </div>
+          `;
+        }).join('');
+
+        box.innerHTML = welcomeBubble + bubbles;
+        if (rows.length !== lastRenderedCount) {
+          box.scrollTop = box.scrollHeight;
+          const latest = rows[rows.length - 1];
+          if (!isChatOpen && latest && latest.sender === 'admin') {
+            document.getElementById('bfhChatUnreadDot').classList.remove('hidden');
+          }
+          lastRenderedCount = rows.length;
+        }
+      }
+
+      async function fetchChatHistory() {
+        try {
+          const res = await fetch(`${CHAT_BASE}/history?session_id=${encodeURIComponent(sessionId)}`);
+          if (!res.ok) return;
+          const rows = await res.json();
+          renderChatMessages(rows);
+        } catch (e) {}
+      }
+
+      window.toggleBfhChat = function() {
+        const box = document.getElementById('bfhChatBox');
+        isChatOpen = box.classList.contains('hidden');
+        if (isChatOpen) {
+          box.classList.remove('hidden');
+          box.classList.add('flex');
+          document.getElementById('bfhChatUnreadDot').classList.add('hidden');
+          fetchChatHistory();
+          clearInterval(pollTimer);
+          pollTimer = setInterval(fetchChatHistory, 3500);
+        } else {
+          box.classList.add('hidden');
+          box.classList.remove('flex');
+          clearInterval(pollTimer);
+          pollTimer = setInterval(fetchChatHistory, 10000);
+        }
+      };
+
+      window.sendQuickChat = function(text) {
+        document.getElementById('bfhChatInput').value = text;
+        submitBfhChat(new Event('submit'));
+      };
+
+      window.submitBfhChat = async function(e) {
+        e.preventDefault();
+        const input = document.getElementById('bfhChatInput');
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = '';
+
+        const box = document.getElementById('bfhChatMessages');
+        box.insertAdjacentHTML('beforeend', `
+          <div class="flex flex-col items-end">
+            <div class="bg-crimson/85 border border-gold/30 rounded-2xl rounded-tr-sm px-3.5 py-2 text-white max-w-[85%] leading-relaxed whitespace-pre-wrap">${escapeHtml(text)}</div>
+          </div>
+        `);
+        box.scrollTop = box.scrollHeight;
+
+        try {
+          await fetch(`${CHAT_BASE}/send`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              session_id: sessionId,
+              name: (nameInput && nameInput.value.trim()) || 'Website Guest',
+              text: text
+            })
+          });
+          fetchChatHistory();
+        } catch (err) {}
+      };
+
+      pollTimer = setInterval(fetchChatHistory, 10000);
+    })();
+  </script>
 </body>
 </html>
