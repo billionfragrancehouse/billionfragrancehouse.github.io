@@ -634,8 +634,8 @@
       if (url.startsWith('data:')) return url;
 
       // Route Supabase Storage images through Cloudflare /api on custom domain
-      if (IS_CUSTOM_DOMAIN && url.startsWith(DIRECT_SUPABASE_URL)) {
-        return url.replace(DIRECT_SUPABASE_URL, `${window.location.origin}/api`);
+      if (IS_CUSTOM_DOMAIN && /^https?:\/\/nchtedmoioaxutbjppke\.supabase\.co/i.test(url)) {
+        return url.replace(/^https?:\/\/nchtedmoioaxutbjppke\.supabase\.co/i, `${window.location.origin}/api`);
       }
 
       const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=view&)?id=)([a-zA-Z0-9_-]+)/);
