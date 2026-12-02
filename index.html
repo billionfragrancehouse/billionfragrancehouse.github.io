@@ -14,6 +14,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Billion Fragrance House | Niche, Decants & Pre-Order</title>
 
+  <!-- Social Media Link Preview (Open Graph & Twitter Card) -->
+  <meta name="description" content="100% Authentic Niche & Designer Fragrances • In-Stock, Vials, Decants & Pre-Order in Yangon, Myanmar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Billion Fragrance House" />
+  <meta property="og:url" content="https://www.billionfragrancehouse.com/" />
+  <meta property="og:title" content="Billion Fragrance House | Niche, Decants & Pre-Order" />
+  <meta property="og:description" content="100% Authentic Niche & Designer Fragrances • Ready-to-ship Full Bottles, Vials (1.5-2ml), Decants & Pre-Order." />
+  <meta property="og:image" content="https://www.billionfragrancehouse.com/images/Billion%20Pod%20Mart(%20Black%20-%20Gold%20Leather)%20copy.jpg" />
+  <meta property="og:image:secure_url" content="https://www.billionfragrancehouse.com/images/Billion%20Pod%20Mart(%20Black%20-%20Gold%20Leather)%20copy.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Billion Fragrance House | Niche, Decants & Pre-Order" />
+  <meta name="twitter:description" content="100% Authentic Niche & Designer Fragrances • In-Stock, Vials, Decants & Pre-Order." />
+  <meta name="twitter:image" content="https://www.billionfragrancehouse.com/images/Billion%20Pod%20Mart(%20Black%20-%20Gold%20Leather)%20copy.jpg" />
+
   <!-- PWA App Icon & Full-Screen Mode (iOS & Android) -->
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#09090B" />
@@ -386,7 +401,7 @@
     </div>
   </footer>
 
-  <!-- Showroom Detail Modal (With 2-Photo Gallery, Sticky Back/Close Header & Swipe Support) -->
+  <!-- Showroom Detail Modal -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-2.5 sm:p-4">
     <div class="bg-obsidian-surface gold-border rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl relative max-h-[92vh] flex flex-col">
       <!-- Sticky Top Navigation Bar -->
@@ -468,8 +483,10 @@
   </div>
 
   <script>
-    // Supabase Database Configuration
-    const SUPABASE_URL = "https://nchtedmoioaxutbjppke.supabase.co";
+    // Route Supabase through Cloudflare /api on custom domain to bypass Myanmar SIM restrictions
+    const DIRECT_SUPABASE_URL = "https://nchtedmoioaxutbjppke.supabase.co";
+    const IS_CUSTOM_DOMAIN = window.location.hostname.includes("billionfragrancehouse.com");
+    const SUPABASE_URL = IS_CUSTOM_DOMAIN ? `${window.location.origin}/api` : DIRECT_SUPABASE_URL;
     const SUPABASE_KEY = "sb_publishable_qerBEQp-xdfM7VUT6bHClQ_xiS8QqbE";
     const SUPABASE_TABLE = "fragrances";
     const TELEGRAM_USERNAME = "burmesejuli";
@@ -616,18 +633,15 @@
       const url = rawUrl.trim();
       if (url.startsWith('data:')) return url;
 
+      // Route Supabase Storage images through Cloudflare /api on custom domain
+      if (IS_CUSTOM_DOMAIN && url.startsWith(DIRECT_SUPABASE_URL)) {
+        return url.replace(DIRECT_SUPABASE_URL, `${window.location.origin}/api`);
+      }
+
       const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=view&)?id=)([a-zA-Z0-9_-]+)/);
       if (driveMatch && driveMatch[1]) {
         return `https://lh3.googleusercontent.com/d/${driveMatch[1]}=w800`;
       }
-
-      // Auto-compress & resize large images to fast WebP (~100KB)
-      try {
-        if (window.location.protocol.startsWith('http') && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
-          const fullUrl = new URL(url, window.location.href).href;
-          return `https://wsrv.nl/?url=${encodeURIComponent(fullUrl)}&w=800&output=webp&q=82`;
-        }
-      } catch (e) {}
 
       return url;
     }
@@ -764,7 +778,7 @@
                  ${loadingAttr}
                  decoding="async"
                  onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('img-skeleton', 'min-h-[190px]', 'sm:min-h-[230px]');"
-                 onerror="if(!this.dataset.retried && '${safeRawImg}'){this.dataset.retried='1';this.src='${safeRawImg}';return;} this.onerror=null; this.src='${FALLBACK_IMAGE}'; this.classList.remove('opacity-0'); this.parentElement.classList.remove('img-skeleton', 'min-h-[190px]', 'sm:min-h-[230px]');"
+                 onerror="if(!this.dataset.retried && '${safeRawImg}' && '${safeRawImg}' !== this.src){this.dataset.retried='1';this.src='${safeRawImg}';return;} this.onerror=null; this.src='${FALLBACK_IMAGE}'; this.classList.remove('opacity-0'); this.parentElement.classList.remove('img-skeleton', 'min-h-[190px]', 'sm:min-h-[230px]');"
                  alt="${item.brand} ${item.name}"
                  class="w-full h-auto object-contain block opacity-0 group-hover:scale-[1.03] transition-all duration-500" />
             <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${badgeClass}">
@@ -932,7 +946,6 @@
           };
         });
 
-      // Automatically sort fragrances A to Z by name
       allFragrances.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
 
       document.getElementById('sheetBadge').textContent = '● Live Database Synced';
@@ -943,7 +956,7 @@
     }
 
     async function loadCatalog() {
-      const CACHE_KEY = 'bfh_catalog_supabase_v1';
+      const CACHE_KEY = 'bfh_catalog_supabase_v2';
       let renderedFromCache = false;
 
       try {
@@ -953,11 +966,16 @@
         }
       } catch (e) {}
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
       try {
         const response = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=*&order=name.asc`, {
           method: 'GET',
-          headers: getSupabaseHeaders()
+          headers: getSupabaseHeaders(),
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
         if (!response.ok) throw new Error('Supabase API error: ' + response.status);
         const rows = await response.json();
         const ok = processSupabaseRows(rows);
@@ -967,9 +985,11 @@
           throw new Error('No fragrance rows found');
         }
       } catch (err) {
+        clearTimeout(timeoutId);
         console.error(err);
         if (!renderedFromCache) {
-          document.getElementById('resultCount').textContent = 'Unable to load database. Please check Supabase table.';
+          document.getElementById('resultCount').innerHTML =
+            'Connection slow. <button onclick="loadCatalog()" class="underline text-gold font-semibold ml-1">Tap to retry</button>';
         }
       }
     }
@@ -1004,7 +1024,6 @@
     function matchesStatusFilter(item, tabStatus) {
       const vialItem = isVialItem(item);
 
-      // Vials are kept strictly separate in their own Vials (1.5-2ml) tab
       if (tabStatus === 'Vials') {
         return vialItem;
       }
@@ -1078,7 +1097,7 @@
       delete imgEl.dataset.retried;
       imgEl.src = activeImg.url || FALLBACK_IMAGE;
       imgEl.onerror = () => {
-        if (!imgEl.dataset.retried && activeImg.rawUrl) {
+        if (!imgEl.dataset.retried && activeImg.rawUrl && activeImg.rawUrl !== imgEl.src) {
           imgEl.dataset.retried = '1';
           imgEl.src = activeImg.rawUrl;
           return;
@@ -1131,7 +1150,7 @@
             <button type="button" onclick="setModalImage(${idx})"
                     class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden border border-zinc-700 opacity-60 hover:opacity-100 bg-black transition">
               <img src="${imgObj.url || FALLBACK_IMAGE}"
-                   onerror="if(!this.dataset.retried && '${safeRaw}'){this.dataset.retried='1';this.src='${safeRaw}';return;} this.onerror=null; this.src='${FALLBACK_IMAGE}';"
+                   onerror="if(!this.dataset.retried && '${safeRaw}' && '${safeRaw}' !== this.src){this.dataset.retried='1';this.src='${safeRaw}';return;} this.onerror=null; this.src='${FALLBACK_IMAGE}';"
                    alt="Photo ${idx + 1}"
                    class="w-full h-full object-cover" />
             </button>
