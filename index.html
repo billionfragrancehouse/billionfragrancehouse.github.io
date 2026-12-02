@@ -1348,6 +1348,7 @@
     loadCatalog();
   </script>
   <!-- Floating Live Chat Widget (Direct to Admin Telegram) -->
+  <!-- Floating Live Chat Widget (Direct to Admin Telegram) -->
   <div id="bfhLiveChat" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
     <!-- Chat Window -->
     <div id="bfhChatBox" class="hidden mb-3 w-[330px] sm:w-[370px] rounded-2xl bg-obsidian-surface/95 backdrop-blur-md border border-gold/60 shadow-2xl overflow-hidden flex-col">
@@ -1360,17 +1361,23 @@
             <p class="text-[10px] text-zinc-300">Direct Chat with Admin (No VPN needed)</p>
           </div>
         </div>
-        <button type="button" onclick="toggleBfhChat()" aria-label="Close chat"
-                class="w-7 h-7 rounded-full bg-obsidian-elevated hover:bg-crimson text-zinc-200 hover:text-white border border-gold/30 flex items-center justify-center text-xs transition">
-          ✕
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="resetBfhChat()" title="Clear chat history"
+                  class="px-2.5 h-7 rounded-full bg-obsidian-elevated hover:bg-gold hover:text-obsidian text-zinc-300 border border-gold/30 text-[10px] font-medium transition">
+            Clear
+          </button>
+          <button type="button" onclick="toggleBfhChat()" aria-label="Close chat"
+                  class="w-7 h-7 rounded-full bg-obsidian-elevated hover:bg-crimson text-zinc-200 hover:text-white border border-gold/30 flex items-center justify-center text-xs transition">
+            ✕
+          </button>
+        </div>
       </div>
 
       <!-- Optional Guest Name Bar -->
       <div class="px-3.5 py-2 bg-obsidian/80 border-b border-gold/15 flex items-center gap-2">
         <span class="text-[11px] text-zinc-400 shrink-0">Name:</span>
         <input id="bfhChatName" type="text" placeholder="Your name (Optional)"
-               onchange="localStorage.setItem('bfh_chat_name', this.value)"
+               onchange="sessionStorage.setItem('bfh_chat_name', this.value)"
                class="w-full bg-transparent text-xs text-gold-champagne placeholder-zinc-500 focus:outline-none" />
         <span id="bfhChatSessionBadge" class="text-[10px] text-zinc-500 font-mono shrink-0"></span>
       </div>
@@ -1426,15 +1433,25 @@
         ? `${window.location.origin}/chat`
         : 'https://www.billionfragrancehouse.com/chat';
 
-      let sessionId = localStorage.getItem('bfh_chat_session');
+      const WELCOME_BUBBLE_HTML = `
+        <div class="bg-obsidian-elevated border border-gold/25 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-zinc-200 max-w-[85%] leading-relaxed">
+          မင်္ဂလာပါခင်ဗျာ ✨ <span class="text-gold-champagne font-semibold">Billion Fragrance House</span> မှ ကြိုဆိုပါတယ်။ ရေမွှေးဈေးနှုန်း၊ In-Stock နှင့် Pre-Order များကို ဒီနေရာမှ တိုက်ရိုက်မေးမြန်းနိုင်ပါတယ်။
+        </div>
+      `;
+
+      // Clear any previous persistent session so leaving the site resets chat automatically
+      localStorage.removeItem('bfh_chat_session');
+      localStorage.removeItem('bfh_chat_name');
+
+      let sessionId = sessionStorage.getItem('bfh_chat_session');
       if (!sessionId) {
         sessionId = 'BFH-' + Math.random().toString(36).substring(2, 6).toUpperCase();
-        localStorage.setItem('bfh_chat_session', sessionId);
+        sessionStorage.setItem('bfh_chat_session', sessionId);
       }
 
       const nameInput = document.getElementById('bfhChatName');
       const sessionBadge = document.getElementById('bfhChatSessionBadge');
-      if (nameInput) nameInput.value = localStorage.getItem('bfh_chat_name') || '';
+      if (nameInput) nameInput.value = sessionStorage.getItem('bfh_chat_name') || '';
       if (sessionBadge) sessionBadge.textContent = '#' + sessionId;
 
       let isChatOpen = false;
@@ -1451,11 +1468,6 @@
       function renderChatMessages(rows) {
         if (!Array.isArray(rows) || rows.length === 0) return;
         const box = document.getElementById('bfhChatMessages');
-        const welcomeBubble = `
-          <div class="bg-obsidian-elevated border border-gold/25 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-zinc-200 max-w-[85%] leading-relaxed">
-            မင်္ဂလာပါခင်ဗျာ ✨ <span class="text-gold-champagne font-semibold">Billion Fragrance House</span> မှ ကြိုဆိုပါတယ်။ ရေမွှေးဈေးနှုန်း၊ In-Stock နှင့် Pre-Order များကို ဒီနေရာမှ တိုက်ရိုက်မေးမြန်းနိုင်ပါတယ်။
-          </div>
-        `;
         const bubbles = rows.map(m => {
           if (m.sender === 'admin') {
             return `
@@ -1472,7 +1484,7 @@
           `;
         }).join('');
 
-        box.innerHTML = welcomeBubble + bubbles;
+        box.innerHTML = WELCOME_BUBBLE_HTML + bubbles;
         if (rows.length !== lastRenderedCount) {
           box.scrollTop = box.scrollHeight;
           const latest = rows[rows.length - 1];
@@ -1491,6 +1503,15 @@
           renderChatMessages(rows);
         } catch (e) {}
       }
+
+      window.resetBfhChat = function() {
+        sessionId = 'BFH-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+        sessionStorage.setItem('bfh_chat_session', sessionId);
+        if (sessionBadge) sessionBadge.textContent = '#' + sessionId;
+        lastRenderedCount = 0;
+        const box = document.getElementById('bfhChatMessages');
+        if (box) box.innerHTML = WELCOME_BUBBLE_HTML;
+      };
 
       window.toggleBfhChat = function() {
         const box = document.getElementById('bfhChatBox');
