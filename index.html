@@ -29,7 +29,7 @@
   <meta name="twitter:description" content="100% Authentic Niche & Designer Fragrances • In-Stock, Vials, Decants & Pre-Order." />
   <meta name="twitter:image" content="https://www.billionfragrancehouse.com/images/Billion%20Pod%20Mart(%20Black%20-%20Gold%20Leather)%20copy.jpg" />
 
-  <!-- PWA App Icon & Full-Screen Mode (iOS & Android) -->
+  <!-- PWA App Icon & Browser Favicon -->
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#09090B" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -156,7 +156,7 @@
     <span data-i18n="topBanner">100% Authentic Niche & Designer Fragrances • In-Stock, Vials, Decants & Pre-Order</span>
   </div>
 
-  <!-- Non-Sticky Header -->
+  <!-- Header -->
   <header class="relative z-30 bg-obsidian/90 backdrop-blur-md border-b border-gold/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-5 grid grid-cols-2 md:grid-cols-[auto_1fr_auto] items-center gap-y-3 gap-x-4">
       <!-- Left: Brand Logo -->
@@ -180,19 +180,28 @@
         </p>
       </div>
 
-      <!-- Right Controls: Language Switcher & Direct Telegram -->
-      <div class="order-2 md:order-3 justify-self-end flex items-center gap-2 sm:gap-3">
+      <!-- Right Controls: Language Switcher, Order Bag & Direct Telegram -->
+      <div class="order-2 md:order-3 justify-self-end flex flex-wrap items-center justify-end gap-2">
         <div class="flex items-center bg-obsidian-elevated rounded-full p-1 border border-gold/30 text-xs font-medium">
-          <button id="btn-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-full bg-gold text-obsidian font-semibold transition">
+          <button id="btn-en" onclick="setLanguage('en')" class="px-2.5 sm:px-3 py-1 rounded-full bg-gold text-obsidian font-semibold transition">
             EN
           </button>
-          <button id="btn-mm" onclick="setLanguage('mm')" class="px-3 py-1 rounded-full text-zinc-300 hover:text-white transition">
+          <button id="btn-mm" onclick="setLanguage('mm')" class="px-2.5 sm:px-3 py-1 rounded-full text-zinc-300 hover:text-white transition">
             MM
           </button>
         </div>
 
+        <button type="button" onclick="openBagModal()"
+                class="relative inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-obsidian-elevated hover:border-gold text-gold-champagne text-xs font-semibold border border-gold/40 shadow-md transition">
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span data-i18n="bagBtnLabel">Bag</span>
+          <span id="headerBagCount" class="px-1.5 py-0.2 rounded-full bg-gold text-obsidian text-[10px] font-bold">0</span>
+        </button>
+
         <a href="https://t.me/burmesejuli" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-crimson hover:bg-crimson-bright text-white text-xs font-semibold tracking-wide border border-gold/35 shadow-md transition whitespace-nowrap">
+           class="hidden sm:inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-crimson hover:bg-crimson-bright text-white text-xs font-semibold tracking-wide border border-gold/35 shadow-md transition whitespace-nowrap">
           <span data-i18n="contactAdmin">Telegram Admin</span>
         </a>
       </div>
@@ -209,7 +218,7 @@
         Discover Your Signature Scent
       </h2>
       <p class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed" data-i18n="heroSubtitle">
-        Explore ready-to-ship full bottles, official vials (1.5ml–2ml), hand-decanted samples (3ml, 5ml, 10ml, 30ml), and international pre-orders. Tap any fragrance to view details and order directly via Telegram.
+        Explore ready-to-ship full bottles, official vials (1.5ml–2ml), hand-decanted samples (3ml, 5ml, 10ml, 30ml), and international pre-orders. Add multiple items to your bag and order together via Telegram.
       </p>
 
       <!-- VIP Telegram Channel Card -->
@@ -232,7 +241,9 @@
               </svg>
               <span data-i18n="joinChannelBtn">Join Channel (@debillionaires)</span>
             </a>
-            <span class="text-[11px] text-zinc-400">t.me/debillionaires</span>
+            <a href="#deliveryWaybillSection" class="text-[11px] text-gold-champagne hover:text-gold underline underline-offset-4" data-i18n="jumpWaybillLink">
+              📦 Track Waybill &amp; Delivery Info
+            </a>
           </div>
         </div>
 
@@ -280,10 +291,10 @@
     <div id="popularGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
   </section>
 
-  <!-- Filter & Search Bar -->
+  <!-- Filter, Brand, Price Sort & Search Bar -->
   <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-7 pb-2">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <!-- Status Tabs (Vials kept strictly separate from main perfumes) -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+      <!-- Status Tabs -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="statusTabs">
         <button data-status="All" class="status-tab active px-4 py-2 rounded-full text-xs font-semibold bg-gold text-obsidian border border-gold transition whitespace-nowrap" data-i18n="tabAll">
           All Scents
@@ -302,13 +313,30 @@
         </button>
       </div>
 
-      <!-- Search Input -->
-      <div class="relative w-full md:w-80">
-        <input id="searchInput" type="text" placeholder="Search brand, perfume, category..."
-               class="w-full bg-obsidian-surface/80 text-sm text-white placeholder-zinc-500 rounded-full pl-10 pr-4 py-2.5 border border-gold/25 focus:outline-none focus:border-gold transition" />
-        <svg class="w-4 h-4 text-gold/70 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
-        </svg>
+      <!-- Brand Filter, Price Sort & Search Controls -->
+      <div class="grid grid-cols-2 sm:flex sm:items-center gap-2.5 w-full lg:w-auto">
+        <!-- Brand Select -->
+        <select id="brandFilterSelect" onchange="selectBrand(this.value)" aria-label="Filter by Brand"
+                class="bg-obsidian-surface/90 text-xs text-gold-champagne rounded-full px-3.5 py-2.5 border border-gold/30 focus:outline-none focus:border-gold transition">
+          <option value="All">All Brands</option>
+        </select>
+
+        <!-- Price Sort Select -->
+        <select id="sortOrderSelect" onchange="selectSort(this.value)" aria-label="Sort fragrances"
+                class="bg-obsidian-surface/90 text-xs text-zinc-200 rounded-full px-3.5 py-2.5 border border-gold/30 focus:outline-none focus:border-gold transition">
+          <option value="name_asc">Sort: Name (A–Z)</option>
+          <option value="price_asc">Price: Low → High</option>
+          <option value="price_desc">Price: High → Low</option>
+        </select>
+
+        <!-- Search Input -->
+        <div class="relative col-span-2 sm:w-64">
+          <input id="searchInput" type="text" placeholder="Search brand, perfume, category..."
+                 class="w-full bg-obsidian-surface/80 text-xs sm:text-sm text-white placeholder-zinc-500 rounded-full pl-9 pr-4 py-2 border border-gold/25 focus:outline-none focus:border-gold transition" />
+          <svg class="w-4 h-4 text-gold/70 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+        </div>
       </div>
     </div>
 
@@ -358,6 +386,94 @@
       <p class="font-serif text-2xl text-gold-champagne mb-2" data-i18n="noResultsTitle">No fragrances found</p>
       <p class="text-sm text-zinc-400" data-i18n="noResultsSub">Try clearing your search or switching category filters.</p>
     </div>
+
+    <!-- Delivery, Payment Policy & Express Waybill Tracking Section -->
+    <section id="deliveryWaybillSection" class="mt-14 pt-10 border-t border-gold/25">
+      <div class="text-center max-w-2xl mx-auto mb-7">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.2em] bg-gold/15 text-gold border border-gold/35 mb-2" data-i18n="policyBadge">
+          Customer Service &amp; Logistics
+        </span>
+        <h3 class="font-serif text-2xl sm:text-4xl font-bold text-white" data-i18n="policySectionTitle">
+          Payment, Delivery &amp; Waybill Tracking
+        </h3>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1.5" data-i18n="policySectionSub">
+          Clear payment guidelines for Decants &amp; Full Bottles, plus instant waybill lookup for Myanmar Fast Express Service and Safe Delivery.
+        </p>
+      </div>
+
+      <!-- 3 Policy Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <!-- Card 1: Decants & Vials -->
+        <div class="p-5 rounded-2xl bg-obsidian-surface/80 backdrop-blur-md border border-gold/30 shadow-lg">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-8 h-8 rounded-full bg-amber-950 border border-gold/50 flex items-center justify-center text-sm">🧪</span>
+            <h4 class="font-serif text-lg font-bold text-gold-champagne" data-i18n="policyDecantTitle">
+              Decants &amp; Vials (Full-Paid Only)
+            </h4>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed" data-i18n="policyDecantDesc">
+            Decants (3ml, 5ml, 10ml, 30ml) and Vials are freshly decanted upon order confirmation. Therefore, Decant orders are accepted via 100% advance payment (Full-Paid Only) and are not eligible for COD.
+          </p>
+        </div>
+
+        <!-- Card 2: Full Size Delivery & COD -->
+        <div class="p-5 rounded-2xl bg-obsidian-surface/80 backdrop-blur-md border border-gold/30 shadow-lg">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-8 h-8 rounded-full bg-emerald-950 border border-emerald-500/40 flex items-center justify-center text-sm">🚚</span>
+            <h4 class="font-serif text-lg font-bold text-gold-champagne" data-i18n="policyFullTitle">
+              Full Size: YGN/MDY COD &amp; Regional
+            </h4>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed" data-i18n="policyFullDesc">
+            Cash on Delivery (COD) is available for Full Size bottle orders in Yangon (YGN) and Mandalay (MDY). For all other townships and regions, parcels are dispatched via Express Bus Gate or Courier Service immediately after payment transfer.
+          </p>
+        </div>
+
+        <!-- Card 3: Authenticity & Official Couriers -->
+        <div class="p-5 rounded-2xl bg-obsidian-surface/80 backdrop-blur-md border border-gold/30 shadow-lg">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-8 h-8 rounded-full bg-crimson-deep border border-gold/50 flex items-center justify-center text-sm">🛡️</span>
+            <h4 class="font-serif text-lg font-bold text-gold-champagne" data-i18n="policyAuthTitle">
+              100% Authentic &amp; Express Partners
+            </h4>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed" data-i18n="policyAuthDesc">
+            Every bottle, decant, and vial is guaranteed 100% authentic. Outstation and express deliveries are safely handled via Myanmar Fast Express Service and Safe Delivery with verifiable waybills.
+          </p>
+        </div>
+      </div>
+
+      <!-- Waybill Lookup Box -->
+      <div class="max-w-3xl mx-auto p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-obsidian-surface/95 via-obsidian-surface/90 to-crimson-deep/30 border border-gold/45 shadow-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold" data-i18n="waybillEyebrow">
+              Myanmar Fast Express Service &amp; Safe Delivery
+            </span>
+            <h4 class="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5" data-i18n="waybillTitle">
+              Check Your Express Delivery Waybill
+            </h4>
+          </div>
+          <div class="flex items-center gap-1.5 text-[10px] text-zinc-300">
+            <span class="px-2 py-0.5 rounded-full bg-obsidian-elevated border border-gold/30">Myanmar Fast Express</span>
+            <span class="px-2 py-0.5 rounded-full bg-obsidian-elevated border border-gold/30">Safe Delivery</span>
+          </div>
+        </div>
+
+        <form onsubmit="lookupWaybill(event)" class="flex flex-col sm:flex-row gap-2.5">
+          <input id="waybillQueryInput" type="text" required
+                 placeholder="Enter your Phone Number (e.g. 09...) or Waybill No."
+                 class="flex-1 bg-obsidian-elevated text-xs sm:text-sm text-white placeholder-zinc-500 rounded-xl px-4 py-3 border border-gold/30 focus:outline-none focus:border-gold" />
+          <button type="submit" id="waybillSearchBtn"
+                  class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold to-amber-500 hover:from-gold-champagne hover:to-gold text-obsidian font-bold text-xs sm:text-sm shadow-lg transition shrink-0"
+                  data-i18n="waybillCheckBtn">
+            Check Waybill
+          </button>
+        </form>
+
+        <div id="waybillResults" class="mt-4 space-y-3"></div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer with Location & Phone Number -->
@@ -413,9 +529,16 @@
           <span data-i18n="modalBackBtn">Back</span>
         </button>
 
-        <button onclick="closeModal()" aria-label="Close" class="w-10 h-10 rounded-full bg-crimson/25 hover:bg-crimson text-white text-base font-bold border border-gold/50 flex items-center justify-center shadow-md transition active:scale-95">
-          ✕
-        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeModal(); openBagModal();"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obsidian-elevated hover:border-gold text-gold-champagne text-xs font-semibold border border-gold/40 transition">
+            <span>🛍️</span>
+            <span id="modalTopBagCount">0</span>
+          </button>
+          <button onclick="closeModal()" aria-label="Close" class="w-10 h-10 rounded-full bg-crimson/25 hover:bg-crimson text-white text-base font-bold border border-gold/50 flex items-center justify-center shadow-md transition active:scale-95">
+            ✕
+          </button>
+        </div>
       </div>
 
       <div id="modalScrollBody" class="overflow-y-auto grid grid-cols-1 md:grid-cols-2 pb-6 sm:pb-4">
@@ -465,24 +588,89 @@
             </div>
           </div>
 
-          <!-- Order CTA -->
-          <div class="mt-6 pt-4 border-t border-gold/20">
-            <div class="flex items-center justify-between mb-3">
+          <!-- Order CTAs: Add to Multi-Item Bag + Direct Single Order -->
+          <div class="mt-6 pt-4 border-t border-gold/20 space-y-2.5">
+            <div class="flex items-center justify-between mb-1">
               <span class="text-xs text-zinc-400" data-i18n="selectedPriceLabel">Selected Price</span>
               <span id="modalSelectedPrice" class="text-lg font-bold text-gold-champagne"></span>
             </div>
+
+            <button type="button" id="modalAddToBagBtn" onclick="addCurrentItemToBag()"
+                    class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold to-amber-500 hover:from-gold-champagne hover:to-gold text-obsidian font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition active:scale-[0.99]">
+              <span>🛍️</span>
+              <span id="modalAddToBagText" data-i18n="addToBagBtn">+ Add to Order Bag</span>
+            </button>
+
             <a id="modalOrderBtn" onclick="handleOrderClick()" href="https://t.me/burmesejuli" target="_blank" rel="noopener"
-               class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-crimson to-crimson-bright hover:from-crimson-bright hover:to-crimson text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg border border-gold/30 transition">
+               class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-crimson to-crimson-bright hover:from-crimson-bright hover:to-crimson text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg border border-gold/30 transition">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.752-.244-1.349-.374-1.297-.789.027-.216.324-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.477-1.635.099-.002.321.023.465.141.121.099.154.232.17.326.016.094.036.308.02.475z"/>
               </svg>
-              <span data-i18n="orderTelegramBtn">Order via Telegram (@burmesejuli)</span>
+              <span data-i18n="orderTelegramBtn">Direct Order This Item (@burmesejuli)</span>
             </a>
           </div>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Multi-Item Order Bag Modal (No Sign-in Required) -->
+  <div id="orderBagModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-2.5 sm:p-4">
+    <div class="bg-obsidian-surface gold-border rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+      <!-- Bag Header -->
+      <div class="px-4 py-3.5 bg-obsidian border-b border-gold/30 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🛍️</span>
+          <div>
+            <h3 class="font-serif text-xl font-bold text-gold-champagne leading-tight" data-i18n="bagModalTitle">Your Order Bag</h3>
+            <p class="text-[11px] text-zinc-400" data-i18n="bagModalSub">Combine multiple perfumes/decants &amp; send in one Telegram message</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="clearOrderBag()" class="px-2.5 py-1 rounded-full text-[11px] bg-obsidian-elevated hover:bg-crimson text-zinc-300 hover:text-white border border-gold/25 transition" data-i18n="clearBagBtn">
+            Clear
+          </button>
+          <button type="button" onclick="closeBagModal()" aria-label="Close bag" class="w-8 h-8 rounded-full bg-obsidian-elevated hover:bg-crimson text-white border border-gold/40 flex items-center justify-center text-xs transition">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Bag Items List -->
+      <div id="orderBagList" class="p-4 overflow-y-auto space-y-3 flex-1 bg-black/35"></div>
+
+      <!-- Bag Footer: City Note + Total + Telegram Submit -->
+      <div id="orderBagFooter" class="p-4 bg-obsidian border-t border-gold/30 space-y-3 shrink-0">
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1" data-i18n="bagDeliveryNoteLabel">Delivery City / Note (Optional)</label>
+          <input id="bagDeliveryNote" type="text" oninput="updateBagTelegramLink()"
+                 placeholder="e.g. Yangon (COD) / Mandalay (COD) / Taunggyi (Prepaid)"
+                 class="w-full bg-obsidian-elevated text-xs text-white placeholder-zinc-500 rounded-xl px-3.5 py-2 border border-gold/25 focus:outline-none focus:border-gold" />
+        </div>
+
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-zinc-300 font-medium" data-i18n="bagTotalLabel">Estimated Total</span>
+          <span id="orderBagTotal" class="text-lg font-bold text-gold-champagne">0 MMK</span>
+        </div>
+
+        <a id="orderBagTelegramBtn" onclick="handleBagOrderClick()" href="https://t.me/burmesejuli" target="_blank" rel="noopener"
+           class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-crimson to-crimson-bright hover:from-crimson-bright hover:to-crimson text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xl border border-gold/40 transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.752-.244-1.349-.374-1.297-.789.027-.216.324-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.477-1.635.099-.002.321.023.465.141.121.099.154.232.17.326.016.094.036.308.02.475z"/>
+          </svg>
+          <span data-i18n="bagOrderAllBtn">Order All via Telegram (@burmesejuli)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Order Bag Pill (Bottom-Left so it never overlaps Live Chat on Bottom-Right) -->
+  <button type="button" id="floatingBagBtn" onclick="openBagModal()"
+          class="hidden fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-gold to-amber-500 hover:from-gold-champagne hover:to-gold text-obsidian font-bold text-xs sm:text-sm border border-obsidian/40 shadow-2xl transition active:scale-95">
+    <span>🛍️</span>
+    <span data-i18n="floatingBagText">Order Bag</span>
+    <span id="floatingBagCount" class="px-2 py-0.5 rounded-full bg-obsidian text-gold-champagne text-[11px] font-bold">0</span>
+  </button>
 
   <script>
     // Route Supabase & Images through Cloudflare on custom domain to bypass Myanmar SIM restrictions & auto-compress
@@ -520,13 +708,16 @@
       en: {
         topBanner: "100% Authentic Niche & Designer Fragrances • In-Stock, Vials, Decants & Pre-Order",
         brandSub: "Luxury Perfumes • Vials • Decants • Pre-Order",
+        bagBtnLabel: "Bag",
+        floatingBagText: "Order Bag",
         contactAdmin: "Telegram Admin",
         heroBadge: "Curated Scent Showroom",
         heroTitle: "Discover Your Signature Scent",
-        heroSubtitle: "Explore ready-to-ship full bottles, official vials (1.5ml–2ml), hand-decanted samples (3ml, 5ml, 10ml, 30ml), and international pre-orders. Tap any fragrance to view details and order directly via Telegram.",
+        heroSubtitle: "Explore ready-to-ship full bottles, official vials (1.5ml–2ml), hand-decanted samples (3ml, 5ml, 10ml, 30ml), and international pre-orders. Add multiple items to your bag and order together via Telegram.",
         channelVipBadge: "Official Telegram Channel",
         channelCardDesc: "Join our Telegram Channel (@debillionaires) for exclusive pre-order prices, limited deals, and daily stock arrivals.",
         joinChannelBtn: "Join Channel (@debillionaires)",
+        jumpWaybillLink: "📦 Track Waybill & Delivery Info",
         preOrderBoxTitle: "Pre-Order Special Offers & Daily Updates",
         preOrderBoxDesc: "Get instant notifications on discounted international pre-order batches, flash deals, and arrival updates on our Telegram Channel.",
         joinPreOrderBtn: "Join Pre-Order Channel (@debillionaires) →",
@@ -544,24 +735,47 @@
         searchPlaceholder: "Search brand, perfume, category...",
         noResultsTitle: "No fragrances found",
         noResultsSub: "Try clearing your search or switching category filters.",
+        policyBadge: "Customer Service & Logistics",
+        policySectionTitle: "Payment, Delivery & Waybill Tracking",
+        policySectionSub: "Clear payment guidelines for Decants & Full Bottles, plus instant waybill lookup for Myanmar Fast Express Service and Safe Delivery.",
+        policyDecantTitle: "Decants & Vials (Full-Paid Only)",
+        policyDecantDesc: "Decants (3ml, 5ml, 10ml, 30ml) and Vials are freshly decanted upon order confirmation. Therefore, Decant orders are accepted via 100% advance payment (Full-Paid Only) and are not eligible for COD.",
+        policyFullTitle: "Full Size: YGN/MDY COD & Regional",
+        policyFullDesc: "Cash on Delivery (COD) is available for Full Size bottle orders in Yangon (YGN) and Mandalay (MDY). For all other townships and regions, parcels are dispatched via Express Bus Gate or Courier Service immediately after payment transfer.",
+        policyAuthTitle: "100% Authentic & Express Partners",
+        policyAuthDesc: "Every bottle, decant, and vial is guaranteed 100% authentic. Outstation and express deliveries are safely handled via Myanmar Fast Express Service and Safe Delivery with verifiable waybills.",
+        waybillEyebrow: "Myanmar Fast Express Service & Safe Delivery",
+        waybillTitle: "Check Your Express Delivery Waybill",
+        waybillCheckBtn: "Check Waybill",
         footerTagline: "Authentic Perfumes, Vials & Hand-Decanted Samples",
         modalBackBtn: "Back",
         notesLabel: "Category & Details",
         selectSizeLabel: "Select Size / Option",
         selectedPriceLabel: "Selected Price",
-        orderTelegramBtn: "Order via Telegram (@burmesejuli)",
+        addToBagBtn: "+ Add to Order Bag",
+        addedToBagBtn: "✓ Added to Order Bag!",
+        orderTelegramBtn: "Direct Order This Item (@burmesejuli)",
+        bagModalTitle: "Your Order Bag",
+        bagModalSub: "Combine multiple perfumes/decants & send in one Telegram message",
+        clearBagBtn: "Clear",
+        bagDeliveryNoteLabel: "Delivery City / Note (Optional)",
+        bagTotalLabel: "Estimated Total",
+        bagOrderAllBtn: "Order All via Telegram (@burmesejuli)",
         viewDetails: "View & Order"
       },
       mm: {
         topBanner: "၁၀၀% စစ်မှန်သော Niche & Designer ရေမွှေးများ • In-Stock, Vials, Decants နှင့် Pre-Order",
         brandSub: "စစ်မှန်သော ရေမွှေး • Vials • Decants • Pre-Order",
+        bagBtnLabel: "ခြင်းတောင်း",
+        floatingBagText: "မှာယူမည့်စာရင်း",
         contactAdmin: "Telegram ဆက်သွယ်ရန်",
         heroBadge: "Luxury Perfume Showroom",
         heroTitle: "သင့်အတွက် အလိုက်ဖက်ဆုံး ရနံ့ကို ရှာဖွေပါ",
-        heroSubtitle: "အသင့်ဝယ်ယူနိုင်သော Full Size များ၊ Official Vial (1.5ml–2ml) များ၊ Decant (3ml, 5ml, 10ml, 30ml) များနှင့် နိုင်ငံတကာ Pre-Order ရေမွှေးများကို ကြည့်ရှုပြီး Telegram မှတစ်ဆင့် တိုက်ရိုက်မှာယူနိုင်ပါသည်။",
+        heroSubtitle: "Full Size များ၊ Official Vial (1.5ml–2ml) များ၊ Decant (3ml, 5ml, 10ml, 30ml) များနှင့် Pre-Order ရေမွှေးများကို ကြည့်ရှုပြီး ၃–၄ မျိုး စုပေါင်းကာ Telegram မှ တစ်စောင်တည်း တိုက်ရိုက်မှာယူနိုင်ပါသည်။",
         channelVipBadge: "Official Telegram Channel",
         channelCardDesc: "Pre-Order အထူးဈေးနှုန်းများ၊ Batch ပိတ်ရက်နှင့် နေ့စဉ် Update များကို @debillionaires Channel တွင် ဝင်ရောက်ကြည့်ရှုနိုင်ပါသည်။",
         joinChannelBtn: "Channel သို့ ဝင်ရောက်ရန် (@debillionaires)",
+        jumpWaybillLink: "📦 Waybill စစ်ရန် နှင့် ပို့ဆောင်ရေးစည်းကမ်း",
         preOrderBoxTitle: "Pre-Order Special Offers & Daily Updates",
         preOrderBoxDesc: "နိုင်ငံတကာ Pre-Order အထူးလျှော့ဈေးများနှင့် နေ့စဉ် ရေမွှေး Update များကို Telegram Channel (@debillionaires) တွင် အချိန်နှင့်တစ်ပြေးညီ တင်ပေးနေပါသည်။",
         joinPreOrderBtn: "Pre-Order Channel သို့ ဝင်ရန် (@debillionaires) →",
@@ -579,12 +793,32 @@
         searchPlaceholder: "Brand၊ ရေမွှေးနာမည် ရှာရန်...",
         noResultsTitle: "ရေမွှေး ရှာမတွေ့ပါ",
         noResultsSub: "ရှာဖွေမှု စာသားကို ပြန်ပြင်ကြည့်ပါ သို့မဟုတ် အမျိုးအစား ပြောင်းရွေးကြည့်ပါ။",
+        policyBadge: "ငွေပေးချေမှု နှင့် ပို့ဆောင်ရေး စနစ်",
+        policySectionTitle: "ငွေပေးချေမှု၊ ပို့ဆောင်ရေး နှင့် Waybill စစ်ဆေးရန်",
+        policySectionSub: "Decant နှင့် Full Size မှာယူမှု စည်းကမ်းချက်များ နှင့် Myanmar Fast Express Service / Safe Delivery Waybill စစ်ဆေးခြင်း။",
+        policyDecantTitle: "Decants နှင့် Vials (Full-Paid သီးသန့်)",
+        policyDecantDesc: "Decant (3ml, 5ml, 10ml, 30ml) နှင့် Vial များသည် မှာယူမှသာ သီးသန့်ခွဲထုတ်ပေးရသော ပစ္စည်းဖြစ်သည့်အတွက် ငွေကြိုလွှဲစနစ် (Full-Paid Only) သီးသန့်ဖြင့်သာ လက်ခံဆောင်ရွက်ပေးပါသည် (COD မရပါ)။",
+        policyFullTitle: "Full Size (YGN/MDY COD နှင့် နယ်မြို့များ)",
+        policyFullDesc: "Full Size ပုလင်းကြီး မှာယူခြင်းအတွက် ရန်ကုန် (YGN) နှင့် မန္တလေး (MDY) မြို့တွင်း အိမ်အရောက်ငွေချေ (Cash on Delivery) ရရှိပါသည်။ ကျန်မြို့နယ်များအတွက် ငွေကြိုလွှဲပြီးသည်နှင့် သက်ဆိုင်ရာ ကားဂိတ် သို့မဟုတ် Express Service သို့ အပ်နှံပေးပို့ပေးပါသည်။",
+        policyAuthTitle: "၁၀၀% စစ်မှန်မှု နှင့် Express Delivery",
+        policyAuthDesc: "ရေမွှေးအားလုံးသည် 100% Original & Authentic ဖြစ်ကြောင်း အာမခံပါသည်။ Express ပို့ဆောင်မှုများအတွက် Myanmar Fast Express Service နှင့် Safe Delivery တို့ဖြင့် ပို့ဆောင်ပေးပါသည်။",
+        waybillEyebrow: "Myanmar Fast Express Service & Safe Delivery",
+        waybillTitle: "Express Delivery Waybill စစ်ဆေးရန်",
+        waybillCheckBtn: "Waybill စစ်မည်",
         footerTagline: "စစ်မှန်သော ရေမွှေး၊ Vial နှင့် Decant များ ရောင်းဝယ်ရေး",
         modalBackBtn: "နောက်သို့",
         notesLabel: "အမျိုးအစား နှင့် အချက်အလက်",
         selectSizeLabel: "Size ရွေးချယ်ပါ",
         selectedPriceLabel: "ကျသင့်ငွေ",
-        orderTelegramBtn: "Telegram (@burmesejuli) မှ မှာယူမည်",
+        addToBagBtn: "+ မှာယူမည့်စာရင်းထဲ ထည့်မည်",
+        addedToBagBtn: "✓ စာရင်းထဲ ထည့်ပြီးပါပြီ",
+        orderTelegramBtn: "ဒီတစ်မျိုးတည်း Telegram မှ မှာယူမည်",
+        bagModalTitle: "မှာယူမည့် ရေမွှေးစာရင်း (Order Bag)",
+        bagModalSub: "ရေမွှေးအမျိုးအစားများ စုပေါင်းပြီး Telegram သို့ တစ်စောင်တည်း ပို့နိုင်ပါသည်",
+        clearBagBtn: "အကုန်ဖျက်",
+        bagDeliveryNoteLabel: "ပို့ဆောင်ရမည့် မြို့နယ် / မှတ်ချက် (Optional)",
+        bagTotalLabel: "စုစုပေါင်း ကျသင့်ငွေ (ခန့်မှန်း)",
+        bagOrderAllBtn: "စာရင်းအားလုံး Telegram (@burmesejuli) မှ မှာယူမည်",
         viewDetails: "အသေးစိတ်ကြည့်ရန်"
       }
     };
@@ -593,13 +827,23 @@
     let allFragrances = [];
     let activePopularTab = 'today';
     let activeStatus = 'All';
+    let activeBrand = 'All';
     let activeFamily = 'All';
+    let activeSort = 'name_asc';
     let currentModalItem = null;
     let currentModalImages = [];
     let currentModalImageIndex = 0;
     let currentModalOptions = [];
     let currentSelectedOption = null;
     let savedScrollPosition = 0;
+
+    // Multi-Item Order Bag State (Persisted in localStorage, no login needed)
+    const BAG_STORAGE_KEY = 'bfh_order_bag_v1';
+    let orderBag = [];
+    try {
+      const savedBag = JSON.parse(localStorage.getItem(BAG_STORAGE_KEY) || '[]');
+      if (Array.isArray(savedBag)) orderBag = savedBag;
+    } catch (e) {}
 
     function getSupabaseHeaders() {
       const headers = {
@@ -635,7 +879,6 @@
       const url = rawUrl.trim();
       if (url.startsWith('data:')) return url;
 
-      // Route Supabase Storage images through Cloudflare /api on custom domain
       if (IS_CUSTOM_DOMAIN && /^https?:\/\/nchtedmoioaxutbjppke\.supabase\.co/i.test(url)) {
         return url.replace(/^https?:\/\/nchtedmoioaxutbjppke\.supabase\.co/i, `${window.location.origin}/api`);
       }
@@ -645,7 +888,6 @@
         return `https://lh3.googleusercontent.com/d/${driveMatch[1]}=w${width}`;
       }
 
-      // Auto-compress local GitHub / custom-domain images via Cloudflare /img proxy
       if (IS_CUSTOM_DOMAIN) {
         try {
           const resolved = new URL(url, window.location.origin);
@@ -662,14 +904,22 @@
       return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
     }
 
+    function escapeHtmlSafe(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function setLanguage(lang) {
       currentLang = lang;
       document.getElementById('btn-en').className = lang === 'en'
-        ? 'px-3 py-1 rounded-full bg-gold text-obsidian font-semibold transition'
-        : 'px-3 py-1 rounded-full text-zinc-300 hover:text-white transition';
+        ? 'px-2.5 sm:px-3 py-1 rounded-full bg-gold text-obsidian font-semibold transition'
+        : 'px-2.5 sm:px-3 py-1 rounded-full text-zinc-300 hover:text-white transition';
       document.getElementById('btn-mm').className = lang === 'mm'
-        ? 'px-3 py-1 rounded-full bg-gold text-obsidian font-semibold transition'
-        : 'px-3 py-1 rounded-full text-zinc-300 hover:text-white transition';
+        ? 'px-2.5 sm:px-3 py-1 rounded-full bg-gold text-obsidian font-semibold transition'
+        : 'px-2.5 sm:px-3 py-1 rounded-full text-zinc-300 hover:text-white transition';
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -678,6 +928,7 @@
       document.getElementById('searchInput').placeholder = i18n[lang].searchPlaceholder;
       renderPopular();
       renderCatalog();
+      renderBagUI();
       if (currentModalItem && currentSelectedOption) {
         updateModalOrderLink();
       }
@@ -694,15 +945,34 @@
       renderPopular();
     }
 
+    function parseNumericPrice(raw) {
+      const cleanedVal = cleanCell(raw);
+      if (!cleanedVal) return null;
+      const numStr = cleanedVal.replace(/mmk|ks|kyats|,/gi, '').trim();
+      const num = Number(numStr);
+      if (!isNaN(num) && num > 0) return num;
+      return null;
+    }
+
     function formatPrice(raw) {
       const cleanedVal = cleanCell(raw);
       if (!cleanedVal) return '';
-      const numStr = cleanedVal.replace(/mmk|ks|kyats|,/gi, '').trim();
-      const num = Number(numStr);
-      if (!isNaN(num) && num > 0) {
+      const num = parseNumericPrice(cleanedVal);
+      if (num !== null) {
         return num.toLocaleString('en-US') + ' MMK';
       }
       return cleanedVal;
+    }
+
+    function getItemMinNumericPrice(item) {
+      if (!item.options || item.options.length === 0) return Infinity;
+      let minVal = Infinity;
+      item.options.forEach(opt => {
+        if (typeof opt.numericPrice === 'number' && opt.numericPrice > 0 && opt.numericPrice < minVal) {
+          minVal = opt.numericPrice;
+        }
+      });
+      return minVal;
     }
 
     function isVialColumn(normHeader) {
@@ -791,21 +1061,21 @@
                  decoding="async"
                  onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('img-skeleton', 'min-h-[190px]', 'sm:min-h-[230px]');"
                  onerror="if(!this.dataset.retried && '${safeRawImg}' && '${safeRawImg}' !== this.src){this.dataset.retried='1';this.src='${safeRawImg}';return;} this.onerror=null; this.src='${FALLBACK_IMAGE}'; this.classList.remove('opacity-0'); this.parentElement.classList.remove('img-skeleton', 'min-h-[190px]', 'sm:min-h-[230px]');"
-                 alt="${item.brand} ${item.name}"
+                 alt="${escapeHtmlSafe(item.brand)} ${escapeHtmlSafe(item.name)}"
                  class="w-full h-auto object-contain block opacity-0 group-hover:scale-[1.03] transition-all duration-500" />
             <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${badgeClass}">
-              ${badgeText}
+              ${escapeHtmlSafe(badgeText)}
             </span>
             ${multiPhotoBadge}
           </div>
           <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between border-t border-gold/10">
             <div>
-              <p class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-gold font-semibold truncate">${item.brand}</p>
-              <h3 class="font-serif text-base sm:text-xl font-bold text-white mt-0.5 line-clamp-1 group-hover:text-gold-champagne transition">${item.name}</h3>
-              <p class="text-[11px] text-zinc-400 mt-1 line-clamp-1">${item.notes || item.family}</p>
+              <p class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-gold font-semibold truncate">${escapeHtmlSafe(item.brand)}</p>
+              <h3 class="font-serif text-base sm:text-xl font-bold text-white mt-0.5 line-clamp-1 group-hover:text-gold-champagne transition">${escapeHtmlSafe(item.name)}</h3>
+              <p class="text-[11px] text-zinc-400 mt-1 line-clamp-1">${escapeHtmlSafe(item.notes || item.family)}</p>
             </div>
             <div class="mt-3 pt-2.5 border-t border-gold/15 flex items-center justify-between gap-2">
-              <span class="text-xs sm:text-sm font-bold text-gold-champagne truncate">${getStartingPrice(item)}</span>
+              <span class="text-xs sm:text-sm font-bold text-gold-champagne truncate">${escapeHtmlSafe(getStartingPrice(item))}</span>
               <span class="text-[11px] text-crimson-bright group-hover:translate-x-0.5 transition font-medium shrink-0">
                 ${i18n[currentLang].viewDetails} →
               </span>
@@ -860,32 +1130,33 @@
       }
     }
 
-    function handleOrderClick() {
-      if (!currentModalItem || !SUPABASE_URL || !SUPABASE_KEY) return;
-
-      const storageKey = `bfh_track_${currentModalItem.brand}_${currentModalItem.name}`.toLowerCase().replace(/\s+/g, '_');
+    function trackClickInSupabase(item) {
+      if (!item || !SUPABASE_URL || !SUPABASE_KEY) return;
+      const storageKey = `bfh_track_${item.brand}_${item.name}`.toLowerCase().replace(/\s+/g, '_');
       const now = Date.now();
       const lastTracked = Number(localStorage.getItem(storageKey) || 0);
-      if (now - lastTracked < 3600000) {
-        return;
-      }
+      if (now - lastTracked < 3600000) return;
       localStorage.setItem(storageKey, String(now));
 
-      currentModalItem.today_clicks += 1;
-      currentModalItem.monthly_clicks += 1;
+      item.today_clicks += 1;
+      item.monthly_clicks += 1;
       renderPopular();
 
-      if (typeof currentModalItem.dbId === 'number') {
+      if (typeof item.dbId === 'number') {
         fetch(`${SUPABASE_URL}/rest/v1/rpc/increment_fragrance_click`, {
           method: 'POST',
           headers: getSupabaseHeaders(),
           body: JSON.stringify({
-            row_id: currentModalItem.dbId,
+            row_id: item.dbId,
             yangon_today: getYangonTodayStr()
           }),
           keepalive: true
         }).catch(() => {});
       }
+    }
+
+    function handleOrderClick() {
+      trackClickInSupabase(currentModalItem);
     }
 
     function processSupabaseRows(rows) {
@@ -912,6 +1183,7 @@
                   options.push({
                     label: formatSizeLabel(colKey, statusVal),
                     price: formatted,
+                    numericPrice: parseNumericPrice(rawVal),
                     isVial: vialFlag,
                     isDecant: decantFlag
                   });
@@ -969,6 +1241,7 @@
       allFragrances.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
 
       document.getElementById('sheetBadge').textContent = '● Live Database Synced';
+      buildBrandFilters();
       buildFamilyFilters();
       renderPopular();
       renderCatalog();
@@ -1014,6 +1287,34 @@
       }
     }
 
+    function buildBrandFilters() {
+      const selectEl = document.getElementById('brandFilterSelect');
+      if (!selectEl) return;
+      const pool = activeStatus === 'Vials'
+        ? allFragrances.filter(isVialItem)
+        : allFragrances.filter(item => !isVialItem(item));
+
+      const uniqueBrands = [...new Set(pool.map(f => f.brand).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+
+      if (activeBrand !== 'All' && !uniqueBrands.some(b => b.toLowerCase() === activeBrand.toLowerCase())) {
+        activeBrand = 'All';
+      }
+
+      selectEl.innerHTML = `<option value="All">All Brands (${uniqueBrands.length})</option>` +
+        uniqueBrands.map(b => `<option value="${escapeAttr(b)}" ${activeBrand === b ? 'selected' : ''}>${escapeHtmlSafe(b)}</option>`).join('');
+    }
+
+    function selectBrand(brand) {
+      activeBrand = brand;
+      renderCatalog();
+    }
+
+    function selectSort(sortVal) {
+      activeSort = sortVal;
+      renderCatalog();
+    }
+
     function buildFamilyFilters() {
       const container = document.getElementById('familyFilters');
       const pool = activeStatus === 'Vials'
@@ -1030,7 +1331,7 @@
                     ? 'bg-crimson text-white border-gold/50 font-semibold'
                     : 'bg-obsidian-elevated/70 text-zinc-400 border-zinc-800 hover:border-gold/40 hover:text-zinc-200'
                 }">
-          ${fam === 'All' ? 'All Categories' : fam}
+          ${fam === 'All' ? 'All Categories' : escapeHtmlSafe(fam)}
         </button>
       `).join('');
     }
@@ -1044,25 +1345,17 @@
     function matchesStatusFilter(item, tabStatus) {
       const vialItem = isVialItem(item);
 
-      if (tabStatus === 'Vials') {
-        return vialItem;
-      }
-      if (vialItem) {
-        return false;
-      }
-
+      if (tabStatus === 'Vials') return vialItem;
+      if (vialItem) return false;
       if (tabStatus === 'All') return true;
+
       const norm = (item.status || '').toLowerCase().replace(/[\s\-_]/g, '');
-      if (tabStatus === 'In-Stock') {
-        return norm.includes('stock');
-      }
+      if (tabStatus === 'In-Stock') return norm.includes('stock');
       if (tabStatus === 'Decants') {
         const hasDecantOption = item.options && item.options.some(o => o.isDecant);
         return norm.includes('decant') || hasDecantOption;
       }
-      if (tabStatus === 'Pre-Order') {
-        return norm.includes('pre');
-      }
+      if (tabStatus === 'Pre-Order') return norm.includes('pre');
       return norm === tabStatus.toLowerCase().replace(/[\s\-_]/g, '');
     }
 
@@ -1081,14 +1374,31 @@
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
       const filtered = allFragrances.filter(item => {
         const matchStatus = matchesStatusFilter(item, activeStatus);
+        const matchBrand = activeBrand === 'All' || item.brand.toLowerCase() === activeBrand.toLowerCase();
         const matchFamily = activeFamily === 'All' || item.family.toLowerCase() === activeFamily.toLowerCase();
         const matchQuery = !query ||
           item.brand.toLowerCase().includes(query) ||
           item.name.toLowerCase().includes(query) ||
           item.notes.toLowerCase().includes(query) ||
           item.family.toLowerCase().includes(query);
-        return matchStatus && matchFamily && matchQuery;
+        return matchStatus && matchBrand && matchFamily && matchQuery;
       });
+
+      // Apply Price or Name Sort
+      if (activeSort === 'price_asc') {
+        filtered.sort((a, b) => getItemMinNumericPrice(a) - getItemMinNumericPrice(b));
+      } else if (activeSort === 'price_desc') {
+        filtered.sort((a, b) => {
+          const pa = getItemMinNumericPrice(a);
+          const pb = getItemMinNumericPrice(b);
+          if (pa === Infinity && pb === Infinity) return 0;
+          if (pa === Infinity) return 1;
+          if (pb === Infinity) return -1;
+          return pb - pa;
+        });
+      } else {
+        filtered.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+      }
 
       const grid = document.getElementById('catalogGrid');
       const empty = document.getElementById('emptyState');
@@ -1107,6 +1417,288 @@
       grid.innerHTML = filtered.map((item, idx) => createProductCardHTML(item, '', idx < 4)).join('');
     }
 
+    // ==========================================
+    // MULTI-ITEM ORDER BAG LOGIC (NO SIGN-IN)
+    // ==========================================
+    function saveBagToStorage() {
+      try {
+        localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(orderBag));
+      } catch (e) {}
+      renderBagUI();
+    }
+
+    function addCurrentItemToBag() {
+      if (!currentModalItem || !currentSelectedOption) return;
+
+      const thumbUrl = (currentModalImages && currentModalImages[0] && currentModalImages[0].url) || FALLBACK_IMAGE;
+      const existingIdx = orderBag.findIndex(entry =>
+        entry.brand === currentModalItem.brand &&
+        entry.name === currentModalItem.name &&
+        entry.optionLabel === currentSelectedOption.label
+      );
+
+      if (existingIdx >= 0) {
+        orderBag[existingIdx].qty += 1;
+      } else {
+        orderBag.push({
+          brand: currentModalItem.brand,
+          name: currentModalItem.name,
+          optionLabel: currentSelectedOption.label,
+          priceText: currentSelectedOption.price,
+          numericPrice: typeof currentSelectedOption.numericPrice === 'number' ? currentSelectedOption.numericPrice : null,
+          thumbUrl: thumbUrl,
+          qty: 1
+        });
+      }
+
+      saveBagToStorage();
+
+      // Visual feedback on Add to Bag button
+      const btnText = document.getElementById('modalAddToBagText');
+      if (btnText) {
+        btnText.textContent = i18n[currentLang].addedToBagBtn;
+        setTimeout(() => {
+          if (btnText) btnText.textContent = i18n[currentLang].addToBagBtn;
+        }, 1400);
+      }
+    }
+
+    function updateBagQty(index, delta) {
+      if (!orderBag[index]) return;
+      orderBag[index].qty += delta;
+      if (orderBag[index].qty <= 0) {
+        orderBag.splice(index, 1);
+      }
+      saveBagToStorage();
+    }
+
+    function removeBagItem(index) {
+      orderBag.splice(index, 1);
+      saveBagToStorage();
+    }
+
+    function clearOrderBag() {
+      orderBag = [];
+      saveBagToStorage();
+    }
+
+    function renderBagUI() {
+      const totalItems = orderBag.reduce((sum, item) => sum + (item.qty || 1), 0);
+
+      const headerBadge = document.getElementById('headerBagCount');
+      const modalTopBadge = document.getElementById('modalTopBagCount');
+      const floatingBtn = document.getElementById('floatingBagBtn');
+      const floatingBadge = document.getElementById('floatingBagCount');
+
+      if (headerBadge) headerBadge.textContent = String(totalItems);
+      if (modalTopBadge) modalTopBadge.textContent = String(totalItems);
+      if (floatingBadge) floatingBadge.textContent = String(totalItems);
+
+      if (floatingBtn) {
+        if (totalItems > 0) {
+          floatingBtn.classList.remove('hidden');
+          floatingBtn.classList.add('flex');
+        } else {
+          floatingBtn.classList.add('hidden');
+          floatingBtn.classList.remove('flex');
+        }
+      }
+
+      const listEl = document.getElementById('orderBagList');
+      const footerEl = document.getElementById('orderBagFooter');
+      const totalEl = document.getElementById('orderBagTotal');
+      if (!listEl || !footerEl || !totalEl) return;
+
+      if (orderBag.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-10">
+            <p class="font-serif text-xl text-gold-champagne mb-1">${currentLang === 'mm' ? 'မှာယူမည့်စာရင်း အလွတ်ဖြစ်နေပါသည်' : 'Your order bag is empty'}</p>
+            <p class="text-xs text-zinc-400">${currentLang === 'mm' ? 'ရေမွှေးပုံများကို နှိပ်ပြီး Size ရွေးကာ "+ Add to Order Bag" နှိပ်၍ စုထည့်နိုင်ပါသည်။' : 'Tap any perfume, choose a size, and tap "+ Add to Order Bag" to combine items.'}</p>
+          </div>
+        `;
+        footerEl.classList.add('hidden');
+        return;
+      }
+
+      footerEl.classList.remove('hidden');
+
+      let totalMMK = 0;
+      let hasUnpricedItem = false;
+
+      listEl.innerHTML = orderBag.map((entry, idx) => {
+        if (typeof entry.numericPrice === 'number' && entry.numericPrice > 0) {
+          totalMMK += entry.numericPrice * entry.qty;
+        } else {
+          hasUnpricedItem = true;
+        }
+
+        return `
+          <div class="p-3 rounded-xl bg-obsidian-elevated/90 border border-gold/25 flex items-center gap-3">
+            <img src="${entry.thumbUrl || FALLBACK_IMAGE}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+                 alt="${escapeHtmlSafe(entry.name)}" class="w-14 h-14 rounded-lg object-cover bg-black border border-gold/20 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <p class="text-[10px] uppercase tracking-wider text-gold font-semibold truncate">${escapeHtmlSafe(entry.brand)}</p>
+              <p class="font-serif text-base font-bold text-white truncate">${escapeHtmlSafe(entry.name)}</p>
+              <p class="text-xs text-zinc-300">${escapeHtmlSafe(entry.optionLabel)} • <span class="text-gold-champagne font-semibold">${escapeHtmlSafe(entry.priceText)}</span></p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="updateBagQty(${idx}, -1)" class="w-7 h-7 rounded-full bg-obsidian border border-gold/30 text-white hover:border-gold text-xs font-bold">−</button>
+              <span class="w-5 text-center text-xs font-bold text-white">${entry.qty}</span>
+              <button type="button" onclick="updateBagQty(${idx}, 1)" class="w-7 h-7 rounded-full bg-obsidian border border-gold/30 text-white hover:border-gold text-xs font-bold">+</button>
+              <button type="button" onclick="removeBagItem(${idx})" aria-label="Remove item" class="ml-1 w-7 h-7 rounded-full bg-crimson/20 hover:bg-crimson text-rose-200 hover:text-white text-xs">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = totalMMK > 0
+        ? `${totalMMK.toLocaleString('en-US')} MMK${hasUnpricedItem ? ' + Inquire' : ''}`
+        : 'Inquire Admin';
+
+      updateBagTelegramLink();
+    }
+
+    function updateBagTelegramLink() {
+      const btn = document.getElementById('orderBagTelegramBtn');
+      if (!btn || orderBag.length === 0) return;
+
+      const noteInput = document.getElementById('bagDeliveryNote');
+      const deliveryNote = noteInput ? noteInput.value.trim() : '';
+
+      let totalMMK = 0;
+      const lines = orderBag.map((entry, idx) => {
+        if (typeof entry.numericPrice === 'number' && entry.numericPrice > 0) {
+          const subtotal = entry.numericPrice * entry.qty;
+          totalMMK += subtotal;
+          return `${idx + 1}. ${entry.brand} - ${entry.name} (${entry.optionLabel}) x${entry.qty} — ${subtotal.toLocaleString('en-US')} MMK`;
+        }
+        return `${idx + 1}. ${entry.brand} - ${entry.name} (${entry.optionLabel}) x${entry.qty} — ${entry.priceText}`;
+      });
+
+      const msg = currentLang === 'mm'
+        ? `ဟယ်လို Billion Fragrance House,\nအောက်ပါ ရေမွှေးများ စုပေါင်းမှာယူလိုပါတယ် —\n\n${lines.join('\n')}${totalMMK > 0 ? `\n\n💰 စုစုပေါင်း: ${totalMMK.toLocaleString('en-US')} MMK` : ''}${deliveryNote ? `\n📍 မြို့နယ်/မှတ်ချက်: ${deliveryNote}` : ''}`
+        : `Hello Billion Fragrance House,\nI would like to order the following items:\n\n${lines.join('\n')}${totalMMK > 0 ? `\n\n💰 Total: ${totalMMK.toLocaleString('en-US')} MMK` : ''}${deliveryNote ? `\n📍 Delivery / Note: ${deliveryNote}` : ''}`;
+
+      btn.href = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function openBagModal() {
+      renderBagUI();
+      const modal = document.getElementById('orderBagModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBagModal() {
+      const modal = document.getElementById('orderBagModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function handleBagOrderClick() {
+      orderBag.forEach(entry => {
+        const matched = allFragrances.find(f => f.brand === entry.brand && f.name === entry.name);
+        if (matched) trackClickInSupabase(matched);
+      });
+    }
+
+    document.getElementById('orderBagModal').addEventListener('click', (e) => {
+      if (e.target.id === 'orderBagModal') closeBagModal();
+    });
+
+    // ==========================================
+    // WAYBILL LOOKUP (Myanmar Fast Express & Safe Delivery)
+    // ==========================================
+    async function lookupWaybill(e) {
+      e.preventDefault();
+      const input = document.getElementById('waybillQueryInput');
+      const resultsBox = document.getElementById('waybillResults');
+      const btn = document.getElementById('waybillSearchBtn');
+      const rawQuery = (input.value || '').trim();
+      if (!rawQuery) return;
+
+      const cleanQuery = rawQuery.replace(/\s+/g, '');
+      btn.disabled = true;
+      resultsBox.innerHTML = `<p class="text-xs text-gold-champagne animate-pulse">${currentLang === 'mm' ? 'Waybill ရှာဖွေနေပါသည်...' : 'Searching waybill records...'}</p>`;
+
+      try {
+        const filter = `or=(phone.eq.${encodeURIComponent(cleanQuery)},waybill_no.ilike.${encodeURIComponent(cleanQuery)})`;
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/waybills?${filter}&order=id.desc&limit=10`, {
+          method: 'GET',
+          headers: getSupabaseHeaders()
+        });
+        btn.disabled = false;
+
+        if (!res.ok) throw new Error('Lookup failed');
+        const rows = await res.json();
+
+        if (!Array.isArray(rows) || rows.length === 0) {
+          resultsBox.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-obsidian/80 border border-gold/25 text-xs text-zinc-300">
+              ${currentLang === 'mm'
+                ? 'လက်ရှိ စာရင်းထဲတွင် ထိုဖုန်းနံပါတ် / Waybill နံပါတ် မတွေ့သေးပါ။ (ပစ္စည်းအပ်ပြီး မကြာမီ ထည့်သွင်းပေးပါမည် သို့မဟုတ် Live Chat မှ မေးမြန်းနိုင်ပါသည်)'
+                : 'No waybill record found for that phone or waybill number yet. Please check your digits or ask via Live Chat.'}
+            </div>
+          `;
+          return;
+        }
+
+        resultsBox.innerHTML = rows.map(row => {
+          const courierName = cleanCell(row.courier) || 'Express Delivery';
+          const waybillNo = cleanCell(row.waybill_no) || '-';
+          const custName = cleanCell(row.customer_name) || 'Valued Customer';
+          const statusText = cleanCell(row.status) || 'Shipped / Waybill Issued';
+          const notesText = cleanCell(row.notes);
+          const rawSlip = cleanCell(row.waybill_image);
+          const slipUrl = rawSlip ? normalizeImageUrl(rawSlip, 800) : '';
+          const dateStr = row.created_at ? new Date(row.created_at).toLocaleDateString('en-GB') : '';
+
+          return `
+            <div class="p-4 rounded-xl bg-obsidian/90 border border-gold/45 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-crimson/30 text-gold-champagne border border-gold/40">
+                  🚚 ${escapeHtmlSafe(courierName)}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-500/40">
+                  ${escapeHtmlSafe(statusText)}
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div>
+                  <p class="text-[11px] text-zinc-400">Waybill No. (${escapeHtmlSafe(custName)}${dateStr ? ' • ' + dateStr : ''})</p>
+                  <p class="text-base sm:text-lg font-mono font-bold text-white tracking-wide">${escapeHtmlSafe(waybillNo)}</p>
+                </div>
+                <button type="button" onclick="navigator.clipboard && navigator.clipboard.writeText('${escapeAttr(waybillNo)}'); this.textContent='✓ Copied';"
+                        class="px-3 py-1.5 rounded-lg bg-obsidian-elevated hover:bg-gold hover:text-obsidian text-gold-champagne text-xs font-semibold border border-gold/35 transition">
+                  Copy Waybill
+                </button>
+              </div>
+
+              ${notesText ? `<p class="text-xs text-zinc-300">📍 ${escapeHtmlSafe(notesText)}</p>` : ''}
+
+              ${slipUrl ? `
+                <div class="pt-2 border-t border-gold/15">
+                  <p class="text-[11px] text-zinc-400 mb-1.5">Waybill Slip Photo:</p>
+                  <a href="${escapeAttr(rawSlip)}" target="_blank" rel="noopener" class="inline-block">
+                    <img src="${escapeAttr(slipUrl)}" alt="Waybill Slip" class="max-h-52 rounded-lg border border-gold/30 object-contain bg-black" />
+                  </a>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        btn.disabled = false;
+        resultsBox.innerHTML = `<p class="text-xs text-rose-300">Connection slow. Please try again.</p>`;
+      }
+    }
+
+    // ==========================================
+    // PRODUCT DETAIL MODAL LOGIC
+    // ==========================================
     function setModalImage(index) {
       if (!currentModalImages || currentModalImages.length === 0) return;
       const total = currentModalImages.length;
@@ -1206,12 +1798,12 @@
         ? item.notes.split(',').map(n => n.trim()).filter(Boolean)
         : [item.family, item.status];
       document.getElementById('modalNotes').innerHTML = notesList.map(note => `
-        <span class="px-2.5 py-1 rounded-md text-xs bg-obsidian-elevated/80 text-zinc-200 border border-gold/20">${note}</span>
+        <span class="px-2.5 py-1 rounded-md text-xs bg-obsidian-elevated/80 text-zinc-200 border border-gold/20">${escapeHtmlSafe(note)}</span>
       `).join('');
 
       currentModalOptions = item.options && item.options.length > 0
         ? item.options
-        : [{ label: 'Standard Inquiry', price: 'Contact Admin' }];
+        : [{ label: 'Standard Inquiry', price: 'Contact Admin', numericPrice: null }];
 
       currentSelectedOption = currentModalOptions[0];
       renderSizeOptions();
@@ -1243,8 +1835,8 @@
                       ? 'bg-crimson/25 border-gold text-white'
                       : 'bg-obsidian-elevated/90 border-zinc-800 text-zinc-300 hover:border-gold/40'
                   }">
-            <div class="text-xs font-semibold">${opt.label}</div>
-            <div class="text-xs text-gold-champagne mt-0.5">${opt.price}</div>
+            <div class="text-xs font-semibold">${escapeHtmlSafe(opt.label)}</div>
+            <div class="text-xs text-gold-champagne mt-0.5">${escapeHtmlSafe(opt.price)}</div>
           </button>
         `;
       }).join('');
@@ -1312,7 +1904,6 @@
       }
     }, { passive: true });
 
-    // Intercept iOS Back Swipe & Android Hardware/Gesture Back Button
     window.addEventListener('popstate', () => {
       const modal = document.getElementById('detailModal');
       if (modal && !modal.classList.contains('hidden')) {
@@ -1331,6 +1922,7 @@
         });
         btn.className = 'status-tab active px-4 py-2 rounded-full text-xs font-semibold bg-gold text-obsidian border border-gold transition whitespace-nowrap';
         activeStatus = btn.getAttribute('data-status');
+        buildBrandFilters();
         buildFamilyFilters();
         renderCatalog();
       });
@@ -1338,16 +1930,16 @@
 
     document.getElementById('searchInput').addEventListener('input', renderCatalog);
 
-    // Register Service Worker for Android & iOS PWA Support
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
+    renderBagUI();
     loadCatalog();
   </script>
-  <!-- Floating Live Chat Widget (Direct to Admin Telegram) -->
+
   <!-- Floating Live Chat Widget (Direct to Admin Telegram) -->
   <div id="bfhLiveChat" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
     <!-- Chat Window -->
@@ -1439,7 +2031,6 @@
         </div>
       `;
 
-      // Clear any previous persistent session so leaving the site resets chat automatically
       localStorage.removeItem('bfh_chat_session');
       localStorage.removeItem('bfh_chat_name');
 
