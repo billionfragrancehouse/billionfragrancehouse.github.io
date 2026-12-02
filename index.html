@@ -483,7 +483,7 @@
   </div>
 
   <script>
-    // Route Supabase through Cloudflare /api on custom domain to bypass Myanmar SIM restrictions
+    // Route Supabase & Images through Cloudflare on custom domain to bypass Myanmar SIM restrictions & auto-compress
     const DIRECT_SUPABASE_URL = "https://nchtedmoioaxutbjppke.supabase.co";
     const IS_CUSTOM_DOMAIN = window.location.hostname.includes("billionfragrancehouse.com");
     const SUPABASE_URL = IS_CUSTOM_DOMAIN ? `${window.location.origin}/api` : DIRECT_SUPABASE_URL;
@@ -628,7 +628,7 @@
       return `${yyyy}-${mm}-${dd}`;
     }
 
-    function normalizeImageUrl(rawUrl) {
+    function normalizeImageUrl(rawUrl, width = 450) {
       if (!rawUrl) return '';
       const url = rawUrl.trim();
       if (url.startsWith('data:')) return url;
@@ -640,7 +640,17 @@
 
       const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=view&)?id=)([a-zA-Z0-9_-]+)/);
       if (driveMatch && driveMatch[1]) {
-        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}=w800`;
+        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}=w${width}`;
+      }
+
+      // Auto-compress local GitHub / custom-domain images via Cloudflare /img proxy
+      if (IS_CUSTOM_DOMAIN) {
+        try {
+          const resolved = new URL(url, window.location.origin);
+          if (resolved.hostname.endsWith('billionfragrancehouse.com') && !resolved.pathname.startsWith('/img/') && !resolved.pathname.startsWith('/api/')) {
+            return `${window.location.origin}/img${resolved.pathname}?w=${width}`;
+          }
+        } catch (e) {}
       }
 
       return url;
@@ -924,10 +934,18 @@
 
           const images = [];
           if (rawImg1) {
-            images.push({ url: normalizeImageUrl(rawImg1), rawUrl: rawImg1 });
+            images.push({
+              url: normalizeImageUrl(rawImg1, 450),
+              modalUrl: normalizeImageUrl(rawImg1, 900),
+              rawUrl: rawImg1
+            });
           }
           if (rawImg2) {
-            images.push({ url: normalizeImageUrl(rawImg2), rawUrl: rawImg2 });
+            images.push({
+              url: normalizeImageUrl(rawImg2, 450),
+              modalUrl: normalizeImageUrl(rawImg2, 900),
+              rawUrl: rawImg2
+            });
           }
 
           return {
@@ -1095,7 +1113,7 @@
 
       const imgEl = document.getElementById('modalImage');
       delete imgEl.dataset.retried;
-      imgEl.src = activeImg.url || FALLBACK_IMAGE;
+      imgEl.src = activeImg.modalUrl || activeImg.url || FALLBACK_IMAGE;
       imgEl.onerror = () => {
         if (!imgEl.dataset.retried && activeImg.rawUrl && activeImg.rawUrl !== imgEl.src) {
           imgEl.dataset.retried = '1';
@@ -1129,7 +1147,7 @@
 
       currentModalImages = item.images && item.images.length > 0
         ? item.images
-        : [{ url: FALLBACK_IMAGE, rawUrl: '' }];
+        : [{ url: FALLBACK_IMAGE, modalUrl: FALLBACK_IMAGE, rawUrl: '' }];
       currentModalImageIndex = 0;
 
       const prevBtn = document.getElementById('modalPrevBtn');
@@ -1160,7 +1178,7 @@
         thumbsContainer.classList.add('flex');
 
         const preload2 = new Image();
-        preload2.src = currentModalImages[1].url;
+        preload2.src = currentModalImages[1].modalUrl || currentModalImages[1].url;
       } else {
         prevBtn.classList.add('hidden');
         prevBtn.classList.remove('flex');
