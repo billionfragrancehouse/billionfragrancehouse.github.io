@@ -159,9 +159,7 @@
     <span data-i18n="topBanner">100% Authentic Niche & Designer Fragrances • In-Stock, Vials, Decants & Pre-Order</span>
   </div>
 
-  <!-- Header -->
-  <!-- Header -->
-  <!-- Header -->
+  <!-- Header (Dead-Centered Title) -->
   <header class="relative z-30 bg-obsidian/90 backdrop-blur-md border-b border-gold/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-5 grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-y-3 gap-x-4">
       <!-- Left: Brand Logo -->
@@ -593,7 +591,7 @@
             </div>
           </div>
 
-          <!-- Order CTAs: Add to Multi-Item Bag + Direct Single Order -->
+          <!-- Order CTAs: Add to Multi-Item Bag + Direct Single Order / Restock Inquiry -->
           <div class="mt-6 pt-4 border-t border-gold/20 space-y-2.5">
             <div class="flex items-center justify-between mb-1">
               <span class="text-xs text-zinc-400" data-i18n="selectedPriceLabel">Selected Price</span>
@@ -608,10 +606,10 @@
 
             <a id="modalOrderBtn" onclick="handleOrderClick()" href="https://t.me/burmesejuli" target="_blank" rel="noopener"
                class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-crimson to-crimson-bright hover:from-crimson-bright hover:to-crimson text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg border border-gold/30 transition">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.752-.244-1.349-.374-1.297-.789.027-.216.324-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.477-1.635.099-.002.321.023.465.141.121.099.154.232.17.326.016.094.036.308.02.475z"/>
               </svg>
-              <span data-i18n="orderTelegramBtn">Direct Order This Item (@burmesejuli)</span>
+              <span id="modalOrderBtnText" data-i18n="orderTelegramBtn">Direct Order This Item (@burmesejuli)</span>
             </a>
           </div>
         </div>
@@ -760,6 +758,7 @@
         addToBagBtn: "+ Add to Order Bag",
         addedToBagBtn: "✓ Added to Order Bag!",
         orderTelegramBtn: "Direct Order This Item (@burmesejuli)",
+        inquireRestockBtn: "Inquire Restock Date (@burmesejuli)",
         bagModalTitle: "Your Order Bag",
         bagModalSub: "Combine multiple perfumes/decants & send in one Telegram message",
         clearBagBtn: "Clear",
@@ -818,6 +817,7 @@
         addToBagBtn: "+ မှာယူမည့်စာရင်းထဲ ထည့်မည်",
         addedToBagBtn: "✓ စာရင်းထဲ ထည့်ပြီးပါပြီ",
         orderTelegramBtn: "ဒီတစ်မျိုးတည်း Telegram မှ မှာယူမည်",
+        inquireRestockBtn: "ပြန်ရောက်မည့်ရက် မေးမြန်းရန် (@burmesejuli)",
         bagModalTitle: "မှာယူမည့် ရေမွှေးစာရင်း (Order Bag)",
         bagModalSub: "ရေမွှေးအမျိုးအစားများ စုပေါင်းပြီး Telegram သို့ တစ်စောင်တည်း ပို့နိုင်ပါသည်",
         clearBagBtn: "အကုန်ဖျက်",
@@ -997,6 +997,11 @@
       return false;
     }
 
+    function isOutOfStockItem(item) {
+      const s = (item.status || '').toLowerCase().replace(/[\s\-_]/g, '');
+      return s.includes('outofstock') || s.includes('soldout');
+    }
+
     function formatSizeLabel(rawHeader, status) {
       const clean = rawHeader.toLowerCase().replace(/^price[_\s-]*/, '').replace(/[\s_-]+/g, '');
       const statusLower = (status || '').toLowerCase();
@@ -1029,11 +1034,6 @@
       return pretty.charAt(0).toUpperCase() + pretty.slice(1);
     }
 
-    function isOutOfStockItem(item) {
-      const s = (item.status || '').toLowerCase().replace(/[\s\-_]/g, '');
-      return s.includes('outofstock') || s.includes('soldout');
-    }
-
     function getStatusBadgeStyle(status) {
       const s = (status || '').toLowerCase().replace(/[\s\-_]/g, '');
       if (s.includes('outofstock') || s.includes('soldout')) return 'bg-zinc-900/95 text-rose-300/90 border border-rose-500/35';
@@ -1045,7 +1045,14 @@
       return 'bg-zinc-900/90 text-zinc-300 border border-zinc-700';
     }
 
-   function createProductCardHTML(item, badgeOverride = '', priority = false) {
+    function getStartingPrice(item) {
+      if (!item.options || item.options.length === 0) return 'Inquire Price';
+      const firstPrice = item.options[0].price;
+      const hasNumericPrice = /\d/.test(firstPrice);
+      return (item.options.length > 1 && hasNumericPrice ? 'From ' : '') + firstPrice;
+    }
+
+    function createProductCardHTML(item, badgeOverride = '', priority = false) {
       const badgeText = badgeOverride || item.status;
       const badgeClass = badgeOverride
         ? 'bg-gradient-to-r from-crimson to-amber-700 text-gold-champagne border border-gold/60 shadow'
@@ -1096,11 +1103,11 @@
       const section = document.getElementById('popularSection');
 
       const qualifiedToday = allFragrances
-        .filter(item => item.today_clicks >= TODAY_POPULAR_MIN || (item.popular || '').toLowerCase().includes('today'))
+        .filter(item => !isOutOfStockItem(item) && (item.today_clicks >= TODAY_POPULAR_MIN || (item.popular || '').toLowerCase().includes('today')))
         .sort((a, b) => b.today_clicks - a.today_clicks);
 
       const qualifiedMonthly = allFragrances
-        .filter(item => item.monthly_clicks >= MONTHLY_POPULAR_MIN || (item.popular || '').toLowerCase().includes('month'))
+        .filter(item => !isOutOfStockItem(item) && (item.monthly_clicks >= MONTHLY_POPULAR_MIN || (item.popular || '').toLowerCase().includes('month')))
         .sort((a, b) => b.monthly_clicks - a.monthly_clicks);
 
       if (qualifiedToday.length === 0 && qualifiedMonthly.length === 0) {
@@ -1434,7 +1441,7 @@
     }
 
     function addCurrentItemToBag() {
-      if (!currentModalItem || !currentSelectedOption) return;
+      if (!currentModalItem || !currentSelectedOption || isOutOfStockItem(currentModalItem)) return;
 
       const thumbUrl = (currentModalImages && currentModalImages[0] && currentModalImages[0].url) || FALLBACK_IMAGE;
       const existingIdx = orderBag.findIndex(entry =>
@@ -1459,7 +1466,6 @@
 
       saveBagToStorage();
 
-      // Visual feedback on Add to Bag button
       const btnText = document.getElementById('modalAddToBagText');
       if (btnText) {
         btnText.textContent = i18n[currentLang].addedToBagBtn;
@@ -1859,7 +1865,9 @@
       if (!currentModalItem || !currentSelectedOption) return;
 
       const addBagBtn = document.getElementById('modalAddToBagBtn');
+      const orderBtnTextEl = document.getElementById('modalOrderBtnText');
       const isSoldOut = isOutOfStockItem(currentModalItem);
+
       if (addBagBtn) {
         if (isSoldOut) {
           addBagBtn.classList.add('hidden');
@@ -1868,6 +1876,12 @@
           addBagBtn.classList.remove('hidden');
           addBagBtn.classList.add('flex');
         }
+      }
+
+      if (orderBtnTextEl) {
+        orderBtnTextEl.textContent = isSoldOut
+          ? i18n[currentLang].inquireRestockBtn
+          : i18n[currentLang].orderTelegramBtn;
       }
 
       document.getElementById('modalSelectedPrice').textContent = currentSelectedOption.price;
@@ -1881,9 +1895,17 @@
         }
       } catch (e) {}
 
-      const msg = currentLang === 'mm'
-        ? `ဟယ်လို ,\n• ရေမွှေး: ${currentModalItem.brand} - ${currentModalItem.name}\n• Size: ${currentSelectedOption.label} (${currentSelectedOption.price})\nမှာယူလိုပါတယ်။${photoLink ? `\n\n📸 ပုံ: ${photoLink}` : ''}`
-        : `Hello,\n• Fragrance: ${currentModalItem.brand} - ${currentModalItem.name}\n• Option: ${currentSelectedOption.label} (${currentSelectedOption.price})\nI would like to place an order.${photoLink ? `\n\n📸 Photo: ${photoLink}` : ''}`;
+      let msg = '';
+      if (isSoldOut) {
+        msg = currentLang === 'mm'
+          ? `ဟယ်လို ,\n• ရေမွှေး: ${currentModalItem.brand} - ${currentModalItem.name}\n• Option: ${currentSelectedOption.label}\nလက်ရှိ Out of Stock ဖြစ်နေလို့ ဘယ်တော့လောက် ပြန်ရောက်မလဲ သိချင်ပါတယ်။${photoLink ? `\n\n📸 ပုံ: ${photoLink}` : ''}`
+          : `Hello,\n• Fragrance: ${currentModalItem.brand} - ${currentModalItem.name}\n• Option: ${currentSelectedOption.label}\nThis item is currently Out of Stock. Could you let me know when it will be restocked?${photoLink ? `\n\n📸 Photo: ${photoLink}` : ''}`;
+      } else {
+        msg = currentLang === 'mm'
+          ? `ဟယ်လို ,\n• ရေမွှေး: ${currentModalItem.brand} - ${currentModalItem.name}\n• Size: ${currentSelectedOption.label} (${currentSelectedOption.price})\nမှာယူလိုပါတယ်။${photoLink ? `\n\n📸 ပုံ: ${photoLink}` : ''}`
+          : `Hello,\n• Fragrance: ${currentModalItem.brand} - ${currentModalItem.name}\n• Option: ${currentSelectedOption.label} (${currentSelectedOption.price})\nI would like to place an order.${photoLink ? `\n\n📸 Photo: ${photoLink}` : ''}`;
+      }
+
       document.getElementById('modalOrderBtn').href = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(msg)}`;
     }
 
