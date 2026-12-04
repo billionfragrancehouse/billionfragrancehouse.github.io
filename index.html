@@ -1029,8 +1029,15 @@
       return pretty.charAt(0).toUpperCase() + pretty.slice(1);
     }
 
+    function isOutOfStockItem(item) {
+      const s = (item.status || '').toLowerCase().replace(/[\s\-_]/g, '');
+      return s.includes('outofstock') || s.includes('soldout');
+    }
+
     function getStatusBadgeStyle(status) {
       const s = (status || '').toLowerCase().replace(/[\s\-_]/g, '');
+      if (s.includes('outofstock') || s.includes('soldout')) return 'bg-zinc-900/95 text-rose-300/90 border border-rose-500/35';
+      if (s.includes('comingsoon')) return 'bg-purple-950/90 text-purple-200 border border-purple-400/50 shadow';
       if (s.includes('stock')) return 'bg-emerald-950/90 text-emerald-300 border border-emerald-500/40';
       if (s.includes('vial')) return 'bg-indigo-950/90 text-indigo-200 border border-indigo-400/40';
       if (s.includes('decant')) return 'bg-amber-950/90 text-gold-champagne border border-gold/50';
@@ -1038,14 +1045,7 @@
       return 'bg-zinc-900/90 text-zinc-300 border border-zinc-700';
     }
 
-    function getStartingPrice(item) {
-      if (!item.options || item.options.length === 0) return 'Inquire Price';
-      const firstPrice = item.options[0].price;
-      const hasNumericPrice = /\d/.test(firstPrice);
-      return (item.options.length > 1 && hasNumericPrice ? 'From ' : '') + firstPrice;
-    }
-
-    function createProductCardHTML(item, badgeOverride = '', priority = false) {
+   function createProductCardHTML(item, badgeOverride = '', priority = false) {
       const badgeText = badgeOverride || item.status;
       const badgeClass = badgeOverride
         ? 'bg-gradient-to-r from-crimson to-amber-700 text-gold-champagne border border-gold/60 shadow'
@@ -1053,6 +1053,7 @@
       const loadingAttr = priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
       const primaryImg = item.images && item.images.length > 0 ? item.images[0] : { url: FALLBACK_IMAGE, rawUrl: '' };
       const safeRawImg = escapeAttr(primaryImg.rawUrl);
+      const outDimClass = isOutOfStockItem(item) ? 'opacity-50 grayscale-[45%]' : '';
       const multiPhotoBadge = item.images && item.images.length > 1
         ? `<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-obsidian/80 text-gold-champagne border border-gold/40 backdrop-blur-sm">1 / ${item.images.length}</span>`
         : '';
@@ -1067,7 +1068,7 @@
                  onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('img-skeleton', 'min-h-[190px]', 'sm:min-h-[230px]');"
                  onerror="if(!this.dataset.retried && '${safeRawImg}' && '${safeRawImg}' !== this.src){this.dataset.retried='1';this.src='${safeRawImg}';return;} this.onerror=null; this.src='${FALLBACK_IMAGE}'; this.classList.remove('opacity-0'); this.parentElement.classList.remove('img-skeleton', 'min-h-[190px]', 'sm:min-h-[230px]');"
                  alt="${escapeHtmlSafe(item.brand)} ${escapeHtmlSafe(item.name)}"
-                 class="w-full h-auto object-contain block opacity-0 group-hover:scale-[1.03] transition-all duration-500" />
+                 class="w-full h-auto object-contain block opacity-0 ${outDimClass} group-hover:scale-[1.03] transition-all duration-500" />
             <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${badgeClass}">
               ${escapeHtmlSafe(badgeText)}
             </span>
@@ -1355,7 +1356,7 @@
       if (tabStatus === 'All') return true;
 
       const norm = (item.status || '').toLowerCase().replace(/[\s\-_]/g, '');
-      if (tabStatus === 'In-Stock') return norm.includes('stock');
+      if (tabStatus === 'In-Stock') return !isOutOfStockItem(item) && norm.includes('stock');
       if (tabStatus === 'Decants') {
         const hasDecantOption = item.options && item.options.some(o => o.isDecant);
         return norm.includes('decant') || hasDecantOption;
@@ -1856,6 +1857,19 @@
 
     function updateModalOrderLink() {
       if (!currentModalItem || !currentSelectedOption) return;
+
+      const addBagBtn = document.getElementById('modalAddToBagBtn');
+      const isSoldOut = isOutOfStockItem(currentModalItem);
+      if (addBagBtn) {
+        if (isSoldOut) {
+          addBagBtn.classList.add('hidden');
+          addBagBtn.classList.remove('flex');
+        } else {
+          addBagBtn.classList.remove('hidden');
+          addBagBtn.classList.add('flex');
+        }
+      }
+
       document.getElementById('modalSelectedPrice').textContent = currentSelectedOption.price;
 
       let photoLink = '';
