@@ -154,6 +154,24 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-crimson selection:text-white">
 
+  <!-- Luxury Dot-Matrix Light Wave Preloader (Splash Screen) -->
+  <div id="bfhPreloader" class="fixed inset-0 z-[100] bg-[#09090B] flex items-center justify-center transition-opacity duration-700">
+    <canvas id="bfhDotCanvas" class="absolute inset-0 w-full h-full"></canvas>
+
+    <!-- Center Subtle Brand Mark -->
+    <div class="relative z-10 text-center pointer-events-none select-none px-4">
+      <span class="brand-script-title text-5xl sm:text-6xl metallic-gold">Billion</span>
+      <p class="text-[10px] sm:text-xs tracking-[0.28em] text-gold-champagne/75 uppercase mt-2">
+        Fragrance House
+      </p>
+    </div>
+
+    <!-- Bottom-Right Percentage Counter Pill -->
+    <div class="fixed bottom-6 right-6 z-10 px-4 py-1.5 rounded-full bg-obsidian-elevated/90 border border-gold/40 shadow-xl backdrop-blur-sm">
+      <span id="bfhPreloaderPct" class="font-mono text-xs sm:text-sm font-semibold text-gold-champagne tracking-wider">0%</span>
+    </div>
+  </div>
+
   <!-- Top Announcement Bar -->
   <div class="bg-gradient-to-r from-crimson-deep via-crimson to-crimson-deep text-gold-champagne text-xs py-2 px-4 text-center tracking-wider border-b border-gold/20">
     <span data-i18n="topBanner">100% Authentic Niche & Designer Fragrances • In-Stock, Vials, Decants & Pre-Order</span>
@@ -2198,6 +2216,96 @@
       };
 
       pollTimer = setInterval(fetchChatHistory, 10000);
+    })();
+  </script>
+
+  <!-- Dot-Matrix Light Wave Preloader Animation Script -->
+  <script>
+    (function() {
+      const preloader = document.getElementById('bfhPreloader');
+      const canvas = document.getElementById('bfhDotCanvas');
+      const pctEl = document.getElementById('bfhPreloaderPct');
+      if (!preloader || !canvas || !pctEl) return;
+
+      // Show only on visitor's first entry per browser tab/session
+      if (sessionStorage.getItem('bfh_intro_seen') === '1') {
+        preloader.remove();
+        return;
+      }
+      sessionStorage.setItem('bfh_intro_seen', '1');
+      document.body.style.overflow = 'hidden';
+
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let animId = null;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const startTime = performance.now();
+      const duration = 1850; // 1.85 seconds total intro
+
+      function renderFrame(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        // Smooth ease-out percentage count (0% -> 100%)
+        const eased = 1 - Math.pow(1 - progress, 2.2);
+        const currentPct = Math.round(eased * 100);
+        pctEl.textContent = currentPct + '%';
+
+        ctx.clearRect(0, 0, width, height);
+
+        const gap = width < 640 ? 20 : 24;
+        const baseRadius = width < 640 ? 1.2 : 1.4;
+        const time = elapsed * 0.0032;
+
+        for (let y = gap / 2; y < height; y += gap) {
+          for (let x = gap / 2; x < width; x += gap) {
+            const wave1 = Math.sin((x * 0.0075 + y * 0.0065) - time * 2.1);
+            const wave2 = Math.cos((x * 0.005 - y * 0.008) + time * 1.4);
+            const intensity = Math.max(0, (wave1 * 0.65 + wave2 * 0.35));
+            const glow = Math.pow(intensity, 3.2);
+
+            const radius = baseRadius + glow * 1.35;
+            const alpha = 0.14 + glow * 0.86;
+
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = glow > 0.35
+              ? `rgba(243, 229, 171, ${alpha})`
+              : `rgba(212, 175, 55, ${alpha})`;
+            ctx.fill();
+          }
+        }
+
+        if (progress < 1) {
+          animId = requestAnimationFrame(renderFrame);
+        } else {
+          pctEl.textContent = '100%';
+          setTimeout(() => {
+            preloader.classList.add('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+              cancelAnimationFrame(animId);
+              window.removeEventListener('resize', resizeCanvas);
+              preloader.remove();
+            }, 700);
+          }, 180);
+        }
+      }
+
+      animId = requestAnimationFrame(renderFrame);
     })();
   </script>
 </body>
