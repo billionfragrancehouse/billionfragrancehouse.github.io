@@ -29,6 +29,41 @@
   <meta name="twitter:description" content="100% Authentic Niche & Designer Fragrances • In-Stock, Vials, Decants & Pre-Order." />
   <meta name="twitter:image" content="https://www.billionfragrancehouse.com/images/Billion%20Pod%20Mart(%20Black%20-%20Gold%20Leather)%20copy.jpg" />
 
+  <link rel="canonical" href="https://www.billionfragrancehouse.com/" />
+
+  <!-- Google Rich Results & Local Store Schema (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Billion Fragrance House",
+    "alternateName": "Billion Fragrance House Myanmar",
+    "url": "https://www.billionfragrancehouse.com/",
+    "logo": "https://www.billionfragrancehouse.com/images/Billion%20Pod%20Mart(%20Black%20-%20Gold%20Leather)%20copy.jpg",
+    "image": "https://www.billionfragrancehouse.com/images/Billion%20Pod%20Mart(%20Black%20-%20Gold%20Leather)%20copy.jpg",
+    "description": "100% Authentic Niche & Designer Fragrances in Yangon, Myanmar. Ready-to-ship Full Bottles, Official Vials (1.5ml-2ml), Hand-Decanted Samples (3ml, 5ml, 10ml, 30ml), and International Pre-Orders.",
+    "telephone": "+959766229677",
+    "priceRange": "$$",
+    "currenciesAccepted": "MMK",
+    "paymentAccepted": "Cash, KBZPay, Bank Transfer",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Downtown",
+      "addressLocality": "Yangon",
+      "addressRegion": "Yangon Region",
+      "addressCountry": "MM"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Myanmar"
+    },
+    "sameAs": [
+      "https://t.me/debillionaires",
+      "https://t.me/burmesejuli"
+    ]
+  }
+  </script>
+
   <!-- PWA App Icon & Browser Favicon -->
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#09090B" />
@@ -43,6 +78,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
@@ -141,14 +177,34 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    @keyframes shimmerSweep {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
+
+    /* Gold Dot-Matrix Light Wave Placeholder for Product Card Image Boxes */
+    @keyframes dotWaveSweep {
+      0% { transform: translateX(-130%) skewX(-18deg); }
+      100% { transform: translateX(230%) skewX(-18deg); }
     }
     .img-skeleton {
-      background: linear-gradient(90deg, #111114 25%, #231f16 50%, #111114 75%);
-      background-size: 200% 100%;
-      animation: shimmerSweep 1.6s infinite linear;
+      position: relative;
+      overflow: hidden;
+      background-color: #09090B;
+      background-image: radial-gradient(rgba(212, 175, 55, 0.36) 1.3px, transparent 1.3px);
+      background-size: 16px 16px;
+    }
+    .img-skeleton::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(212, 175, 55, 0.14) 28%,
+        rgba(243, 229, 171, 0.52) 50%,
+        rgba(212, 175, 55, 0.14) 72%,
+        transparent 100%
+      );
+      animation: dotWaveSweep 2.1s infinite ease-in-out;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -158,11 +214,13 @@
   <div id="bfhPreloader" class="fixed inset-0 z-[100] bg-[#09090B] flex items-center justify-center transition-opacity duration-700">
     <canvas id="bfhDotCanvas" class="absolute inset-0 w-full h-full"></canvas>
 
-    <!-- Center Subtle Brand Mark -->
+    <!-- Center Brand Title (Exact Same Font & Style as Main Header) -->
     <div class="relative z-10 text-center pointer-events-none select-none px-4">
-      <span class="brand-script-title text-5xl sm:text-6xl metallic-gold">Billion</span>
-      <p class="text-[10px] sm:text-xs tracking-[0.28em] text-gold-champagne/75 uppercase mt-2">
-        Fragrance House
+      <h2 class="brand-script-title text-4xl sm:text-5xl lg:text-6xl font-normal text-white leading-[1.35] sm:leading-[1.4] pb-1">
+        <span class="metallic-gold">Billion</span> Fragrance House
+      </h2>
+      <p class="block text-[10px] sm:text-xs tracking-[0.22em] text-gold-champagne/85 uppercase mt-2 sm:mt-3">
+        Luxury Perfumes • Vials • Decants • Pre-Order
       </p>
     </div>
 
@@ -397,13 +455,13 @@
     </div>
 
     <div class="flex items-center justify-between mb-4 text-xs text-zinc-400">
-      <span id="resultCount">Loading catalog...</span>
+      <span id="resultCount" data-nosnippet>Loading catalog...</span>
       <span id="sheetBadge" class="text-gold/80"></span>
     </div>
 
     <div id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
 
-    <div id="emptyState" class="hidden text-center py-16">
+    <div id="emptyState" data-nosnippet class="hidden text-center py-16">
       <p class="font-serif text-2xl text-gold-champagne mb-2" data-i18n="noResultsTitle">No fragrances found</p>
       <p class="text-sm text-zinc-400" data-i18n="noResultsSub">Try clearing your search or switching category filters.</p>
     </div>
@@ -565,7 +623,7 @@
       <div id="modalScrollBody" class="overflow-y-auto grid grid-cols-1 md:grid-cols-2 pb-6 sm:pb-4">
         <!-- Full Uncropped Product Image Gallery -->
         <div class="bg-black flex flex-col items-center justify-center p-2.5">
-          <div id="modalImageContainer" class="relative w-full flex items-center justify-center select-none">
+          <div id="modalImageContainer" class="relative w-full min-h-[260px] flex items-center justify-center select-none rounded-lg">
             <img id="modalImage" src="" alt="" class="w-full h-auto max-h-[400px] object-contain rounded-lg transition-opacity duration-200" />
             <span id="modalStatusBadge" class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide uppercase"></span>
 
@@ -1076,25 +1134,30 @@
         ? 'bg-gradient-to-r from-crimson to-amber-700 text-gold-champagne border border-gold/60 shadow'
         : getStatusBadgeStyle(item.status);
       const loadingAttr = priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
-      const primaryImg = item.images && item.images.length > 0 ? item.images[0] : { url: FALLBACK_IMAGE, rawUrl: '' };
+      const hasRealImage = item.images && item.images.length > 0 && item.images[0].url;
+      const primaryImg = hasRealImage ? item.images[0] : { url: '', rawUrl: '' };
       const safeRawImg = escapeAttr(primaryImg.rawUrl);
       const outDimClass = isOutOfStockItem(item) ? 'opacity-50 grayscale-[45%]' : '';
       const multiPhotoBadge = item.images && item.images.length > 1
-        ? `<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-obsidian/80 text-gold-champagne border border-gold/40 backdrop-blur-sm">1 / ${item.images.length}</span>`
+        ? `<span class="absolute bottom-2 right-2 z-10 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-obsidian/80 text-gold-champagne border border-gold/40 backdrop-blur-sm">1 / ${item.images.length}</span>`
+        : '';
+
+      const imageContentHTML = hasRealImage
+        ? `<img src="${primaryImg.url}"
+                ${loadingAttr}
+                decoding="async"
+                onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('img-skeleton', 'min-h-[210px]', 'sm:min-h-[245px]');"
+                onerror="if(!this.dataset.retried && '${safeRawImg}' && '${safeRawImg}' !== this.src){this.dataset.retried='1';this.src='${safeRawImg}';return;} this.remove();"
+                alt="${escapeHtmlSafe(item.brand)} ${escapeHtmlSafe(item.name)}"
+                class="relative z-10 w-full h-auto object-contain block opacity-0 ${outDimClass} group-hover:scale-[1.03] transition-all duration-500" />`
         : '';
 
       return `
         <div id="scent-card-${item.id}" onclick="openModal(${item.id})"
              class="group bg-obsidian-surface/60 backdrop-blur-sm gold-border gold-border-hover rounded-xl overflow-hidden cursor-pointer transition duration-300 flex flex-col">
-          <div class="relative w-full min-h-[190px] sm:min-h-[230px] bg-black/50 img-skeleton overflow-hidden flex items-center justify-center">
-            <img src="${primaryImg.url || FALLBACK_IMAGE}"
-                 ${loadingAttr}
-                 decoding="async"
-                 onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('img-skeleton', 'min-h-[190px]', 'sm:min-h-[230px]');"
-                 onerror="if(!this.dataset.retried && '${safeRawImg}' && '${safeRawImg}' !== this.src){this.dataset.retried='1';this.src='${safeRawImg}';return;} this.onerror=null; this.src='${FALLBACK_IMAGE}'; this.classList.remove('opacity-0'); this.parentElement.classList.remove('img-skeleton', 'min-h-[190px]', 'sm:min-h-[230px]');"
-                 alt="${escapeHtmlSafe(item.brand)} ${escapeHtmlSafe(item.name)}"
-                 class="w-full h-auto object-contain block opacity-0 ${outDimClass} group-hover:scale-[1.03] transition-all duration-500" />
-            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${badgeClass}">
+          <div class="relative w-full min-h-[210px] sm:min-h-[245px] bg-black img-skeleton overflow-hidden flex items-center justify-center">
+            ${imageContentHTML}
+            <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${badgeClass}">
               ${escapeHtmlSafe(badgeText)}
             </span>
             ${multiPhotoBadge}
@@ -1735,17 +1798,33 @@
       currentModalImageIndex = ((index % total) + total) % total;
       const activeImg = currentModalImages[currentModalImageIndex];
 
+      const containerEl = document.getElementById('modalImageContainer');
       const imgEl = document.getElementById('modalImage');
       delete imgEl.dataset.retried;
-      imgEl.src = activeImg.modalUrl || activeImg.url || FALLBACK_IMAGE;
+
+      if (!activeImg.url && !activeImg.modalUrl) {
+        imgEl.classList.add('hidden');
+        if (containerEl) containerEl.classList.add('img-skeleton');
+        return;
+      }
+
+      imgEl.classList.remove('hidden');
+      imgEl.classList.add('opacity-0');
+      if (containerEl) containerEl.classList.add('img-skeleton');
+
+      imgEl.onload = () => {
+        imgEl.classList.remove('opacity-0');
+        if (containerEl) containerEl.classList.remove('img-skeleton');
+      };
+      imgEl.src = activeImg.modalUrl || activeImg.url;
       imgEl.onerror = () => {
         if (!imgEl.dataset.retried && activeImg.rawUrl && activeImg.rawUrl !== imgEl.src) {
           imgEl.dataset.retried = '1';
           imgEl.src = activeImg.rawUrl;
           return;
         }
-        imgEl.onerror = null;
-        imgEl.src = FALLBACK_IMAGE;
+        imgEl.classList.add('hidden');
+        if (containerEl) containerEl.classList.add('img-skeleton');
       };
 
       const counterEl = document.getElementById('modalImageCounter');
@@ -1771,7 +1850,7 @@
 
       currentModalImages = item.images && item.images.length > 0
         ? item.images
-        : [{ url: FALLBACK_IMAGE, modalUrl: FALLBACK_IMAGE, rawUrl: '' }];
+        : [{ url: '', modalUrl: '', rawUrl: '' }];
       currentModalImageIndex = 0;
 
       const prevBtn = document.getElementById('modalPrevBtn');
@@ -1818,7 +1897,7 @@
 
       const badge = document.getElementById('modalStatusBadge');
       badge.textContent = item.status;
-      badge.className = `absolute top-2.5 left-2.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide uppercase ${getStatusBadgeStyle(item.status)}`;
+      badge.className = `absolute top-2.5 left-2.5 z-10 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide uppercase ${getStatusBadgeStyle(item.status)}`;
 
       document.getElementById('modalBrand').textContent = item.brand;
       document.getElementById('modalName').textContent = item.name;
