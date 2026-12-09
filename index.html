@@ -642,23 +642,23 @@
 
       <div id="modalScrollBody" class="overflow-y-auto grid grid-cols-1 md:grid-cols-2 pb-6 sm:pb-4">
         <!-- Full Uncropped Product Image Gallery -->
-        <div class="bg-black flex flex-col items-center justify-center p-2.5">
-          <div id="modalImageContainer" class="relative w-full min-h-[260px] flex items-center justify-center select-none rounded-lg">
-            <img id="modalImage" src="" alt="" class="w-full h-auto max-h-[400px] object-contain rounded-lg transition-opacity duration-200" />
-            <span id="modalStatusBadge" class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide uppercase"></span>
+        <div class="bg-black flex flex-col items-center justify-center p-2.5 overflow-hidden">
+          <div id="modalImageContainer" class="relative w-full min-h-[260px] flex items-center justify-center select-none rounded-lg overflow-hidden">
+            <img id="modalImage" src="" alt="" class="w-full h-auto max-h-[400px] object-contain rounded-lg transition-all duration-300" />
+            <span id="modalStatusBadge" class="absolute top-2.5 left-2.5 z-20 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide uppercase"></span>
 
             <!-- Prev / Next Gallery Buttons -->
             <button id="modalPrevBtn" type="button" onclick="setModalImage(currentModalImageIndex - 1)" aria-label="Previous photo"
-                    class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-obsidian/85 hover:bg-gold hover:text-obsidian text-white border border-gold/50 items-center justify-center shadow-lg transition">
+                    class="hidden absolute left-2 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-obsidian/85 hover:bg-gold hover:text-obsidian text-white border border-gold/50 items-center justify-center shadow-lg transition">
               ‹
             </button>
             <button id="modalNextBtn" type="button" onclick="setModalImage(currentModalImageIndex + 1)" aria-label="Next photo"
-                    class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-obsidian/85 hover:bg-gold hover:text-obsidian text-white border border-gold/50 items-center justify-center shadow-lg transition">
+                    class="hidden absolute right-2 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-obsidian/85 hover:bg-gold hover:text-obsidian text-white border border-gold/50 items-center justify-center shadow-lg transition">
               ›
             </button>
 
             <!-- Photo Counter Pill -->
-            <span id="modalImageCounter" class="hidden absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-obsidian/85 text-gold-champagne border border-gold/40">
+            <span id="modalImageCounter" class="hidden absolute bottom-2.5 right-2.5 z-20 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-obsidian/85 text-gold-champagne border border-gold/40">
               1 / 2
             </span>
           </div>
@@ -669,7 +669,7 @@
 
         <!-- Product Details & Order -->
         <div class="p-5 sm:p-6 flex flex-col justify-between">
-          <div>
+          <div id="modalDetailsWrapper" class="transition-all duration-300">
             <p id="modalBrand" class="text-xs uppercase tracking-[0.2em] text-gold font-semibold"></p>
             <h3 id="modalName" class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1"></h3>
             <p id="modalFamily" class="text-xs text-zinc-400 mt-1"></p>
@@ -689,7 +689,7 @@
 
           <!-- Order CTAs: Add to Multi-Item Bag + Direct Single Order / Restock Inquiry -->
           <div class="mt-6 pt-4 border-t border-gold/20 space-y-2.5">
-            <div class="flex items-center justify-between mb-1">
+            <div id="modalPriceRow" class="flex items-center justify-between mb-1 transition-all duration-300">
               <span class="text-xs text-zinc-400" data-i18n="selectedPriceLabel">Selected Price</span>
               <span id="modalSelectedPrice" class="text-lg font-bold text-gold-champagne"></span>
             </div>
@@ -855,6 +855,7 @@
         addedToBagBtn: "✓ Added to Order Bag!",
         orderTelegramBtn: "Direct Order This Item (@burmesejuli)",
         inquireRestockBtn: "Inquire Restock Date (@burmesejuli)",
+        inquireComingSoonBtn: "Inquire Coming Soon Arrival (@burmesejuli)",
         bagModalTitle: "Your Order Bag",
         bagModalSub: "Combine multiple perfumes/decants & send in one Telegram message",
         clearBagBtn: "Clear",
@@ -914,6 +915,7 @@
         addedToBagBtn: "✓ စာရင်းထဲ ထည့်ပြီးပါပြီ",
         orderTelegramBtn: "ဒီတစ်မျိုးတည်း Telegram မှ မှာယူမည်",
         inquireRestockBtn: "ပြန်ရောက်မည့်ရက် မေးမြန်းရန် (@burmesejuli)",
+        inquireComingSoonBtn: "မကြာမီရောက်မည့်ရက် မေးမြန်းရန် (@burmesejuli)",
         bagModalTitle: "မှာယူမည့် ရေမွှေးစာရင်း (Order Bag)",
         bagModalSub: "ရေမွှေးအမျိုးအစားများ စုပေါင်းပြီး Telegram သို့ တစ်စောင်တည်း ပို့နိုင်ပါသည်",
         clearBagBtn: "အကုန်ဖျက်",
@@ -1098,6 +1100,11 @@
       return s.includes('outofstock') || s.includes('soldout');
     }
 
+    function isComingSoonItem(item) {
+      const s = (item.status || '').toLowerCase().replace(/[\s\-_]/g, '');
+      return s.includes('comingsoon');
+    }
+
     function formatSizeLabel(rawHeader, status) {
       const clean = rawHeader.toLowerCase().replace(/^price[_\s-]*/, '').replace(/[\s_-]+/g, '');
       const statusLower = (status || '').toLowerCase();
@@ -1133,7 +1140,7 @@
     function getStatusBadgeStyle(status) {
       const s = (status || '').toLowerCase().replace(/[\s\-_]/g, '');
       if (s.includes('outofstock') || s.includes('soldout')) return 'bg-zinc-900/95 text-rose-300/90 border border-rose-500/35';
-      if (s.includes('comingsoon')) return 'bg-purple-950/90 text-purple-200 border border-purple-400/50 shadow';
+      if (s.includes('comingsoon')) return 'bg-purple-950/95 text-purple-200 border border-purple-400/60 shadow-lg';
       if (s.includes('stock')) return 'bg-emerald-950/90 text-emerald-300 border border-emerald-500/40';
       if (s.includes('vial')) return 'bg-indigo-950/90 text-indigo-200 border border-indigo-400/40';
       if (s.includes('decant')) return 'bg-amber-950/90 text-gold-champagne border border-gold/50';
@@ -1157,9 +1164,12 @@
       const hasRealImage = item.images && item.images.length > 0 && item.images[0].url;
       const primaryImg = hasRealImage ? item.images[0] : { url: '', rawUrl: '' };
       const safeRawImg = escapeAttr(primaryImg.rawUrl);
+      const comingSoon = isComingSoonItem(item);
       const outDimClass = isOutOfStockItem(item) ? 'opacity-50 grayscale-[45%]' : '';
-      const multiPhotoBadge = item.images && item.images.length > 1
-        ? `<span class="absolute bottom-2 right-2 z-10 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-obsidian/80 text-gold-champagne border border-gold/40 backdrop-blur-sm">1 / ${item.images.length}</span>`
+      const imgBlurClass = comingSoon ? 'blur-[7px] scale-105 select-none' : 'group-hover:scale-[1.03]';
+      const textBlurClass = comingSoon ? 'blur-[5px] select-none' : '';
+      const multiPhotoBadge = !comingSoon && item.images && item.images.length > 1
+        ? `<span class="absolute bottom-2 right-2 z-20 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-obsidian/80 text-gold-champagne border border-gold/40 backdrop-blur-sm">1 / ${item.images.length}</span>`
         : '';
 
       const imageContentHTML = hasRealImage
@@ -1169,7 +1179,7 @@
                 onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('img-skeleton', 'min-h-[210px]', 'sm:min-h-[245px]');"
                 onerror="if(!this.dataset.retried && '${safeRawImg}' && '${safeRawImg}' !== this.src){this.dataset.retried='1';this.src='${safeRawImg}';return;} this.remove();"
                 alt="${escapeHtmlSafe(item.brand)} ${escapeHtmlSafe(item.name)}"
-                class="relative z-10 w-full h-auto object-contain block opacity-0 ${outDimClass} group-hover:scale-[1.03] transition-all duration-500" />`
+                class="relative z-10 w-full h-auto object-contain block opacity-0 ${outDimClass} ${imgBlurClass} transition-all duration-500" />`
         : '';
 
       return `
@@ -1177,12 +1187,12 @@
              class="group bg-obsidian-surface/60 backdrop-blur-sm gold-border gold-border-hover rounded-xl overflow-hidden cursor-pointer transition duration-300 flex flex-col">
           <div class="relative w-full min-h-[210px] sm:min-h-[245px] bg-black img-skeleton overflow-hidden flex items-center justify-center">
             ${imageContentHTML}
-            <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${badgeClass}">
+            <span class="absolute top-2.5 left-2.5 z-20 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${badgeClass}">
               ${escapeHtmlSafe(badgeText)}
             </span>
             ${multiPhotoBadge}
           </div>
-          <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between border-t border-gold/10">
+          <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between border-t border-gold/10 ${textBlurClass}">
             <div>
               <p class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-gold font-semibold truncate">${escapeHtmlSafe(item.brand)}</p>
               <h3 class="font-serif text-base sm:text-xl font-bold text-white mt-0.5 line-clamp-1 group-hover:text-gold-champagne transition">${escapeHtmlSafe(item.name)}</h3>
@@ -1204,11 +1214,11 @@
       const section = document.getElementById('popularSection');
 
       const qualifiedToday = allFragrances
-        .filter(item => !isOutOfStockItem(item) && (item.today_clicks >= TODAY_POPULAR_MIN || (item.popular || '').toLowerCase().includes('today')))
+        .filter(item => !isOutOfStockItem(item) && !isComingSoonItem(item) && (item.today_clicks >= TODAY_POPULAR_MIN || (item.popular || '').toLowerCase().includes('today')))
         .sort((a, b) => b.today_clicks - a.today_clicks);
 
       const qualifiedMonthly = allFragrances
-        .filter(item => !isOutOfStockItem(item) && (item.monthly_clicks >= MONTHLY_POPULAR_MIN || (item.popular || '').toLowerCase().includes('month')))
+        .filter(item => !isOutOfStockItem(item) && !isComingSoonItem(item) && (item.monthly_clicks >= MONTHLY_POPULAR_MIN || (item.popular || '').toLowerCase().includes('month')))
         .sort((a, b) => b.monthly_clicks - a.monthly_clicks);
 
       if (qualifiedToday.length === 0 && qualifiedMonthly.length === 0) {
@@ -1279,13 +1289,13 @@
         const schemaEl = document.getElementById('dynamicCatalogSchema');
         if (!schemaEl || !Array.isArray(items) || items.length === 0) return;
 
-        const listItems = items.slice(0, 50).map((item, idx) => {
+        const visibleItems = items.filter(item => !isComingSoonItem(item));
+        const listItems = visibleItems.slice(0, 50).map((item, idx) => {
           const minPrice = getItemMinNumericPrice(item);
           const isSoldOut = isOutOfStockItem(item);
-          const isComing = (item.status || '').toLowerCase().includes('coming');
           const availability = isSoldOut
             ? 'https://schema.org/OutOfStock'
-            : (isComing ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock');
+            : 'https://schema.org/InStock';
 
           const productObj = {
             '@type': 'Product',
@@ -1465,7 +1475,7 @@
       if (!selectEl) return;
       const pool = activeStatus === 'Vials'
         ? allFragrances.filter(isVialItem)
-        : allFragrances.filter(item => !isVialItem(item));
+        : allFragrances.filter(item => !isVialItem(item) && !isComingSoonItem(item));
 
       const uniqueBrands = [...new Set(pool.map(f => f.brand).filter(Boolean))]
         .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
@@ -1523,10 +1533,10 @@
       if (tabStatus === 'All') return true;
 
       const norm = (item.status || '').toLowerCase().replace(/[\s\-_]/g, '');
-      if (tabStatus === 'In-Stock') return !isOutOfStockItem(item) && norm.includes('stock');
+      if (tabStatus === 'In-Stock') return !isOutOfStockItem(item) && !isComingSoonItem(item) && norm.includes('stock');
       if (tabStatus === 'Decants') {
         const hasDecantOption = item.options && item.options.some(o => o.isDecant);
-        return norm.includes('decant') || hasDecantOption;
+        return !isComingSoonItem(item) && (norm.includes('decant') || hasDecantOption);
       }
       if (tabStatus === 'Pre-Order') return norm.includes('pre');
       return norm === tabStatus.toLowerCase().replace(/[\s\-_]/g, '');
@@ -1550,10 +1560,12 @@
         const matchBrand = activeBrand === 'All' || item.brand.toLowerCase() === activeBrand.toLowerCase();
         const matchFamily = activeFamily === 'All' || item.family.toLowerCase() === activeFamily.toLowerCase();
         const matchQuery = !query ||
-          item.brand.toLowerCase().includes(query) ||
-          item.name.toLowerCase().includes(query) ||
-          item.notes.toLowerCase().includes(query) ||
-          item.family.toLowerCase().includes(query);
+          (!isComingSoonItem(item) && (
+            item.brand.toLowerCase().includes(query) ||
+            item.name.toLowerCase().includes(query) ||
+            item.notes.toLowerCase().includes(query) ||
+            item.family.toLowerCase().includes(query)
+          ));
         return matchStatus && matchBrand && matchFamily && matchQuery;
       });
 
@@ -1601,7 +1613,7 @@
     }
 
     function addCurrentItemToBag() {
-      if (!currentModalItem || !currentSelectedOption || isOutOfStockItem(currentModalItem)) return;
+      if (!currentModalItem || !currentSelectedOption || isOutOfStockItem(currentModalItem) || isComingSoonItem(currentModalItem)) return;
 
       const thumbUrl = (currentModalImages && currentModalImages[0] && currentModalImages[0].url) || FALLBACK_IMAGE;
       const existingIdx = orderBag.findIndex(entry =>
@@ -1876,10 +1888,17 @@
       const total = currentModalImages.length;
       currentModalImageIndex = ((index % total) + total) % total;
       const activeImg = currentModalImages[currentModalImageIndex];
+      const comingSoon = isComingSoonItem(currentModalItem);
 
       const containerEl = document.getElementById('modalImageContainer');
       const imgEl = document.getElementById('modalImage');
       delete imgEl.dataset.retried;
+
+      if (comingSoon) {
+        imgEl.classList.add('blur-md', 'scale-105', 'select-none');
+      } else {
+        imgEl.classList.remove('blur-md', 'scale-105', 'select-none');
+      }
 
       if (!activeImg.url && !activeImg.modalUrl) {
         imgEl.classList.add('hidden');
@@ -1907,12 +1926,12 @@
       };
 
       const counterEl = document.getElementById('modalImageCounter');
-      if (counterEl && total > 1) {
+      if (counterEl && total > 1 && !comingSoon) {
         counterEl.textContent = `${currentModalImageIndex + 1} / ${total}`;
       }
 
       const thumbsContainer = document.getElementById('modalThumbnails');
-      if (thumbsContainer && total > 1) {
+      if (thumbsContainer && total > 1 && !comingSoon) {
         thumbsContainer.querySelectorAll('button').forEach((btn, idx) => {
           btn.className = idx === currentModalImageIndex
             ? 'w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden border-2 border-gold shadow-md bg-black transition scale-105'
@@ -1926,6 +1945,7 @@
       if (!item) return;
       currentModalItem = item;
       savedScrollPosition = window.scrollY;
+      const comingSoon = isComingSoonItem(item);
 
       currentModalImages = item.images && item.images.length > 0
         ? item.images
@@ -1937,7 +1957,7 @@
       const counterEl = document.getElementById('modalImageCounter');
       const thumbsContainer = document.getElementById('modalThumbnails');
 
-      if (currentModalImages.length > 1) {
+      if (!comingSoon && currentModalImages.length > 1) {
         prevBtn.classList.remove('hidden');
         prevBtn.classList.add('flex');
         nextBtn.classList.remove('hidden');
@@ -1976,7 +1996,17 @@
 
       const badge = document.getElementById('modalStatusBadge');
       badge.textContent = item.status;
-      badge.className = `absolute top-2.5 left-2.5 z-10 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide uppercase ${getStatusBadgeStyle(item.status)}`;
+      badge.className = `absolute top-2.5 left-2.5 z-20 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide uppercase ${getStatusBadgeStyle(item.status)}`;
+
+      const detailsWrapper = document.getElementById('modalDetailsWrapper');
+      const priceRow = document.getElementById('modalPriceRow');
+      if (comingSoon) {
+        if (detailsWrapper) detailsWrapper.classList.add('blur-[5px]', 'select-none', 'pointer-events-none');
+        if (priceRow) priceRow.classList.add('blur-[5px]', 'select-none');
+      } else {
+        if (detailsWrapper) detailsWrapper.classList.remove('blur-[5px]', 'select-none', 'pointer-events-none');
+        if (priceRow) priceRow.classList.remove('blur-[5px]', 'select-none');
+      }
 
       document.getElementById('modalBrand').textContent = item.brand;
       document.getElementById('modalName').textContent = item.name;
@@ -2043,9 +2073,10 @@
       const addBagBtn = document.getElementById('modalAddToBagBtn');
       const orderBtnTextEl = document.getElementById('modalOrderBtnText');
       const isSoldOut = isOutOfStockItem(currentModalItem);
+      const isComingSoon = isComingSoonItem(currentModalItem);
 
       if (addBagBtn) {
-        if (isSoldOut) {
+        if (isSoldOut || isComingSoon) {
           addBagBtn.classList.add('hidden');
           addBagBtn.classList.remove('flex');
         } else {
@@ -2055,9 +2086,13 @@
       }
 
       if (orderBtnTextEl) {
-        orderBtnTextEl.textContent = isSoldOut
-          ? i18n[currentLang].inquireRestockBtn
-          : i18n[currentLang].orderTelegramBtn;
+        if (isComingSoon) {
+          orderBtnTextEl.textContent = i18n[currentLang].inquireComingSoonBtn;
+        } else if (isSoldOut) {
+          orderBtnTextEl.textContent = i18n[currentLang].inquireRestockBtn;
+        } else {
+          orderBtnTextEl.textContent = i18n[currentLang].orderTelegramBtn;
+        }
       }
 
       document.getElementById('modalSelectedPrice').textContent = currentSelectedOption.price;
@@ -2072,7 +2107,11 @@
       } catch (e) {}
 
       let msg = '';
-      if (isSoldOut) {
+      if (isComingSoon) {
+        msg = currentLang === 'mm'
+          ? `ဟယ်လို Billion Fragrance House,\nWebsite ပေါ်က Coming Soon ရေမွှေးအသစ်လေး ဘယ်တော့လောက် ရောက်မလဲ သိချင်ပါတယ်။`
+          : `Hello Billion Fragrance House,\nI saw the Coming Soon teaser on your website. Could you let me know when it arrives?`;
+      } else if (isSoldOut) {
         msg = currentLang === 'mm'
           ? `ဟယ်လို ,\n• ရေမွှေး: ${currentModalItem.brand} - ${currentModalItem.name}\n• Option: ${currentSelectedOption.label}\nလက်ရှိ Out of Stock ဖြစ်နေလို့ ဘယ်တော့လောက် ပြန်ရောက်မလဲ သိချင်ပါတယ်။${photoLink ? `\n\n📸 ပုံ: ${photoLink}` : ''}`
           : `Hello,\n• Fragrance: ${currentModalItem.brand} - ${currentModalItem.name}\n• Option: ${currentSelectedOption.label}\nThis item is currently Out of Stock. Could you let me know when it will be restocked?${photoLink ? `\n\n📸 Photo: ${photoLink}` : ''}`;
@@ -2110,7 +2149,7 @@
       modalTouchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
     modalImageContainer.addEventListener('touchend', (e) => {
-      if (!currentModalImages || currentModalImages.length <= 1) return;
+      if (!currentModalImages || currentModalImages.length <= 1 || isComingSoonItem(currentModalItem)) return;
       const diffX = e.changedTouches[0].screenX - modalTouchStartX;
       if (Math.abs(diffX) > 40) {
         if (diffX < 0) {
