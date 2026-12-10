@@ -599,11 +599,15 @@
                        class="w-full bg-obsidian-elevated text-xs sm:text-sm text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 border border-gold/30 focus:outline-none focus:border-gold" />
               </div>
               <div>
-                <label class="block text-[11px] text-zinc-400 mb-1" data-i18n="reviewPhoneLabel">Order Phone (Optional)</label>
-                <input id="reviewCustomerPhone" type="text" placeholder="09... (Auto-Verify)"
+                <label class="block text-[11px] text-zinc-400 mb-1" data-i18n="reviewPhoneLabel">Order Phone Number *</label>
+                <input id="reviewCustomerPhone" type="tel" required placeholder="e.g. 09 421 234 560"
                        class="w-full bg-obsidian-elevated text-xs sm:text-sm text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 border border-gold/30 focus:outline-none focus:border-gold" />
               </div>
             </div>
+
+            <p class="text-[11px] text-gold-champagne/90 bg-obsidian/70 border border-gold/25 rounded-xl px-3 py-2 leading-relaxed" data-i18n="reviewPhonePrivacyNote">
+              🔒 Privacy Protected: For your safety, your phone number will only be displayed publicly in masked format (e.g. 09 42 * * * * 60).
+            </p>
 
             <div>
               <label class="block text-[11px] text-zinc-400 mb-1" data-i18n="reviewTextLabel">Your Honest Review *</label>
@@ -997,7 +1001,8 @@
         writeReviewSub: "Tap the stars to rate your scent & service experience",
         reviewPerfumeLabel: "Select Perfume Purchased",
         reviewNameLabel: "Your Name *",
-        reviewPhoneLabel: "Order Phone (Optional)",
+        reviewPhoneLabel: "Order Phone Number *",
+        reviewPhonePrivacyNote: "🔒 Privacy Protected: For your safety, your phone number will only be displayed publicly in masked format (e.g. 09 42 * * * * 60).",
         reviewTextLabel: "Your Honest Review *",
         submitReviewBtn: "Submit Review",
         policyBadge: "Customer Service & Logistics",
@@ -1069,7 +1074,8 @@
         writeReviewSub: "ရေမွှေးအရည်အသွေးနှင့် ဝန်ဆောင်မှုအတွက် Star နှိပ်၍ အမှတ်ပေးနိုင်ပါသည်",
         reviewPerfumeLabel: "ဝယ်ယူခဲ့သော ရေမွှေး ရွေးချယ်ပါ",
         reviewNameLabel: "သင့်နာမည် *",
-        reviewPhoneLabel: "မှာယူခဲ့သော ဖုန်းနံပါတ် (Optional)",
+        reviewPhoneLabel: "မှာယူခဲ့သော ဖုန်းနံပါတ် *",
+        reviewPhonePrivacyNote: "🔒 လုံခြုံရေးအသိပေးချက် — Customer များ လုံခြုံစိတ်ချစေရန် သင့်ဖုန်းနံပါတ်ကို အပြည့်အစုံ မပြဘဲ 09 42 * * * * 60 ပုံစံဖြင့်သာ ဖုံးကွယ်ပြသပေးပါမည်။",
         reviewTextLabel: "သင့်ရဲ့ Honest Review *",
         submitReviewBtn: "Review တင်မည်",
         policyBadge: "ငွေပေးချေမှု နှင့် ပို့ဆောင်ရေး စနစ်",
@@ -1703,6 +1709,17 @@
     // ==========================================
     // CUSTOMER REVIEWS & STAR RATING SYSTEM
     // ==========================================
+    function formatMaskedPhone(rawPhone) {
+      let digits = String(rawPhone || '').replace(/[^0-9]/g, '');
+      if (digits.startsWith('959') && digits.length >= 10) {
+        digits = '0' + digits.slice(2);
+      }
+      if (digits.length >= 6) {
+        return `${digits.slice(0, 2)} ${digits.slice(2, 4)} * * * * ${digits.slice(-2)}`;
+      }
+      return '09 ** * * * * **';
+    }
+
     function setReviewRating(stars) {
       selectedReviewRating = stars;
       document.querySelectorAll('#reviewStarSelector button').forEach(btn => {
@@ -1777,6 +1794,7 @@
         const ratingNum = Math.min(5, Math.max(1, Number(rev.rating) || 5));
         const starStr = '★'.repeat(ratingNum) + '☆'.repeat(5 - ratingNum);
         const dateStr = rev.created_at ? new Date(rev.created_at).toLocaleDateString('en-GB') : '';
+        const maskedPhoneDisplay = cleanCell(rev.masked_phone) || (cleanCell(rev.phone) ? formatMaskedPhone(rev.phone) : '');
 
         return `
           <div class="p-4 rounded-2xl bg-obsidian-surface/85 backdrop-blur-md border border-gold/30 shadow-lg space-y-2">
@@ -1787,8 +1805,12 @@
               </span>
             </div>
             <div>
-              <p class="text-sm font-bold text-white">${escapeHtmlSafe(rev.customer_name)} ${dateStr ? `<span class="text-[10px] font-normal text-zinc-500 ml-1">• ${dateStr}</span>` : ''}</p>
-              <p class="text-xs text-gold font-medium">${escapeHtmlSafe(rev.fragrance_name)}</p>
+              <div class="flex flex-wrap items-center gap-2">
+                <p class="text-sm font-bold text-white">${escapeHtmlSafe(rev.customer_name)}</p>
+                ${maskedPhoneDisplay ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-obsidian-elevated text-zinc-300 border border-gold/20">📱 ${escapeHtmlSafe(maskedPhoneDisplay)}</span>` : ''}
+                ${dateStr ? `<span class="text-[10px] text-zinc-500">• ${dateStr}</span>` : ''}
+              </div>
+              <p class="text-xs text-gold font-medium mt-0.5">${escapeHtmlSafe(rev.fragrance_name)}</p>
             </div>
             <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed whitespace-pre-wrap">${escapeHtmlSafe(rev.review_text)}</p>
           </div>
@@ -1798,7 +1820,8 @@
 
     async function loadReviews() {
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/reviews?approved=eq.true&order=created_at.desc&limit=30`, {
+        const cols = 'id,created_at,customer_name,masked_phone,fragrance_name,rating,review_text,is_verified_buyer,approved';
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/reviews?select=${cols}&approved=eq.true&order=created_at.desc&limit=30`, {
           method: 'GET',
           headers: getSupabaseHeaders()
         });
@@ -1823,7 +1846,7 @@
       const btn = document.getElementById('reviewSubmitBtn');
       const feedbackEl = document.getElementById('reviewSubmitFeedback');
 
-      if (!nameVal || !textVal) return;
+      if (!nameVal || !phoneVal || !textVal) return;
 
       btn.disabled = true;
       btn.textContent = currentLang === 'mm' ? 'ပေးပို့နေပါသည်...' : 'Submitting...';
@@ -1837,7 +1860,8 @@
           },
           body: JSON.stringify({
             customer_name: nameVal,
-            phone: phoneVal || null,
+            phone: phoneVal,
+            masked_phone: formatMaskedPhone(phoneVal),
             fragrance_name: fragranceVal,
             rating: selectedReviewRating,
             review_text: textVal
@@ -1864,8 +1888,8 @@
           loadReviews();
         } else {
           feedbackEl.textContent = currentLang === 'mm'
-            ? '✓ ကျေးဇူးတင်ပါတယ်! Admin မှ ဝယ်ယူမှုမှတ်တမ်း စစ်ဆေးပြီးသည်နှင့် Verified Buyer ✓ တံဆိပ်ဖြင့် Website ပေါ်တွင် ဖော်ပြပေးပါမည်။'
-            : '✓ Thank you! Your review has been received and will appear with a Verified Buyer ✓ badge once confirmed by Admin.';
+            ? '✓ ကျေးဇူးတင်ပါတယ်! Admin မှ စစ်ဆေးအတည်ပြုပြီးသည်နှင့် သင့်ဖုန်းနံပါတ်ကို 09 42 * * * * 60 ပုံစံဖြင့် ဖုံးကွယ်ပြီး Verified Buyer ✓ တံဆိပ်ဖြင့် ဖော်ပြပေးပါမည်။'
+            : '✓ Thank you! Your review has been received and will be published with your masked phone (e.g. 09 42 * * * * 60) once confirmed by Admin.';
         }
       } catch (err) {
         btn.disabled = false;
@@ -2452,11 +2476,15 @@
         if (!comingSoon && ratingInfo && ratingInfo.reviews.length > 0) {
           modalRevList.innerHTML = ratingInfo.reviews.map(r => {
             const stars = '★'.repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)));
+            const maskedPh = cleanCell(r.masked_phone) || (cleanCell(r.phone) ? formatMaskedPhone(r.phone) : '');
             return `
               <div class="p-2.5 rounded-xl bg-obsidian-elevated/90 border border-gold/20 text-xs">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-white">${escapeHtmlSafe(r.customer_name)}</span>
-                  <span class="text-gold text-[11px]">${stars}</span>
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="font-semibold text-white truncate">${escapeHtmlSafe(r.customer_name)}</span>
+                    ${maskedPh ? `<span class="text-[10px] font-mono text-zinc-400 shrink-0">(${escapeHtmlSafe(maskedPh)})</span>` : ''}
+                  </div>
+                  <span class="text-gold text-[11px] shrink-0">${stars}</span>
                 </div>
                 <p class="text-zinc-300 mt-1 leading-relaxed">${escapeHtmlSafe(r.review_text)}</p>
               </div>
