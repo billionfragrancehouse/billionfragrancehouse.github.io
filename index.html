@@ -73,6 +73,7 @@
           "name": "Myanmar"
         },
         "sameAs": [
+          "https://www.facebook.com/billionfragrancehouse",
           "https://t.me/debillionaires",
           "https://t.me/burmesejuli"
         ]
@@ -208,6 +209,23 @@
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
+    }
+
+    /* Official Facebook Page Left-to-Right Marquee Strip */
+    @keyframes fbMarqueeLeftToRight {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100vw); }
+    }
+    .fb-marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      white-space: nowrap;
+      will-change: transform;
+      animation: fbMarqueeLeftToRight 20s linear -6s infinite;
+    }
+    .fb-marquee-bar:hover .fb-marquee-track {
+      animation-play-state: paused;
     }
 
     /* Gold Dot-Matrix Light Wave Placeholder for Product Card Image Boxes */
@@ -371,6 +389,17 @@
       </div>
     </div>
   </section>
+
+  <!-- Official Facebook Page Left-to-Right Scrolling Strip -->
+  <a href="https://www.facebook.com/billionfragrancehouse" target="_blank" rel="noopener"
+     class="fb-marquee-bar block w-full overflow-hidden bg-obsidian-surface/90 hover:bg-obsidian-elevated border-y border-gold/45 py-2.5 backdrop-blur-md transition cursor-pointer">
+    <div class="fb-marquee-track text-xs sm:text-sm font-medium text-gold-champagne">
+      <svg class="w-4 h-4 text-[#1877F2] bg-white rounded-full p-0.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+      </svg>
+      <span>Official Facebook Page: <strong class="text-gold">facebook.com/billionfragrancehouse</strong> • <span data-i18n="fbMarqueeSuffix">Follow for Customer Reviews &amp; Daily Arrivals →</span></span>
+    </div>
+  </a>
 
   <!-- Top Selling / Popular Products Section -->
   <section id="popularSection" class="hidden max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-4 border-b border-gold/15 bg-obsidian-surface/40 rounded-2xl my-4">
@@ -587,7 +616,7 @@
     </section>
   </main>
 
-  <!-- Footer with Location & Phone Number -->
+  <!-- Footer with Location, Phone & Social Links -->
   <footer class="border-t border-gold/25 bg-obsidian-surface/95 py-8 px-4 mt-12 backdrop-blur-md">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-zinc-400">
       <!-- Brand Info -->
@@ -617,8 +646,12 @@
         </a>
       </div>
 
-      <!-- Telegram Links -->
-      <div class="flex flex-wrap items-center justify-center gap-4">
+      <!-- Social & Telegram Links -->
+      <div class="flex flex-wrap items-center justify-center gap-3.5">
+        <a href="https://www.facebook.com/billionfragrancehouse" target="_blank" rel="noopener" class="text-gold-champagne hover:text-gold underline underline-offset-4">
+          Facebook Page
+        </a>
+        <span class="text-zinc-600">|</span>
         <a href="https://t.me/debillionaires" target="_blank" rel="noopener" class="text-gold-champagne hover:text-gold underline underline-offset-4">
           Channel: @debillionaires
         </a>
@@ -829,6 +862,7 @@
         channelCardDesc: "Join our Telegram Channel (@debillionaires) for exclusive pre-order prices, limited deals, and daily stock arrivals.",
         joinChannelBtn: "Join Channel (@debillionaires)",
         jumpWaybillLink: "📦 Track Waybill & Delivery Info",
+        fbMarqueeSuffix: "Follow for Customer Reviews & Daily Arrivals →",
         preOrderBoxTitle: "Pre-Order Special Offers & Daily Updates",
         preOrderBoxDesc: "Get instant notifications on discounted international pre-order batches, flash deals, and arrival updates on our Telegram Channel.",
         joinPreOrderBtn: "Join Pre-Order Channel (@debillionaires) →",
@@ -889,6 +923,7 @@
         channelCardDesc: "Pre-Order အထူးဈေးနှုန်းများ၊ Batch ပိတ်ရက်နှင့် နေ့စဉ် Update များကို @debillionaires Channel တွင် ဝင်ရောက်ကြည့်ရှုနိုင်ပါသည်။",
         joinChannelBtn: "Channel သို့ ဝင်ရောက်ရန် (@debillionaires)",
         jumpWaybillLink: "📦 Waybill စစ်ရန် နှင့် ပို့ဆောင်ရေးစည်းကမ်း",
+        fbMarqueeSuffix: "Customer Review များနှင့် နေ့စဉ်ရောက်ရှိမှုများ ကြည့်ရှုရန် →",
         preOrderBoxTitle: "Pre-Order Special Offers & Daily Updates",
         preOrderBoxDesc: "နိုင်ငံတကာ Pre-Order အထူးလျှော့ဈေးများနှင့် နေ့စဉ် ရေမွှေး Update များကို Telegram Channel (@debillionaires) တွင် အချိန်နှင့်တစ်ပြေးညီ တင်ပေးနေပါသည်။",
         joinPreOrderBtn: "Pre-Order Channel သို့ ဝင်ရန် (@debillionaires) →",
