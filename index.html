@@ -36,7 +36,7 @@
   <meta name="twitter:image" content="https://www.billionfragrancehouse.com/images/Billion%20Pod%20Mart(%20Black%20-%20Gold%20Leather)%20copy.jpg" />
 
   <!-- Google Search Site Name & Local Store Schema (JSON-LD) -->
-  <script type="application/ld+json">
+  <script id="storeSchema" type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -370,8 +370,11 @@
               </svg>
               <span data-i18n="joinChannelBtn">Join Channel (@debillionaires)</span>
             </a>
+            <a href="#reviewsSection" class="text-[11px] text-gold-champagne hover:text-gold underline underline-offset-4" data-i18n="jumpReviewsLink">
+              ★ Customer Reviews
+            </a>
             <a href="#deliveryWaybillSection" class="text-[11px] text-gold-champagne hover:text-gold underline underline-offset-4" data-i18n="jumpWaybillLink">
-              📦 Track Waybill &amp; Delivery Info
+              📦 Track Waybill
             </a>
           </div>
         </div>
@@ -526,6 +529,100 @@
       <p class="font-serif text-2xl text-gold-champagne mb-2" data-i18n="noResultsTitle">No fragrances found</p>
       <p class="text-sm text-zinc-400" data-i18n="noResultsSub">Try clearing your search or switching category filters.</p>
     </div>
+
+    <!-- Customer Reviews & Star Rating Section -->
+    <section id="reviewsSection" class="mt-14 pt-10 border-t border-gold/25">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.2em] bg-gold/15 text-gold border border-gold/35 mb-2" data-i18n="reviewsBadge">
+          Customer Trust &amp; Feedback
+        </span>
+        <h3 class="font-serif text-2xl sm:text-4xl font-bold text-white" data-i18n="reviewsSectionTitle">
+          Customer Reviews &amp; Ratings
+        </h3>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1.5" data-i18n="reviewsSectionSub">
+          Honest feedback from fragrance lovers across Myanmar. Purchased from us? Share your experience below.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Overall Rating Summary & Approved Reviews List -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Overall Score Pill Bar -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-obsidian-surface/85 backdrop-blur-md border border-gold/40 shadow-xl flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span id="overallRatingScore" class="font-serif text-3xl sm:text-4xl font-bold text-white">5.0</span>
+              <div>
+                <div id="overallRatingStars" class="text-gold text-base sm:text-lg tracking-wider">★★★★★</div>
+                <p id="overallReviewCountText" class="text-xs text-zinc-400 mt-0.5">Verified Customer Reviews</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-950/90 text-emerald-300 border border-emerald-500/40">
+              100% Authentic Guaranteed ✓
+            </span>
+          </div>
+
+          <!-- Reviews Cards Container -->
+          <div id="reviewsListContainer" class="space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Right Column: Write an Honest Review Form (No Sign-in Required) -->
+        <div class="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-obsidian-surface/95 via-obsidian-surface/90 to-crimson-deep/25 border border-gold/45 shadow-2xl">
+          <h4 class="font-serif text-2xl font-bold text-gold-champagne text-center" data-i18n="writeReviewTitle">
+            Write an Honest Review
+          </h4>
+          <p class="text-xs text-zinc-400 text-center mt-1 mb-4" data-i18n="writeReviewSub">
+            Tap the stars to rate your scent &amp; service experience
+          </p>
+
+          <!-- Interactive 5-Star Selector -->
+          <div class="flex items-center justify-center gap-2 mb-5" id="reviewStarSelector">
+            <button type="button" onclick="setReviewRating(1)" data-star="1" aria-label="1 star" class="text-3xl text-gold transition transform hover:scale-110">★</button>
+            <button type="button" onclick="setReviewRating(2)" data-star="2" aria-label="2 stars" class="text-3xl text-gold transition transform hover:scale-110">★</button>
+            <button type="button" onclick="setReviewRating(3)" data-star="3" aria-label="3 stars" class="text-3xl text-gold transition transform hover:scale-110">★</button>
+            <button type="button" onclick="setReviewRating(4)" data-star="4" aria-label="4 stars" class="text-3xl text-gold transition transform hover:scale-110">★</button>
+            <button type="button" onclick="setReviewRating(5)" data-star="5" aria-label="5 stars" class="text-3xl text-gold transition transform hover:scale-110">★</button>
+          </div>
+
+          <form onsubmit="submitCustomerReview(event)" class="space-y-3">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1" data-i18n="reviewPerfumeLabel">Select Perfume Purchased</label>
+              <select id="reviewFragranceSelect" required
+                      class="w-full bg-obsidian-elevated text-xs sm:text-sm text-gold-champagne rounded-xl px-3.5 py-2.5 border border-gold/30 focus:outline-none focus:border-gold">
+                <option value="General Store Experience">General Store Experience</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1" data-i18n="reviewNameLabel">Your Name *</label>
+                <input id="reviewCustomerName" type="text" required placeholder="e.g. Aung Thu"
+                       class="w-full bg-obsidian-elevated text-xs sm:text-sm text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 border border-gold/30 focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1" data-i18n="reviewPhoneLabel">Order Phone (Optional)</label>
+                <input id="reviewCustomerPhone" type="text" placeholder="09... (Auto-Verify)"
+                       class="w-full bg-obsidian-elevated text-xs sm:text-sm text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 border border-gold/30 focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1" data-i18n="reviewTextLabel">Your Honest Review *</label>
+              <textarea id="reviewMessageInput" rows="3" required
+                        placeholder="Share your thoughts on scent longevity, packaging, or delivery..."
+                        class="w-full bg-obsidian-elevated text-xs sm:text-sm text-white placeholder-zinc-500 rounded-xl px-3.5 py-2.5 border border-gold/30 focus:outline-none focus:border-gold"></textarea>
+            </div>
+
+            <button type="submit" id="reviewSubmitBtn"
+                    class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-crimson to-crimson-bright hover:from-crimson-bright hover:to-crimson text-white font-bold text-xs sm:text-sm shadow-lg border border-gold/40 transition"
+                    data-i18n="submitReviewBtn">
+              Submit Review
+            </button>
+
+            <div id="reviewSubmitFeedback" class="hidden text-xs rounded-xl p-3 border"></div>
+          </form>
+        </div>
+      </div>
+    </section>
 
     <!-- Delivery, Payment Policy & Express Waybill Tracking Section -->
     <section id="deliveryWaybillSection" class="mt-14 pt-10 border-t border-gold/25">
@@ -718,6 +815,7 @@
             <p id="modalBrand" class="text-xs uppercase tracking-[0.2em] text-gold font-semibold"></p>
             <h3 id="modalName" class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1"></h3>
             <p id="modalFamily" class="text-xs text-zinc-400 mt-1"></p>
+            <p id="modalSocialProof" class="hidden text-xs font-semibold text-gold-champagne mt-1.5"></p>
 
             <!-- Scent Notes / Category -->
             <div id="modalNotesSection" class="mt-4 pt-4 border-t border-gold/15">
@@ -729,6 +827,17 @@
             <div class="mt-5 pt-4 border-t border-gold/15">
               <p class="text-[11px] uppercase tracking-wider text-zinc-400 mb-2.5" data-i18n="selectSizeLabel">Select Size / Option</p>
               <div id="modalSizes" class="grid grid-cols-2 gap-2"></div>
+            </div>
+
+            <!-- Verified Reviews for this Product -->
+            <div id="modalReviewsBox" class="hidden mt-5 pt-4 border-t border-gold/15">
+              <div class="flex items-center justify-between mb-2">
+                <p class="text-[11px] uppercase tracking-wider text-gold font-semibold">Verified Buyer Reviews</p>
+                <button type="button" onclick="openReviewFormForCurrentItem()" class="text-[11px] text-gold-champagne hover:text-gold underline">
+                  + Rate This Scent
+                </button>
+              </div>
+              <div id="modalReviewsList" class="space-y-2 max-h-36 overflow-y-auto pr-1"></div>
             </div>
           </div>
 
@@ -834,7 +943,7 @@
       'no', 'id', 'sr', 'sku', 'code', 'brand', 'name', 'status',
       'family', 'category', 'gender', 'concentration', 'notes',
       'image_url', 'image', 'image_url_2', 'image_2', 'image2',
-      'popular', 'today_clicks', 'monthly_clicks',
+      'popular', 'today_clicks', 'monthly_clicks', 'sold_count',
       'last_updated', 'created_at', 'updated_at', 'description', 'desc', 'remark', 'remarks'
     ]);
 
@@ -861,7 +970,8 @@
         channelVipBadge: "Official Telegram Channel",
         channelCardDesc: "Join our Telegram Channel (@debillionaires) for exclusive pre-order prices, limited deals, and daily stock arrivals.",
         joinChannelBtn: "Join Channel (@debillionaires)",
-        jumpWaybillLink: "📦 Track Waybill & Delivery Info",
+        jumpReviewsLink: "★ Customer Reviews",
+        jumpWaybillLink: "📦 Track Waybill",
         fbMarqueeSuffix: "Follow for Customer Reviews & Daily Arrivals →",
         preOrderBoxTitle: "Pre-Order Special Offers & Daily Updates",
         preOrderBoxDesc: "Get instant notifications on discounted international pre-order batches, flash deals, and arrival updates on our Telegram Channel.",
@@ -880,6 +990,16 @@
         searchPlaceholder: "Search brand, perfume, category...",
         noResultsTitle: "No fragrances found",
         noResultsSub: "Try clearing your search or switching category filters.",
+        reviewsBadge: "Customer Trust & Feedback",
+        reviewsSectionTitle: "Customer Reviews & Ratings",
+        reviewsSectionSub: "Honest feedback from fragrance lovers across Myanmar. Purchased from us? Share your experience below.",
+        writeReviewTitle: "Write an Honest Review",
+        writeReviewSub: "Tap the stars to rate your scent & service experience",
+        reviewPerfumeLabel: "Select Perfume Purchased",
+        reviewNameLabel: "Your Name *",
+        reviewPhoneLabel: "Order Phone (Optional)",
+        reviewTextLabel: "Your Honest Review *",
+        submitReviewBtn: "Submit Review",
         policyBadge: "Customer Service & Logistics",
         policySectionTitle: "Payment, Delivery & Waybill Tracking",
         policySectionSub: "Clear payment guidelines for Decants & Full Bottles, plus instant waybill lookup for Myanmar Fast Express Service and Safe Delivery.",
@@ -922,7 +1042,8 @@
         channelVipBadge: "Official Telegram Channel",
         channelCardDesc: "Pre-Order အထူးဈေးနှုန်းများ၊ Batch ပိတ်ရက်နှင့် နေ့စဉ် Update များကို @debillionaires Channel တွင် ဝင်ရောက်ကြည့်ရှုနိုင်ပါသည်။",
         joinChannelBtn: "Channel သို့ ဝင်ရောက်ရန် (@debillionaires)",
-        jumpWaybillLink: "📦 Waybill စစ်ရန် နှင့် ပို့ဆောင်ရေးစည်းကမ်း",
+        jumpReviewsLink: "★ Customer Review များ",
+        jumpWaybillLink: "📦 Waybill စစ်ရန်",
         fbMarqueeSuffix: "Customer Review များနှင့် နေ့စဉ်ရောက်ရှိမှုများ ကြည့်ရှုရန် →",
         preOrderBoxTitle: "Pre-Order Special Offers & Daily Updates",
         preOrderBoxDesc: "နိုင်ငံတကာ Pre-Order အထူးလျှော့ဈေးများနှင့် နေ့စဉ် ရေမွှေး Update များကို Telegram Channel (@debillionaires) တွင် အချိန်နှင့်တစ်ပြေးညီ တင်ပေးနေပါသည်။",
@@ -941,6 +1062,16 @@
         searchPlaceholder: "Brand၊ ရေမွှေးနာမည် ရှာရန်...",
         noResultsTitle: "ရေမွှေး ရှာမတွေ့ပါ",
         noResultsSub: "ရှာဖွေမှု စာသားကို ပြန်ပြင်ကြည့်ပါ သို့မဟုတ် အမျိုးအစား ပြောင်းရွေးကြည့်ပါ။",
+        reviewsBadge: "Customer များ၏ ယုံကြည်စိတ်ချမှု",
+        reviewsSectionTitle: "Customer Reviews နှင့် Star Rating များ",
+        reviewsSectionSub: "Billion Fragrance House မှ ဝယ်ယူအားပေးခဲ့သော Customer များ၏ အမှန်တကယ် မှတ်ချက်များ ဖြစ်ပါသည်။",
+        writeReviewTitle: "Honest Review ရေးသားရန်",
+        writeReviewSub: "ရေမွှေးအရည်အသွေးနှင့် ဝန်ဆောင်မှုအတွက် Star နှိပ်၍ အမှတ်ပေးနိုင်ပါသည်",
+        reviewPerfumeLabel: "ဝယ်ယူခဲ့သော ရေမွှေး ရွေးချယ်ပါ",
+        reviewNameLabel: "သင့်နာမည် *",
+        reviewPhoneLabel: "မှာယူခဲ့သော ဖုန်းနံပါတ် (Optional)",
+        reviewTextLabel: "သင့်ရဲ့ Honest Review *",
+        submitReviewBtn: "Review တင်မည်",
         policyBadge: "ငွေပေးချေမှု နှင့် ပို့ဆောင်ရေး စနစ်",
         policySectionTitle: "ငွေပေးချေမှု၊ ပို့ဆောင်ရေး နှင့် Waybill စစ်ဆေးရန်",
         policySectionSub: "Decant နှင့် Full Size မှာယူမှု စည်းကမ်းချက်များ နှင့် Myanmar Fast Express Service / Safe Delivery Waybill စစ်ဆေးခြင်း။",
@@ -975,6 +1106,8 @@
 
     let currentLang = 'en';
     let allFragrances = [];
+    let allApprovedReviews = [];
+    let selectedReviewRating = 5;
     let activePopularTab = 'today';
     let activeStatus = 'All';
     let activeBrand = 'All';
@@ -1076,6 +1209,7 @@
         if (i18n[lang][key]) el.textContent = i18n[lang][key];
       });
       document.getElementById('searchInput').placeholder = i18n[lang].searchPlaceholder;
+      renderReviewsUI();
       renderPopular();
       renderCatalog();
       renderBagUI();
@@ -1202,6 +1336,35 @@
       return (item.options.length > 1 && hasNumericPrice ? 'From ' : '') + firstPrice;
     }
 
+    function getProductRatingInfo(item) {
+      const fullTitle = `${item.brand} ${item.name}`.toLowerCase().trim();
+      const matching = allApprovedReviews.filter(r =>
+        (r.fragrance_name || '').toLowerCase().trim() === fullTitle
+      );
+      if (matching.length === 0) return null;
+      const sum = matching.reduce((acc, r) => acc + (Number(r.rating) || 5), 0);
+      return {
+        avg: (sum / matching.length).toFixed(1),
+        count: matching.length,
+        reviews: matching
+      };
+    }
+
+    function buildSocialProofBadgeHTML(item) {
+      if (isComingSoonItem(item)) return '';
+      const ratingInfo = getProductRatingInfo(item);
+      const soldCount = Number(item.sold_count) || 0;
+      const parts = [];
+      if (ratingInfo) {
+        parts.push(`<span class="text-gold">★ ${ratingInfo.avg}</span>`);
+      }
+      if (soldCount > 0) {
+        parts.push(`<span class="text-zinc-300">${soldCount.toLocaleString('en-US')} Sold</span>`);
+      }
+      if (parts.length === 0) return '';
+      return `<p class="text-[11px] font-medium mt-1 flex items-center gap-1.5">${parts.join('<span class="text-zinc-600">•</span>')}</p>`;
+    }
+
     function createProductCardHTML(item, badgeOverride = '', priority = false) {
       const badgeText = badgeOverride || item.status;
       const badgeClass = badgeOverride
@@ -1218,6 +1381,7 @@
       const multiPhotoBadge = !comingSoon && item.images && item.images.length > 1
         ? `<span class="absolute bottom-2 right-2 z-20 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-obsidian/80 text-gold-champagne border border-gold/40 backdrop-blur-sm">1 / ${item.images.length}</span>`
         : '';
+      const socialProofHTML = buildSocialProofBadgeHTML(item);
 
       const imageContentHTML = hasRealImage
         ? `<img src="${primaryImg.url}"
@@ -1244,6 +1408,7 @@
               <p class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-gold font-semibold truncate">${escapeHtmlSafe(item.brand)}</p>
               <h3 class="font-serif text-base sm:text-xl font-bold text-white mt-0.5 line-clamp-1 group-hover:text-gold-champagne transition">${escapeHtmlSafe(item.name)}</h3>
               <p class="text-[11px] text-zinc-400 mt-1 line-clamp-1">${escapeHtmlSafe(item.notes || item.family)}</p>
+              ${socialProofHTML}
             </div>
             <div class="mt-3 pt-2.5 border-t border-gold/15 flex items-center justify-between gap-2">
               <span class="text-xs sm:text-sm font-bold text-gold-champagne truncate">${escapeHtmlSafe(getStartingPrice(item))}</span>
@@ -1388,6 +1553,22 @@
       } catch (e) {}
     }
 
+    function populateReviewPerfumeDropdown() {
+      const selectEl = document.getElementById('reviewFragranceSelect');
+      if (!selectEl) return;
+      const availableItems = allFragrances
+        .filter(item => !isComingSoonItem(item))
+        .map(item => `${item.brand} ${item.name}`)
+        .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+
+      const currentVal = selectEl.value;
+      selectEl.innerHTML = `<option value="General Store Experience">General Store Experience</option>` +
+        availableItems.map(title => `<option value="${escapeAttr(title)}">${escapeHtmlSafe(title)}</option>`).join('');
+      if (currentVal && [...selectEl.options].some(o => o.value === currentVal)) {
+        selectEl.value = currentVal;
+      }
+    }
+
     function processSupabaseRows(rows) {
       if (!Array.isArray(rows) || rows.length === 0) return false;
 
@@ -1463,7 +1644,8 @@
             images: images,
             popular: cleanCell(r.popular),
             today_clicks: tClicks,
-            monthly_clicks: mClicks
+            monthly_clicks: mClicks,
+            sold_count: Number(r.sold_count) || 0
           };
         });
 
@@ -1471,6 +1653,7 @@
 
       document.getElementById('sheetBadge').textContent = '● Live Database Synced';
       updateDynamicProductSchema(allFragrances);
+      populateReviewPerfumeDropdown();
       buildBrandFilters();
       buildFamilyFilters();
       renderPopular();
@@ -1515,6 +1698,193 @@
             'Connection slow. <button onclick="loadCatalog()" class="underline text-gold font-semibold ml-1">Tap to retry</button>';
         }
       }
+    }
+
+    // ==========================================
+    // CUSTOMER REVIEWS & STAR RATING SYSTEM
+    // ==========================================
+    function setReviewRating(stars) {
+      selectedReviewRating = stars;
+      document.querySelectorAll('#reviewStarSelector button').forEach(btn => {
+        const val = Number(btn.getAttribute('data-star'));
+        btn.className = val <= stars
+          ? 'text-3xl text-gold transition transform hover:scale-110'
+          : 'text-3xl text-zinc-600 transition transform hover:scale-110';
+      });
+    }
+
+    function updateStoreSchemaWithReviews() {
+      try {
+        const schemaEl = document.getElementById('storeSchema');
+        if (!schemaEl || allApprovedReviews.length === 0) return;
+        const data = JSON.parse(schemaEl.textContent);
+        const storeObj = data['@graph'] && data['@graph'].find(item => item['@type'] === 'Store');
+        if (storeObj) {
+          const sum = allApprovedReviews.reduce((acc, r) => acc + (Number(r.rating) || 5), 0);
+          storeObj.aggregateRating = {
+            '@type': 'AggregateRating',
+            'ratingValue': (sum / allApprovedReviews.length).toFixed(1),
+            'reviewCount': String(allApprovedReviews.length),
+            'bestRating': '5',
+            'worstRating': '1'
+          };
+          schemaEl.textContent = JSON.stringify(data);
+        }
+      } catch (e) {}
+    }
+
+    function renderReviewsUI() {
+      const listEl = document.getElementById('reviewsListContainer');
+      const scoreEl = document.getElementById('overallRatingScore');
+      const starsEl = document.getElementById('overallRatingStars');
+      const countEl = document.getElementById('overallReviewCountText');
+      if (!listEl || !scoreEl || !starsEl || !countEl) return;
+
+      if (allApprovedReviews.length === 0) {
+        scoreEl.textContent = '5.0';
+        starsEl.textContent = '★★★★★';
+        countEl.textContent = currentLang === 'mm'
+          ? 'ပထမဆုံး Customer Review ကို ရေးသားပေးပါ ✨'
+          : 'Be the first to share your honest review ✨';
+
+        listEl.innerHTML = `
+          <div class="p-6 rounded-2xl bg-obsidian-surface/75 border border-gold/25 text-center">
+            <p class="font-serif text-xl text-gold-champagne mb-1">
+              ${currentLang === 'mm' ? 'Customer Review များ မကြာမီ ပေါ်လာပါမည်' : 'No published reviews yet'}
+            </p>
+            <p class="text-xs text-zinc-400">
+              ${currentLang === 'mm'
+                ? 'ညာဘက်အကွက်မှ ဝယ်ယူခဲ့သော ရေမွှေးကို ရွေးချယ်ပြီး Star Rating နှင့် Review ရေးသားပေးနိုင်ပါသည်။'
+                : 'Purchased a fragrance from us? Select your scent on the right to leave a verified review.'}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const total = allApprovedReviews.length;
+      const sum = allApprovedReviews.reduce((acc, r) => acc + (Number(r.rating) || 5), 0);
+      const avg = (sum / total).toFixed(1);
+      const roundedStars = Math.round(sum / total);
+
+      scoreEl.textContent = avg;
+      starsEl.textContent = '★'.repeat(roundedStars) + '☆'.repeat(5 - roundedStars);
+      countEl.textContent = currentLang === 'mm'
+        ? `စစ်မှန်သော ဝယ်ယူသူ Review (${total}) ခု အပေါ် အခြေခံထားသည်`
+        : `Based on ${total} Verified Customer ${total === 1 ? 'Review' : 'Reviews'}`;
+
+      listEl.innerHTML = allApprovedReviews.map(rev => {
+        const ratingNum = Math.min(5, Math.max(1, Number(rev.rating) || 5));
+        const starStr = '★'.repeat(ratingNum) + '☆'.repeat(5 - ratingNum);
+        const dateStr = rev.created_at ? new Date(rev.created_at).toLocaleDateString('en-GB') : '';
+
+        return `
+          <div class="p-4 rounded-2xl bg-obsidian-surface/85 backdrop-blur-md border border-gold/30 shadow-lg space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-gold text-sm tracking-wider">${starStr}</div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-gold/15 text-gold-champagne border border-gold/40">
+                Verified Buyer ✓
+              </span>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">${escapeHtmlSafe(rev.customer_name)} ${dateStr ? `<span class="text-[10px] font-normal text-zinc-500 ml-1">• ${dateStr}</span>` : ''}</p>
+              <p class="text-xs text-gold font-medium">${escapeHtmlSafe(rev.fragrance_name)}</p>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed whitespace-pre-wrap">${escapeHtmlSafe(rev.review_text)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadReviews() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/reviews?approved=eq.true&order=created_at.desc&limit=30`, {
+          method: 'GET',
+          headers: getSupabaseHeaders()
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (Array.isArray(rows)) {
+          allApprovedReviews = rows;
+          updateStoreSchemaWithReviews();
+          renderReviewsUI();
+          renderPopular();
+          renderCatalog();
+        }
+      } catch (e) {}
+    }
+
+    async function submitCustomerReview(e) {
+      e.preventDefault();
+      const fragranceVal = document.getElementById('reviewFragranceSelect').value;
+      const nameVal = document.getElementById('reviewCustomerName').value.trim();
+      const phoneVal = document.getElementById('reviewCustomerPhone').value.trim();
+      const textVal = document.getElementById('reviewMessageInput').value.trim();
+      const btn = document.getElementById('reviewSubmitBtn');
+      const feedbackEl = document.getElementById('reviewSubmitFeedback');
+
+      if (!nameVal || !textVal) return;
+
+      btn.disabled = true;
+      btn.textContent = currentLang === 'mm' ? 'ပေးပို့နေပါသည်...' : 'Submitting...';
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/reviews`, {
+          method: 'POST',
+          headers: {
+            ...getSupabaseHeaders(),
+            'Prefer': 'return=representation'
+          },
+          body: JSON.stringify({
+            customer_name: nameVal,
+            phone: phoneVal || null,
+            fragrance_name: fragranceVal,
+            rating: selectedReviewRating,
+            review_text: textVal
+          })
+        });
+
+        btn.disabled = false;
+        btn.textContent = i18n[currentLang].submitReviewBtn;
+
+        if (!res.ok) throw new Error('Review submit failed');
+        const inserted = await res.json();
+        const isAutoApproved = Array.isArray(inserted) && inserted[0] && inserted[0].approved === true;
+
+        document.getElementById('reviewCustomerName').value = '';
+        document.getElementById('reviewCustomerPhone').value = '';
+        document.getElementById('reviewMessageInput').value = '';
+        setReviewRating(5);
+
+        feedbackEl.className = 'text-xs rounded-xl p-3 border bg-emerald-950/90 text-emerald-200 border-emerald-500/40 block';
+        if (isAutoApproved) {
+          feedbackEl.textContent = currentLang === 'mm'
+            ? '✓ ကျေးဇူးတင်ပါတယ်! ဝယ်ယူမှုမှတ်တမ်း စစ်ဆေးပြီးဖြစ်၍ သင့် Review သည် Website ပေါ်တွင် ချက်ချင်း ပေါ်လာပါပြီ။'
+            : '✓ Thank you! Your purchase was verified and your review is now live on the website!';
+          loadReviews();
+        } else {
+          feedbackEl.textContent = currentLang === 'mm'
+            ? '✓ ကျေးဇူးတင်ပါတယ်! Admin မှ ဝယ်ယူမှုမှတ်တမ်း စစ်ဆေးပြီးသည်နှင့် Verified Buyer ✓ တံဆိပ်ဖြင့် Website ပေါ်တွင် ဖော်ပြပေးပါမည်။'
+            : '✓ Thank you! Your review has been received and will appear with a Verified Buyer ✓ badge once confirmed by Admin.';
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = i18n[currentLang].submitReviewBtn;
+        feedbackEl.className = 'text-xs rounded-xl p-3 border bg-rose-950/90 text-rose-200 border-rose-500/40 block';
+        feedbackEl.textContent = currentLang === 'mm'
+          ? 'ပေးပို့မှု မအောင်မြင်ပါ။ ခဏနေမှ ပြန်လည်ကြိုးစားပေးပါ။'
+          : 'Could not submit review right now. Please try again.';
+      }
+    }
+
+    function openReviewFormForCurrentItem() {
+      if (!currentModalItem) return;
+      const targetTitle = `${currentModalItem.brand} ${currentModalItem.name}`;
+      closeModal();
+      const selectEl = document.getElementById('reviewFragranceSelect');
+      if (selectEl) selectEl.value = targetTitle;
+      const sectionEl = document.getElementById('reviewsSection');
+      if (sectionEl) sectionEl.scrollIntoView({ behavior: 'smooth' });
     }
 
     function buildBrandFilters() {
@@ -2059,6 +2429,45 @@
       document.getElementById('modalName').textContent = item.name;
       document.getElementById('modalFamily').textContent = `Category / Family: ${item.family}`;
 
+      // Product-level Social Proof (Star Rating + Sold Count)
+      const socialEl = document.getElementById('modalSocialProof');
+      const ratingInfo = getProductRatingInfo(item);
+      const soldCount = Number(item.sold_count) || 0;
+      const proofParts = [];
+      if (ratingInfo) proofParts.push(`★ ${ratingInfo.avg} (${ratingInfo.count} Reviews)`);
+      if (soldCount > 0) proofParts.push(`${soldCount.toLocaleString('en-US')} Sold`);
+      if (socialEl) {
+        if (!comingSoon && proofParts.length > 0) {
+          socialEl.textContent = proofParts.join('  •  ');
+          socialEl.classList.remove('hidden');
+        } else {
+          socialEl.classList.add('hidden');
+        }
+      }
+
+      // Product-specific Verified Reviews in Modal
+      const modalRevBox = document.getElementById('modalReviewsBox');
+      const modalRevList = document.getElementById('modalReviewsList');
+      if (modalRevBox && modalRevList) {
+        if (!comingSoon && ratingInfo && ratingInfo.reviews.length > 0) {
+          modalRevList.innerHTML = ratingInfo.reviews.map(r => {
+            const stars = '★'.repeat(Math.min(5, Math.max(1, Number(r.rating) || 5)));
+            return `
+              <div class="p-2.5 rounded-xl bg-obsidian-elevated/90 border border-gold/20 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-white">${escapeHtmlSafe(r.customer_name)}</span>
+                  <span class="text-gold text-[11px]">${stars}</span>
+                </div>
+                <p class="text-zinc-300 mt-1 leading-relaxed">${escapeHtmlSafe(r.review_text)}</p>
+              </div>
+            `;
+          }).join('');
+          modalRevBox.classList.remove('hidden');
+        } else {
+          modalRevBox.classList.add('hidden');
+        }
+      }
+
       const notesList = item.notes
         ? item.notes.split(',').map(n => n.trim()).filter(Boolean)
         : [item.family, item.status];
@@ -2240,7 +2649,9 @@
     }
 
     renderBagUI();
+    renderReviewsUI();
     loadCatalog();
+    loadReviews();
   </script>
 
   <!-- Floating Live Chat Widget (Direct to Admin Telegram) -->
