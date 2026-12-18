@@ -2712,7 +2712,436 @@
     loadCatalog();
     loadReviews();
   </script>
+<script>
+    // ==========================================
+    // PROMO CODE SYSTEM & ACTIVE BANNER (METHOD 1)
+    // ==========================================
+    let activeBannerPromo = null;
+    let appliedPromo = null;
+    const PROMO_STORAGE_KEY = 'bfh_applied_promo_v1';
+    try {
+      const savedPromo = JSON.parse(localStorage.getItem(PROMO_STORAGE_KEY) || 'null');
+      if (savedPromo && savedPromo.code) appliedPromo = savedPromo;
+    } catch (e) {}
 
+    function getPromoScopeText(scope, lang) {
+      const s = String(scope || 'all').toLowerCase();
+      if (lang === 'mm') {
+        if (s === 'decants') return 'Decants သီးသန့်';
+        if (s === 'vials') return 'Vials သီးသန့်';
+        if (s === 'full') return 'Full Size သီးသန့်';
+        if (s === 'preorder') return 'Pre-Order သီးသန့်';
+        return 'ရေမွှေးအားလုံး';
+      }
+      if (s === 'decants') return 'Decants Only';
+      if (s === 'vials') return 'Vials Only';
+      if (s === 'full') return 'Full Size Only';
+      if (s === 'preorder') return 'Pre-Order Only';
+      return 'All Items';
+    }
+
+    function classifyBagEntry(entry) {
+      const matched = allFragrances.find(f => f.brand === entry.brand && f.name === entry.name);
+      const labelLower = String(entry.optionLabel || '').toLowerCase();
+      const statusLower = String(entry.status || (matched && matched.status) || '').toLowerCase();
+      const isFullLabel = labelLower.includes('full');
+      const isVial = typeof entry.isVial === 'boolean'
+        ? entry.isVial
+        : (labelLower.includes('vial') || statusLower.includes('vial'));
+      const isDecant = typeof entry.isDecant === 'boolean'
+        ? entry.isDecant
+        : (!isVial && !isFullLabel && (
+            labelLower.includes('decant') ||
+            /\d+(?:\.\d+)?ml/.test(labelLower) ||
+            statusLower.includes('decant')
+          ));
+      const isPreOrder = labelLower.includes('pre-order') || statusLower.includes('pre');
+      const isFull = !isVial && !isDecant;
+      return { isVial, isDecant, isPreOrder, isFull };
+    }
+
+    function isEntryEligibleForPromo(entry, promo) {
+      if (!promo) return false;
+      const scope = String(promo.applies_to || 'all').toLowerCase();
+      const flags = classifyBagEntry(entry);
+      if (scope === 'all') return true;
+      if (scope === 'decants') return flags.isDecant;
+      if (scope === 'vials') return flags.isVial;
+      if (scope === 'full') return flags.isFull;
+      if (scope === 'preorder') return flags.isPreOrder;
+      return false;
+    }
+
+    function updatePromoStaticLabels() {
+      const lbl = document.querySelector('[data-i18n="promoCodeLabel"]');
+      const applyBtn = document.getElementById('bagPromoApplyBtn');
+      const remBtn = document.getElementById('bagPromoRemoveBtn');
+      const subLbl = document.querySelector('[data-i18n="bagSubtotalLabel"]');
+      if (lbl) lbl.textContent = currentLang === 'mm' ? 'Promo Code (ရှိပါက ထည့်ပါ)' : 'Promo Code (Optional)';
+      if (applyBtn) applyBtn.textContent = currentLang === 'mm' ? 'အသုံးပြုမည်' : 'Apply';
+      if (remBtn) remBtn.textContent = currentLang === 'mm' ? 'ဖယ်မည်' : 'Remove';
+      if (subLbl) subLbl.textContent = currentLang === 'mm' ? 'မူလစုစုပေါင်း' : 'Subtotal';
+    }
+
+    function renderActivePromoBanner() {
+      const banner = document.getElementById('activePromoBanner');
+      const textEl = document.getElementById('activePromoBannerText');
+      const copyBtn = document.getElementById('activePromoCopyBtn');
+      if (!banner || !textEl || !copyBtn) return;
+
+      if (!activeBannerPromo || !activeBannerPromo.active) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const pct = Number(activeBannerPromo.discount_percent) || 0;
+      const code = activeBannerPromo.code || '';
+      const scopeLabel = getPromoScopeText(activeBannerPromo.applies_to, currentLang);
+      const endDate = activeBannerPromo.end_date || '';
+      const minOrder = Number(activeBannerPromo.min_order_mmk) || 0;
+
+      if (currentLang === 'mm') {
+        textEl.textContent = `🎉 ပရိုမိုးရှင်း — ${scopeLabel} ${pct}% OFF${minOrder > 0 ? ` (${minOrder.toLocaleString('en-US')} MMK အထက်)` : ''} • Code: ${code}${endDate ? ` (${endDate} အထိ)` : ''}`;
+        copyBtn.textContent = `ကူးယူရန်: ${code}`;
+      } else {
+        textEl.textContent = `🎉 Promo: ${pct}% OFF (${scopeLabel})${minOrder > 0 ? ` on orders ${minOrder.toLocaleString('en-US')}+ MMK` : ''} • Use Code: ${code}${endDate ? ` (Until ${endDate})` : ''}`;
+        copyBtn.textContent = `Copy ${code}`;
+      }
+      banner.classList.remove('hidden');
+    }
+
+    function copyActivePromoCode() {
+      if (!activeBannerPromo || !activeBannerPromo.code) return;
+      const code = activeBannerPromo.code;
+      const copyBtn = document.getElementById('activePromoCopyBtn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      const inputEl = document.getElementById('bagPromoInput');
+      if (inputEl) inputEl.value = code;
+      if (copyBtn) {
+        copyBtn.textContent = currentLang === 'mm' ? '✓ ကူးယူပြီးပါပြီ' : '✓ Copied!';
+        setTimeout(() => renderActivePromoBanner(), 1600);
+      }
+    }
+
+    async function loadActivePromoBanner() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_active_promo_banner`, {
+          method: 'POST',
+          headers: getSupabaseHeaders(),
+          body: JSON.stringify({})
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        activeBannerPromo = (data && data.active) ? data : null;
+        renderActivePromoBanner();
+      } catch (e) {}
+    }
+
+    function setPromoMessage(text, type = 'info') {
+      const msgEl = document.getElementById('bagPromoMessage');
+      if (!msgEl) return;
+      if (!text) {
+        msgEl.classList.add('hidden');
+        msgEl.textContent = '';
+        return;
+      }
+      msgEl.classList.remove('hidden', 'text-emerald-300', 'text-rose-300', 'text-amber-300');
+      if (type === 'success') msgEl.classList.add('text-emerald-300');
+      else if (type === 'error') msgEl.classList.add('text-rose-300');
+      else msgEl.classList.add('text-amber-300');
+      msgEl.textContent = text;
+    }
+
+    function calculateBagTotals() {
+      let subtotalMMK = 0;
+      let eligibleMMK = 0;
+      let hasUnpricedItem = false;
+
+      orderBag.forEach(entry => {
+        if (typeof entry.numericPrice === 'number' && entry.numericPrice > 0) {
+          const lineTotal = entry.numericPrice * (entry.qty || 1);
+          subtotalMMK += lineTotal;
+          if (appliedPromo && isEntryEligibleForPromo(entry, appliedPromo)) {
+            eligibleMMK += lineTotal;
+          }
+        } else {
+          hasUnpricedItem = true;
+        }
+      });
+
+      let discountMMK = 0;
+      let promoWarning = '';
+      if (appliedPromo) {
+        const minOrder = Number(appliedPromo.min_order_mmk) || 0;
+        const pct = Number(appliedPromo.discount_percent) || 0;
+        if (minOrder > 0 && subtotalMMK < minOrder) {
+          promoWarning = currentLang === 'mm'
+            ? `ဤ Code ကို အနည်းဆုံး ${minOrder.toLocaleString('en-US')} MMK မှာယူမှ အသုံးပြုနိုင်ပါမည်။`
+            : `Minimum order of ${minOrder.toLocaleString('en-US')} MMK required for ${appliedPromo.code}.`;
+        } else if (eligibleMMK <= 0) {
+          const scopeLabel = getPromoScopeText(appliedPromo.applies_to, currentLang);
+          promoWarning = currentLang === 'mm'
+            ? `Bag ထဲတွင် ${scopeLabel} ပစ္စည်း မပါရှိသေးပါ။`
+            : `No eligible items (${scopeLabel}) found in your bag.`;
+        } else {
+          discountMMK = Math.round((eligibleMMK * pct) / 100);
+        }
+      }
+
+      return {
+        subtotalMMK,
+        eligibleMMK,
+        discountMMK,
+        finalTotalMMK: Math.max(0, subtotalMMK - discountMMK),
+        hasUnpricedItem,
+        promoWarning
+      };
+    }
+
+    function savePromoState() {
+      try {
+        if (appliedPromo) localStorage.setItem(PROMO_STORAGE_KEY, JSON.stringify(appliedPromo));
+        else localStorage.removeItem(PROMO_STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    async function applyPromoCode() {
+      const inputEl = document.getElementById('bagPromoInput');
+      const applyBtn = document.getElementById('bagPromoApplyBtn');
+      const code = String((inputEl && inputEl.value) || '').trim().toUpperCase();
+      if (!code) {
+        setPromoMessage(currentLang === 'mm' ? 'Promo Code ရိုက်ထည့်ပေးပါ။' : 'Please enter a promo code.', 'error');
+        return;
+      }
+
+      if (applyBtn) {
+        applyBtn.disabled = true;
+        applyBtn.textContent = currentLang === 'mm' ? 'စစ်နေ...' : '...';
+      }
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/check_promo_code`, {
+          method: 'POST',
+          headers: getSupabaseHeaders(),
+          body: JSON.stringify({ input_code: code })
+        });
+        if (!res.ok) throw new Error('RPC error');
+        const data = await res.json();
+
+        if (!data || !data.valid) {
+          appliedPromo = null;
+          savePromoState();
+          if (data && data.reason === 'not_started') {
+            setPromoMessage(
+              currentLang === 'mm'
+                ? `ဤ Code ကို ${data.start_date} မှ စတင်အသုံးပြုနိုင်ပါမည်။`
+                : `This code starts on ${data.start_date}.`,
+              'error'
+            );
+          } else if (data && data.reason === 'expired') {
+            setPromoMessage(
+              currentLang === 'mm'
+                ? `ဤ Code သည် ${data.end_date} တွင် သက်တမ်းကုန်ဆုံးသွားပါပြီ။`
+                : `This code expired on ${data.end_date}.`,
+              'error'
+            );
+          } else {
+            setPromoMessage(
+              currentLang === 'mm'
+                ? 'Promo Code မမှန်ကန်ပါ သို့မဟုတ် ပိတ်ထားပါသည်။'
+                : 'Invalid or inactive promo code.',
+              'error'
+            );
+          }
+          renderBagUI();
+          return;
+        }
+
+        appliedPromo = data;
+        savePromoState();
+        renderBagUI();
+      } catch (err) {
+        setPromoMessage(
+          currentLang === 'mm'
+            ? 'Code စစ်ဆေးမှု မအောင်မြင်ပါ။ ခဏနေမှ ပြန်စမ်းပါ။'
+            : 'Could not verify code right now. Please try again.',
+          'error'
+        );
+      } finally {
+        if (applyBtn) {
+          applyBtn.disabled = false;
+          updatePromoStaticLabels();
+        }
+      }
+    }
+
+    function removePromoCode() {
+      appliedPromo = null;
+      savePromoState();
+      const inputEl = document.getElementById('bagPromoInput');
+      if (inputEl) inputEl.value = '';
+      setPromoMessage('', 'info');
+      renderBagUI();
+    }
+
+    addCurrentItemToBag = function() {
+      if (!currentModalItem || !currentSelectedOption || isOutOfStockItem(currentModalItem) || isComingSoonItem(currentModalItem)) return;
+      const thumbUrl = (currentModalImages && currentModalImages[0] && currentModalImages[0].url) || FALLBACK_IMAGE;
+      const existingIdx = orderBag.findIndex(entry =>
+        entry.brand === currentModalItem.brand &&
+        entry.name === currentModalItem.name &&
+        entry.optionLabel === currentSelectedOption.label
+      );
+
+      if (existingIdx >= 0) {
+        orderBag[existingIdx].qty += 1;
+        orderBag[existingIdx].isDecant = !!currentSelectedOption.isDecant;
+        orderBag[existingIdx].isVial = !!currentSelectedOption.isVial;
+        orderBag[existingIdx].status = currentModalItem.status || '';
+      } else {
+        orderBag.push({
+          brand: currentModalItem.brand,
+          name: currentModalItem.name,
+          optionLabel: currentSelectedOption.label,
+          priceText: currentSelectedOption.price,
+          numericPrice: typeof currentSelectedOption.numericPrice === 'number' ? currentSelectedOption.numericPrice : null,
+          isDecant: !!currentSelectedOption.isDecant,
+          isVial: !!currentSelectedOption.isVial,
+          status: currentModalItem.status || '',
+          thumbUrl: thumbUrl,
+          qty: 1
+        });
+      }
+
+      saveBagToStorage();
+      const btnText = document.getElementById('modalAddToBagText');
+      if (btnText) {
+        btnText.textContent = i18n[currentLang].addedToBagBtn;
+        setTimeout(() => {
+          if (btnText) btnText.textContent = i18n[currentLang].addToBagBtn;
+        }, 1400);
+      }
+    };
+
+    const _origRenderBagUI = renderBagUI;
+    renderBagUI = function() {
+      _origRenderBagUI();
+
+      const totals = calculateBagTotals();
+      const inputEl = document.getElementById('bagPromoInput');
+      const removeBtn = document.getElementById('bagPromoRemoveBtn');
+      const breakdownEl = document.getElementById('bagDiscountBreakdown');
+      const subtotalEl = document.getElementById('orderBagSubtotal');
+      const discLabelEl = document.getElementById('orderBagDiscountLabel');
+      const discAmtEl = document.getElementById('orderBagDiscountAmount');
+      const totalEl = document.getElementById('orderBagTotal');
+
+      if (appliedPromo) {
+        if (inputEl && !inputEl.value) inputEl.value = appliedPromo.code;
+        if (removeBtn) removeBtn.classList.remove('hidden');
+
+        const scopeLabel = getPromoScopeText(appliedPromo.applies_to, currentLang);
+        if (totals.promoWarning && orderBag.length > 0) {
+          setPromoMessage(totals.promoWarning, 'warning');
+          if (breakdownEl) breakdownEl.classList.add('hidden');
+        } else if (orderBag.length > 0) {
+          setPromoMessage(
+            currentLang === 'mm'
+              ? `✓ ${appliedPromo.code} (${appliedPromo.discount_percent}% OFF - ${scopeLabel}) အသုံးပြုပြီးပါပြီ။`
+              : `✓ ${appliedPromo.code} applied (-${appliedPromo.discount_percent}% on ${scopeLabel}).`,
+            'success'
+          );
+          if (breakdownEl) breakdownEl.classList.remove('hidden');
+          if (subtotalEl) subtotalEl.textContent = `${totals.subtotalMMK.toLocaleString('en-US')} MMK`;
+          if (discLabelEl) discLabelEl.textContent = `${appliedPromo.code} (-${appliedPromo.discount_percent}% ${scopeLabel})`;
+          if (discAmtEl) discAmtEl.textContent = `-${totals.discountMMK.toLocaleString('en-US')} MMK`;
+        } else {
+          if (breakdownEl) breakdownEl.classList.add('hidden');
+        }
+      } else {
+        if (removeBtn) removeBtn.classList.add('hidden');
+        if (breakdownEl) breakdownEl.classList.add('hidden');
+      }
+
+      if (totalEl && orderBag.length > 0) {
+        totalEl.textContent = totals.subtotalMMK > 0
+          ? `${totals.finalTotalMMK.toLocaleString('en-US')} MMK${totals.hasUnpricedItem ? ' + Inquire' : ''}`
+          : 'Inquire Admin';
+      }
+
+      updateBagTelegramLink();
+    };
+
+    updateBagTelegramLink = function() {
+      const btn = document.getElementById('orderBagTelegramBtn');
+      if (!btn || orderBag.length === 0) return;
+
+      const noteInput = document.getElementById('bagDeliveryNote');
+      const deliveryNote = noteInput ? noteInput.value.trim() : '';
+      const totals = calculateBagTotals();
+
+      const lines = orderBag.map((entry, idx) => {
+        const eligibleTag = (appliedPromo && totals.discountMMK > 0 && isEntryEligibleForPromo(entry, appliedPromo))
+          ? ` [-${appliedPromo.discount_percent}%]`
+          : '';
+        if (typeof entry.numericPrice === 'number' && entry.numericPrice > 0) {
+          const lineSum = entry.numericPrice * entry.qty;
+          return `${idx + 1}. ${entry.brand} - ${entry.name} (${entry.optionLabel}) x${entry.qty} — ${lineSum.toLocaleString('en-US')} MMK${eligibleTag}`;
+        }
+        return `${idx + 1}. ${entry.brand} - ${entry.name} (${entry.optionLabel}) x${entry.qty} — ${entry.priceText}`;
+      });
+
+      let priceSummary = '';
+      if (totals.subtotalMMK > 0) {
+        if (totals.discountMMK > 0 && appliedPromo) {
+          const scopeLabel = getPromoScopeText(appliedPromo.applies_to, currentLang);
+          priceSummary = currentLang === 'mm'
+            ? `\n\nမူလစုစုပေါင်း: ${totals.subtotalMMK.toLocaleString('en-US')} MMK\n🎟️ Promo Code: ${appliedPromo.code} (-${appliedPromo.discount_percent}% ${scopeLabel}): -${totals.discountMMK.toLocaleString('en-US')} MMK\n💰 နောက်ဆုံးကျသင့်ငွေ: ${totals.finalTotalMMK.toLocaleString('en-US')} MMK`
+            : `\n\nSubtotal: ${totals.subtotalMMK.toLocaleString('en-US')} MMK\n🎟️ Promo Code: ${appliedPromo.code} (-${appliedPromo.discount_percent}% ${scopeLabel}): -${totals.discountMMK.toLocaleString('en-US')} MMK\n💰 Final Total: ${totals.finalTotalMMK.toLocaleString('en-US')} MMK`;
+        } else {
+          priceSummary = currentLang === 'mm'
+            ? `\n\n💰 စုစုပေါင်း: ${totals.subtotalMMK.toLocaleString('en-US')} MMK`
+            : `\n\n💰 Total: ${totals.subtotalMMK.toLocaleString('en-US')} MMK`;
+        }
+      }
+
+      const msg = currentLang === 'mm'
+        ? `ဟယ်လို Billion Fragrance House,\nအောက်ပါ ရေမွှေးများ စုပေါင်းမှာယူလိုပါတယ် —\n\n${lines.join('\n')}${priceSummary}${deliveryNote ? `\n📍 မြို့နယ်/မှတ်ချက်: ${deliveryNote}` : ''}`
+        : `Hello Billion Fragrance House,\nI would like to order the following items:\n\n${lines.join('\n')}${priceSummary}${deliveryNote ? `\n📍 Delivery / Note: ${deliveryNote}` : ''}`;
+
+      btn.href = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(msg)}`;
+    };
+
+    const _origSetLanguage = setLanguage;
+    setLanguage = function(lang) {
+      _origSetLanguage(lang);
+      updatePromoStaticLabels();
+      renderActivePromoBanner();
+      renderBagUI();
+    };
+
+    updatePromoStaticLabels();
+    renderBagUI();
+    loadActivePromoBanner();
+
+    if (appliedPromo && appliedPromo.code) {
+      fetch(`${SUPABASE_URL}/rest/v1/rpc/check_promo_code`, {
+        method: 'POST',
+        headers: getSupabaseHeaders(),
+        body: JSON.stringify({ input_code: appliedPromo.code })
+      })
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => {
+          if (d && d.valid) appliedPromo = d;
+          else if (d && !d.valid) appliedPromo = null;
+          savePromoState();
+          renderBagUI();
+        })
+        .catch(() => {});
+    }
+  </script>
   <!-- Floating Live Chat Widget (Direct to Admin Telegram) -->
   <div id="bfhLiveChat" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
     <!-- Chat Window -->
