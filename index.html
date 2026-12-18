@@ -284,7 +284,16 @@
   <div class="bg-gradient-to-r from-crimson-deep via-crimson to-crimson-deep text-gold-champagne text-xs py-2 px-4 text-center tracking-wider border-b border-gold/20">
     <span data-i18n="topBanner">100% Authentic Niche & Designer Fragrances • In-Stock, Vials, Decants & Pre-Order</span>
   </div>
-
+<!-- Active Promo Code Banner (Auto-loaded from Supabase) -->
+  <div id="activePromoBanner" class="hidden bg-obsidian-elevated border-b border-gold/45 py-2 px-4 text-center text-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span id="activePromoBannerText" class="text-gold-champagne font-medium"></span>
+      <button type="button" id="activePromoCopyBtn" onclick="copyActivePromoCode()"
+              class="px-2.5 py-0.5 rounded-full bg-gold/20 hover:bg-gold hover:text-obsidian text-gold border border-gold/50 font-mono font-bold text-[11px] transition">
+        COPY
+      </button>
+    </div>
+  </div>
   <!-- Header (Dead-Centered Title) -->
   <header class="relative z-30 bg-obsidian/90 backdrop-blur-md border-b border-gold/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-5 grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-y-3 gap-x-4">
