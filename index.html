@@ -285,11 +285,15 @@
     <span data-i18n="topBanner">100% Authentic Niche & Designer Fragrances • In-Stock, Vials, Decants & Pre-Order</span>
   </div>
 <!-- Active Promo Code Banner (Auto-loaded from Supabase) -->
-  <div id="activePromoBanner" class="hidden bg-obsidian-elevated border-b border-gold/45 py-2 px-4 text-center text-xs">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
-      <span id="activePromoBannerText" class="text-gold-champagne font-medium"></span>
+  <div id="activePromoBanner" class="hidden relative z-30 bg-gradient-to-r from-[#b88928] via-[#f3e5ab] to-[#b88928] border-b border-[#8f6716]/70 shadow-[0_4px_20px_rgba(243,229,171,0.22)] py-2.5 px-4 text-center">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-crimson text-white font-bold text-[10px] tracking-wider uppercase shadow-sm shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+        LIMITED
+      </span>
+      <span id="activePromoBannerText" class="text-[#09090b] font-bold text-xs sm:text-sm tracking-wide"></span>
       <button type="button" id="activePromoCopyBtn" onclick="copyActivePromoCode()"
-              class="px-2.5 py-0.5 rounded-full bg-gold/20 hover:bg-gold hover:text-obsidian text-gold border border-gold/50 font-mono font-bold text-[11px] transition">
+              class="px-3.5 py-1 rounded-full bg-[#09090b] hover:bg-zinc-900 text-[#f3e5ab] border border-[#09090b] shadow-md font-mono font-bold text-[11px] sm:text-xs transition active:scale-95 shrink-0">
         COPY
       </button>
     </div>
