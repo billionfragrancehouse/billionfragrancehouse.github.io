@@ -904,7 +904,38 @@
                  placeholder="e.g. Yangon (COD) / Mandalay (COD) / Taunggyi (Prepaid)"
                  class="w-full bg-obsidian-elevated text-xs text-white placeholder-zinc-500 rounded-xl px-3.5 py-2 border border-gold/25 focus:outline-none focus:border-gold" />
         </div>
+<!-- Promo Code Input -->
+        <div class="space-y-1.5">
+          <label class="block text-[11px] text-zinc-400" data-i18n="promoCodeLabel">Promo Code (Optional)</label>
+          <div class="flex items-center gap-2">
+            <input id="bagPromoInput" type="text" placeholder="e.g. BFH10"
+                   onkeydown="if(event.key==='Enter'){event.preventDefault();applyPromoCode();}"
+                   class="flex-1 bg-obsidian-elevated text-xs text-gold-champagne placeholder-zinc-500 uppercase font-mono rounded-xl px-3.5 py-2 border border-gold/25 focus:outline-none focus:border-gold" />
+            <button type="button" id="bagPromoApplyBtn" onclick="applyPromoCode()"
+                    class="px-4 py-2 rounded-xl bg-gradient-to-r from-gold to-amber-500 hover:from-gold-champagne hover:to-gold text-obsidian font-bold text-xs shrink-0 transition"
+                    data-i18n="promoApplyBtn">
+              Apply
+            </button>
+            <button type="button" id="bagPromoRemoveBtn" onclick="removePromoCode()"
+                    class="hidden px-3 py-2 rounded-xl bg-obsidian-elevated hover:bg-crimson text-zinc-200 border border-gold/30 text-xs shrink-0 transition"
+                    data-i18n="promoRemoveBtn">
+              Remove
+            </button>
+          </div>
+          <p id="bagPromoMessage" class="hidden text-[11px] leading-snug"></p>
+        </div>
 
+        <!-- Discount Summary (Shown only when valid promo applies) -->
+        <div id="bagDiscountBreakdown" class="hidden space-y-1 text-xs border-t border-gold/15 pt-2">
+          <div class="flex items-center justify-between text-zinc-400">
+            <span data-i18n="bagSubtotalLabel">Subtotal</span>
+            <span id="orderBagSubtotal">0 MMK</span>
+          </div>
+          <div class="flex items-center justify-between text-emerald-300 font-semibold">
+            <span id="orderBagDiscountLabel">Promo Discount</span>
+            <span id="orderBagDiscountAmount">-0 MMK</span>
+          </div>
+        </div>
         <div class="flex items-center justify-between text-sm">
           <span class="text-zinc-300 font-medium" data-i18n="bagTotalLabel">Estimated Total</span>
           <span id="orderBagTotal" class="text-lg font-bold text-gold-champagne">0 MMK</span>
